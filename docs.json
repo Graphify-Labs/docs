@@ -861,7 +861,7 @@
     },
     {
       "source": "/how-it-works",
-      "destination": "/concepts/how-it-works"
+      "destination": "/concepts/architecture"
     },
     {
       "source": "/platform/console-tour",
@@ -941,7 +941,7 @@
     },
     {
       "source": "/platform/how-it-works",
-      "destination": "/concepts/how-it-works"
+      "destination": "/concepts/architecture"
     },
     {
       "source": "/platform/keep-the-graph-fresh",

@@ -1,7 +1,7 @@
 ---
 title: "MCP tool reference"
-description: "Reference for the ten tools in Graphify's local MCP server: the inputs for graph queries, paths, explanations, and pull request tools."
-keywords: ["local mcp tools", "query_graph", "shortest_path", "get_pr_impact", "graph_stats"]
+description: "Reference for the tools in Graphify's local MCP server, including graph queries, paths, import cycles and pull request tools."
+keywords: ["local mcp tools", "query_graph", "shortest_path", "get_pr_impact", "graph_stats", "import_cycles", "get_section", "affected"]
 surface: "local"
 hideFooterPagination: true
 icon: "wrench"
@@ -10,7 +10,7 @@ icon: "wrench"
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-The current graph MCP server exposes ten tools. Connect it with the [MCP setup guide](/open-source/mcp-server).
+The graph MCP server exposes tools for searching the graph, reading nodes and Markdown sections, finding import cycles, and inspecting pull requests. Connect it with the [MCP setup guide](/open-source/mcp-server).
 
 Every tool also accepts an optional `project_path`: an absolute path to a project directory containing `graphify-out/graph.json`. Omit it to use the graph selected when the server started. Access is subject to the server’s path controls.
 
@@ -107,6 +107,37 @@ Return all actionable open PRs (correct base, not stale) with full graph impact 
 | --- | --- | --- | --- |
 | `base` | `string` | No | Base branch to filter PRs by (auto-detected if omitted) |
 | `repo` | `string` | No | GitHub repo (owner/repo). Defaults to current repo. |
+
+## affected
+
+Reverse traversal: list the nodes that would be impacted by changing a node (callers, importers, referencing files). Same idea as `graphify affected`.
+
+| Input | Type | Required | Default / description |
+| --- | --- | --- | --- |
+| `target` | `string` | Yes | Node id, unique label, or file path |
+| `depth` | `integer` | No | Default: `2`. Reverse traversal depth |
+| `relations` | `array` of `string` | No | Relation filter; defaults to the same set as the CLI |
+
+## get_section
+
+Return the text of a Markdown section (a heading node, with its subsections) or a whole Markdown page, read from the source file. Use it after `query_graph` or `get_node` lands on a heading, instead of opening the `.md` file.
+
+| Input | Type | Required | Default / description |
+| --- | --- | --- | --- |
+| `label` | `string` | No | Heading label, node ID, or `path/file.md::Heading` when several files share the heading |
+| `node_id` | `string` | No | Alias for `label` (node id) |
+| `max_chars` | `integer` | No | Default: `8000`. Cap on returned characters |
+
+Pass `label` or `node_id`.
+
+## import_cycles
+
+Detect circular import dependencies at the file level, shortest cycles first. Same check as `graphify cycles`.
+
+| Input | Type | Required | Default / description |
+| --- | --- | --- | --- |
+| `max_cycle_length` | `integer` | No | Default: `5`. Maximum cycle length to report |
+| `top_n` | `integer` | No | Default: `20`. Maximum number of cycles to return |
 
 ## Example calls
 

@@ -1,7 +1,7 @@
 ---
 title: "Supported inputs"
 description: "The languages, schemas, documents, and media Graphify can map, which extractor handles each, and the optional extras to install."
-keywords: ["supported languages", "file extensions", "terraform hcl", "documents and media", "sql", "oracle", "plsql", "pl/sql", "t-sql", "postgres", "c#", "csharp", "c sharp", "javascript", "typescript", "node.js", "nodejs", "node", "node js", "does graphify support node", "package.json", "esm", "commonjs", "dart", "flutter", "django", "fastapi", "flask", "python web framework", "spring", "micronaut", "egui", "redscript", "unsupported language", "markitdown", "convert docs to markdown for agents", "pdf to markdown for ai", "oracl"]
+keywords: ["supported languages", "file extensions", "terraform hcl", "documents and media", "sql", "oracle", "plsql", "pl/sql", "t-sql", "postgres", "c#", "csharp", "c sharp", "javascript", "typescript", "node.js", "nodejs", "node", "node js", "does graphify support node", "package.json", "esm", "commonjs", "dart", "flutter", "django", "fastapi", "flask", "python web framework", "spring", "micronaut", "egui", "redscript", "unsupported language", "markitdown", "convert docs to markdown for agents", "pdf to markdown for ai", "oracl", "liquid", "shopify", ".liquid", "shopify theme"]
 surface: "both"
 icon: "languages"
 ---
@@ -22,6 +22,7 @@ Graphify supports a growing set of languages and input formats. Parser coverage 
 | OCaml / Common Lisp | `.ml`, `.mli`, `.lisp`, `.cl` | Install `ocaml` or `commonlisp`. |
 | Robot Framework | `.robot`, `.resource` | Install `robot`; uses the official Robot parser. |
 | Salesforce Apex | `.cls`, `.trigger` | Regex-based extraction. |
+| Shopify theme / Liquid | `.liquid` templates; theme JSON and CSS only inside a theme root | Built-in Liquid extractor. Theme JSON is linked only when the file sits under a folder that contains `layout/theme.liquid`, so ordinary `.css` and `.json` files are unchanged. |
 | Package and MCP manifests | `pyproject.toml`, `go.mod`, `pom.xml`, MCP JSON files | Packages, dependency edges, and server configuration context. |
 
 Graphify indexes `.sql` files and works best with PostgreSQL and T-SQL style SQL. Oracle PL/SQL packages and Oracle file types such as `.pls`, `.pks`, `.pkb`, and `.pck` aren't supported yet. To read a live database schema, see [Databases](/open-source/features/databases), which supports Postgres.
@@ -68,11 +69,11 @@ Read those lines as follows:
 
 ## File extensions
 
-In 0.9.97, these are the extensions in `graphify/detect.py`:
+In 0.9.123, these are the extensions in `graphify/detect.py`:
 
 | Group | Extensions |
 | --- | --- |
-| Code (114) | `.py` `.ts` `.tsx` `.js` `.jsx` `.mjs` `.cjs` `.go` `.rs` `.java` `.kt` `.kts` `.scala` `.groovy` `.gradle` `.c` `.h` `.cpp` `.cc` `.hpp` `.cu` `.cs` `.vb` `.fsproj` `.csproj` `.razor` `.cshtml` `.xaml` `.swift` `.m` `.mm` `.rb` `.rake` `.php` `.lua` `.luau` `.zig` `.ex` `.exs` `.erl` `.hrl` `.ml` `.mli` `.jl` `.r` `.dart` `.vue` `.svelte` `.astro` `.sol` `.sql` `.sh` `.bash` `.ps1` `.f90` and other Fortran forms, `.pas` `.dpr` and other Pascal/Delphi forms, `.v` `.sv` `.cbl` `.cob` `.lisp` `.cl` `.robot` `.resource` `.cls` `.trigger` `.tf` `.tfvars` `.hcl` `.json` `.yaml` `.yml`, and more |
+| Code | `.py` `.ts` `.tsx` `.js` `.jsx` `.mjs` `.cjs` `.go` `.rs` `.java` `.kt` `.kts` `.scala` `.groovy` `.gradle` `.c` `.h` `.cpp` `.cc` `.hpp` `.cu` `.cs` `.vb` `.fsproj` `.csproj` `.razor` `.cshtml` `.xaml` `.swift` `.m` `.mm` `.rb` `.rake` `.php` `.lua` `.luau` `.zig` `.ex` `.exs` `.erl` `.hrl` `.ml` `.mli` `.jl` `.r` `.dart` `.vue` `.svelte` `.astro` `.sol` `.sql` `.sh` `.bash` `.ps1` `.liquid` `.f90` and other Fortran forms, `.pas` `.dpr` and other Pascal/Delphi forms, `.v` `.sv` `.cbl` `.cob` `.lisp` `.cl` `.robot` `.resource` `.cls` `.trigger` `.tf` `.tfvars` `.hcl` `.json` `.yaml` `.yml`, and more |
 | Documents | `.md` `.mdx` `.qmd` `.txt` `.rst` `.html` `.skill` `.j2` `.jinja` `.jinja2` |
 | Papers | `.pdf` |
 | Office | `.docx` `.xlsx` |

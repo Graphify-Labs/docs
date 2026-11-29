@@ -23,13 +23,13 @@ Recognition: #2 on Runa Capital's ROSS Index Q3 2026 (top 20 fastest-growing ope
 
 Start here for an overview of Graphify.
 
-- [Graphify docs: shared context for agents](https://docs.graphify.com/index.md): Graphify is shared context for agents and developers. Agents query a knowledge graph of your repositories, with a wiki, memory and PR reviews.
+- [Graphify docs: shared context for agents](https://docs.graphify.com/index.md): Graphify is shared context for agents and developers: a repo knowledge graph, MCP for Claude Code, Cursor and Codex, wiki, memory and PR reviews (YC S26).
 
 ## Graphify: Get started
 
 Use when setting up hosted Graphify: a Graphify account (create one for free while connecting), an indexed repository, and an agent on Graphify MCP.
 
-- [Introduction](https://docs.graphify.com/platform/overview.md): Graphify is shared context for AI coding agents and developers: a code graph, Memory for decisions and incidents, a Wiki and cross-repo PR reviews.
+- [Introduction](https://docs.graphify.com/platform/overview.md): Graphify is shared context for agents and developers: a repo knowledge graph, MCP for Claude Code, Cursor and Codex, wiki, memory and PR reviews (YC S26).
 - [Graphify in 5 minutes](https://docs.graphify.com/platform/quickstart.md): Get started with hosted Graphify in 5 minutes: sign in, index a GitHub repository, and ask your coding agent about it through the hosted MCP server.
 - [Graphify MCP: connect your coding agent](https://docs.graphify.com/platform/graphify-mcp.md): Connect Claude Code, Cursor, Codex, or VS Code to Graphify over MCP with OAuth: the code graph, team Memory and review status. Endpoint, tools, fixes.
 - [Check your agent is using Graphify](https://docs.graphify.com/platform/verify-connection.md): Confirm Cursor, Claude Code, Codex or VS Code is connected to Graphify, run three test prompts, and fix a missing workspace or repositories.

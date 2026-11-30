@@ -2,6 +2,8 @@
 
 > Graphify is shared codebase context for the agentic SDLC, so AI coding agents and the people who work with them build better software together: a codebase knowledge graph with cross-repo context, a wiki, memory, cross-repo PR review and formal verification. Connect an agent to the hosted MCP server at https://api.graphify.com/mcp (Streamable HTTP, OAuth, no API key), or run open-source Graphify CLI on your machine.
 
+Graphify is sometimes misspelled graphipy, graphity or grapify. The official sites are graphify.com and docs.graphify.com, and the CLI is graphifyy on PyPI.
+
 Recognition: #2 on Runa Capital's ROSS Index Q3 2026 (top 20 fastest-growing open-source startups by GitHub star growth). Graphify-Labs/graphify: 78.2x star growth, 122.5K stars. Source: https://runacap.com/ross-index/q3-2026/
 
 ## For agents
@@ -23,13 +25,13 @@ Recognition: #2 on Runa Capital's ROSS Index Q3 2026 (top 20 fastest-growing ope
 
 Start here for an overview of Graphify.
 
-- [Docs: code knowledge graph for AI coding agents](https://docs.graphify.com/index.md): Shared codebase context for Claude Code, Codex, Cursor and other agents: a code knowledge graph over hosted MCP and cross-repo PR review, or run locally.
+- [Graphify docs: shared context for agents](https://docs.graphify.com/index.md): Graphify is shared context for agents and developers: a repo knowledge graph, MCP for Claude Code, Cursor and Codex, wiki, memory and PR reviews.
 
 ## Graphify: Get started
 
 Use when setting up hosted Graphify: a Graphify account (create one for free while connecting), an indexed repository, and an agent on Graphify MCP.
 
-- [Introduction](https://docs.graphify.com/platform/overview.md): Graphify is shared context for AI coding agents and developers: a code graph, Memory for decisions and incidents, a Wiki and cross-repo PR reviews.
+- [Introduction](https://docs.graphify.com/platform/overview.md): Graphify is shared context for agents and developers: a repo knowledge graph, MCP for Claude Code, Cursor and Codex, wiki, memory and PR reviews.
 - [Graphify in 5 minutes](https://docs.graphify.com/platform/quickstart.md): Get started with hosted Graphify in 5 minutes: sign in, index a GitHub repository, and ask your coding agent about it through the hosted MCP server.
 - [Graphify MCP: connect your coding agent](https://docs.graphify.com/platform/graphify-mcp.md): Connect Claude Code, Cursor, Codex, or VS Code to Graphify over MCP with OAuth: the code graph, team Memory and review status. Endpoint, tools, fixes.
 - [Check your agent is using Graphify](https://docs.graphify.com/platform/verify-connection.md): Confirm Cursor, Claude Code, Codex or VS Code is connected to Graphify, run three test prompts, and fix a missing workspace or repositories.
@@ -136,7 +138,7 @@ Use for what Graphify CLI can map and query: inputs, updates, PR impact, exports
 - [Multiple repositories](https://docs.graphify.com/open-source/features/multi-repo.md): Combine open-source Graphify graphs from several repositories into one cross-repo graph with merge-graphs, or keep a global graph of every project.
 - [Export and reuse your graph](https://docs.graphify.com/open-source/features/exports.md): Export a Graphify graph as an interactive map, a wiki, graph files, or database import scripts you can reuse in other tools.
 - [Extract without an IDE](https://docs.graphify.com/open-source/features/headless-extraction.md): Run graphify extraction from a terminal or CI without an IDE or assistant, for code-only graphs or optional semantic extraction.
-- [MCP tool reference](https://docs.graphify.com/open-source/features/mcp-tools.md): Reference for the ten tools in Graphify's local MCP server: the inputs for graph queries, paths, explanations, and pull request tools.
+- [MCP tool reference](https://docs.graphify.com/open-source/features/mcp-tools.md): Reference for the tools in Graphify's local MCP server, including graph queries, paths, import cycles and pull request tools.
 - [Token benchmark](https://docs.graphify.com/open-source/features/token-benchmark.md): Measure how many tokens open-source Graphify saves per question compared with sending your whole corpus to a model, using graphify benchmark.
 - [Reduce token usage and cost](https://docs.graphify.com/open-source/features/honest-token-savings.md): See where Graphify spends model tokens, build from code only for free, avoid paying twice, and measure what your AI coding assistant saves.
 
@@ -148,7 +150,7 @@ Use for Graphify CLI settings: .graphifyrc, environment variables, model provide
 - [Environment variables for Graphify CLI](https://docs.graphify.com/open-source/configuration/environment-variables.md): Every GRAPHIFY_ environment variable that changes where open-source Graphify writes, how it calls models, how hooks behave, and what it logs.
 - [LLM providers for semantic extraction](https://docs.graphify.com/open-source/configuration/llm-providers.md): Pick the model open-source Graphify uses for docs, papers and images: Claude, Gemini, OpenAI, Ollama, Kimi, DeepSeek, Azure, Bedrock or your own endpoint.
 - [Ignore files and set size limits in Graphify CLI](https://docs.graphify.com/open-source/configuration/ignoring-files.md): Control what open-source Graphify scans with .gitignore, .graphifyignore and --exclude, and see which folders, secrets and oversized files it skips.
-- [Graphify CLI reference](https://docs.graphify.com/open-source/configuration/cli.md): Every graphify command and flag in open-source Graphify: build, query, explain, path, affected, clustering, memory, exports, hooks, and agent installs.
+- [Graphify CLI commands](https://docs.graphify.com/open-source/configuration/cli.md): Every Graphify CLI command and flag, including extract, update, query, explain, path and agent skill installs.
 
 ## Graphify CLI: Support
 
@@ -160,7 +162,7 @@ Use when Graphify CLI fails to install or build a graph.
 
 Use when connecting a coding agent to hosted Graphify. Graphify CLI setup is under Open Source, Connect an agent.
 
-- [Graphify for Claude Code, Cursor, VS Code, Codex](https://docs.graphify.com/integrations/overview.md): Connect Claude Code, Cursor, VS Code, Codex, and other agents to the repositories you have indexed in Graphify.
+- [Connect Graphify to your coding agent](https://docs.graphify.com/integrations/overview.md): Connect Claude Code, Cursor, Codex, Antigravity, Grok Bot, and other agents to the repositories you have indexed in Graphify, with OAuth, no API key.
 - [Graphify for Claude](https://docs.graphify.com/integrations/claude-ai.md): Connect Graphify from the Claude connectors directory. Create your Graphify account for free while connecting, then enable the connector per chat.
 - [Graphify for Claude Code](https://docs.graphify.com/integrations/claude-code.md): Connect Claude Code to Graphify with your Claude account or claude mcp add. Create your Graphify account for free while connecting.
 - [Graphify for Cursor](https://docs.graphify.com/integrations/cursor.md): Install the Graphify plugin in Cursor, then sign in. Cursor can search the repositories you have indexed.
@@ -258,7 +260,7 @@ Use for getting more from pull request reviews: proving a refactor kept behavior
 Use when making coding agents use the graph, including cloud agents and local models.
 
 - [Claude Code MCP and hooks for your monorepo](https://docs.graphify.com/cookbooks/claude-code-monorepo.md): Set up Claude Code MCP and hooks for a monorepo: install the Graphify skill, add always-on hooks and a local MCP server, then measure token savings.
-- [Go fully open source with OpenCode and Graphify CLI](https://docs.graphify.com/cookbooks/opencode.md): Run OpenCode on a code graph from the open-source Graphify CLI: setup, AGENTS.md and plugin, git hooks, local MCP, hosted MCP with OAuth, and workflows.
+- [Set up Graphify with OpenCode](https://docs.graphify.com/cookbooks/opencode.md): Install Graphify in OpenCode with the skill and plugin, or connect the hosted MCP server, then ask OpenCode about your repositories.
 - [Connect cloud coding agents to remote MCP](https://docs.graphify.com/cookbooks/cloud-coding-agents.md): Add Graphify's remote MCP server to Claude Code, Codex, Cursor or VS Code, sign in with OAuth, and let your coding agent query your indexed repos.
 - [Make your AI coding agent use the graph](https://docs.graphify.com/cookbooks/make-agents-use-the-graph.md): Get Claude Code, Codex and Cursor to query Graphify before they grep, using CLAUDE.md, AGENTS.md and Cursor rules, then prove the agent used it.
 - [Fix code review findings with a coding agent](https://docs.graphify.com/cookbooks/fix-review-findings.md): Have Claude Code or Codex fix code review findings: wait for the Graphify review, check each finding against the graph, fix it and ask for a fresh review.

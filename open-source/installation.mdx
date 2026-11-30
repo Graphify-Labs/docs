@@ -10,6 +10,8 @@ icon: "download"
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
 
+Graphify CLI is open source at [github.com/Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) under Apache 2.0. Install it with `uv tool install graphifyy`.
+
 <Tip>
 **Want this for your whole team, with nothing to install?** Graphify indexes your GitHub repositories, hosts the graph for you and adds Memory, the Wiki and PR reviews. [Start free](https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=open-source-installation&utm_content=oss-tip) or follow the [Graphify quickstart](/platform/quickstart).
 </Tip>
@@ -19,7 +21,7 @@ import TryCloudCard from '/snippets/try-cloud-card.mdx';
 On macOS or Linux with [uv](#get-uv):
 
 ```bash
-uv tool install --python 3.12 graphifyy
+uv tool install graphifyy
 graphify install
 ```
 
@@ -34,7 +36,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```
 
 ```powershell
-uv tool install --python 3.12 graphifyy
+uv tool install graphifyy
 ```
 
 The command it installs is `graphify`. If you use a virtual environment instead, the Python executable is `.venv\Scripts\python.exe`.
@@ -43,7 +45,7 @@ The command it installs is `graphify`. If you use a virtual environment instead,
 
 | Requirement | Check |
 | --- | --- |
-| Python 3.11.5 or later, below 3.15 | uv installs this. With pip or a virtual environment, `python3 --version` |
+| Python 3.11.5 to 3.14 | uv fetches a compatible version if you need it. With pip or a virtual environment, `python3 --version` |
 | uv or pipx | `uv --version` or `pipx --version` |
 | A coding assistant, for the skill workflow | [Choose an integration](/integrations/overview) |
 
@@ -51,7 +53,7 @@ The standalone CLI works without an assistant. Code-only extraction does not req
 
 ## Get uv
 
-uv downloads Python 3.11.5 or later for Graphify. Install uv for your system, open a new terminal, and run `uv --version`.
+uv fetches Python 3.11.5 to 3.14 if you need it. Install uv for your system, open a new terminal, and run `uv --version`.
 
 <CodeGroup>
 ```bash macOS
@@ -71,10 +73,10 @@ The macOS command is Homebrew. The Linux and Windows commands are uv's own insta
 
 <Tabs>
   <Tab title="uv">
-    Recommended. uv downloads Python 3.11.5 or later if you need it and keeps Graphify in its own tool environment.
+    Recommended. uv fetches Python 3.11.5 to 3.14 if you need it and keeps Graphify in its own tool environment.
 
     ```bash
-    uv tool install --python 3.12 graphifyy
+    uv tool install graphifyy
     ```
   </Tab>
   <Tab title="pipx">
@@ -109,6 +111,8 @@ graphify install --platform codex
 
 The first command detects an assistant. The second targets one explicitly. Run the specific command for each assistant you use.
 
+`graphify install` writes local skill, hook and editor config files. It reads no API keys or tokens and makes no network calls.
+
 Open the assistant in a repository and send `/graphify .`. That message builds the graph for the folder. Follow [Your first knowledge graph](/open-source/quickstart) to read the output and ask a question.
 
 Use `--project` when you want the registration committed with a repository:
@@ -139,16 +143,16 @@ Install only the extras your workflow needs. Quote bracketed names in zsh.
 
 | Capability | uv installation |
 | --- | --- |
-| MCP server | `uv tool install --python 3.12 "graphifyy[mcp]"` |
-| File watching | `uv tool install --python 3.12 "graphifyy[watch]"` |
-| PDFs | `uv tool install --python 3.12 "graphifyy[pdf]"` |
-| SQL parsing | `uv tool install --python 3.12 "graphifyy[sql]"` |
-| Terraform | `uv tool install --python 3.12 "graphifyy[terraform]"` |
-| Office documents | `uv tool install --python 3.12 "graphifyy[office]"` |
-| Local Ollama backend | `uv tool install --python 3.12 "graphifyy[ollama]"` |
-| Leiden clustering | `uv tool install --python 3.12 "graphifyy[leiden]"` |
+| MCP server | `uv tool install "graphifyy[mcp]"` |
+| File watching | `uv tool install "graphifyy[watch]"` |
+| PDFs | `uv tool install "graphifyy[pdf]"` |
+| SQL parsing | `uv tool install "graphifyy[sql]"` |
+| Terraform | `uv tool install "graphifyy[terraform]"` |
+| Office documents | `uv tool install "graphifyy[office]"` |
+| Local Ollama backend | `uv tool install "graphifyy[ollama]"` |
+| Leiden clustering | `uv tool install "graphifyy[leiden]"` |
 
-Combine extras, for example `uv tool install --python 3.12 "graphifyy[mcp,watch]"`. If uv reports an existing installation, use its `--reinstall` option to replace that tool environment with the requested extras.
+Combine extras, for example `uv tool install "graphifyy[mcp,watch]"`. If uv reports an existing installation, use its `--reinstall` option to replace that tool environment with the requested extras.
 
 ## Upgrade
 
@@ -161,7 +165,7 @@ Re-run registration for the assistants you use so their skill files match the pa
 
 ## Command not found
 
-If `graphify` is not on your `PATH` after `uv tool install --python 3.12 graphifyy`, run:
+If `graphify` is not on your `PATH` after `uv tool install graphifyy`, run:
 
 ```bash
 uv tool update-shell

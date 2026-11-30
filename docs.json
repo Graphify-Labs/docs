@@ -624,6 +624,14 @@
       "destination": "/platform/quickstart"
     },
     {
+      "source": "/docs/getting-started",
+      "destination": "/platform/quickstart"
+    },
+    {
+      "source": "/introduction",
+      "destination": "/platform/overview"
+    },
+    {
       "source": "/tutorial",
       "destination": "/platform/quickstart"
     },
@@ -885,7 +893,7 @@
     },
     {
       "source": "/how-it-works",
-      "destination": "/concepts/how-it-works"
+      "destination": "/concepts/architecture"
     },
     {
       "source": "/platform/console-tour",
@@ -965,7 +973,7 @@
     },
     {
       "source": "/platform/how-it-works",
-      "destination": "/concepts/how-it-works"
+      "destination": "/concepts/architecture"
     },
     {
       "source": "/platform/keep-the-graph-fresh",
@@ -1002,6 +1010,90 @@
     {
       "source": "/platform/support/enterprise",
       "destination": "/enterprise/overview"
+    },
+    {
+      "source": "/cli",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/cli-reference",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/open-source/cli-reference",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/configuration",
+      "destination": "/open-source/configuration/graphifyrc"
+    },
+    {
+      "source": "/reference/install",
+      "destination": "/open-source/installation"
+    },
+    {
+      "source": "/open-source/features/mcp",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/platform/mcp",
+      "destination": "/platform/graphify-mcp"
+    },
+    {
+      "source": "/mcp/quickstart",
+      "destination": "/platform/graphify-mcp"
+    },
+    {
+      "source": "/integrations/mcp-local",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/integrations/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/integrations/other-mcp-clients",
+      "destination": "/integrations/other-agents"
+    },
+    {
+      "source": "/integrations/headless-agents",
+      "destination": "/agents/headless"
+    },
+    {
+      "source": "/graphify/memory",
+      "destination": "/platform/memory"
+    },
+    {
+      "source": "/inputs",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/cli/supported-inputs",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/concepts/how-it-works",
+      "destination": "/concepts/architecture"
+    },
+    {
+      "source": "/open-source/features/ignore",
+      "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/open-source/configuration/backends",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/integrations/trae",
+      "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/integrations/trae-cn",
+      "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/open-source/agents/codebuddy",
+      "destination": "/open-source/agents/other"
     }
   ]
 }

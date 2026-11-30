@@ -60,22 +60,34 @@ Real systems span repositories. A combined graph links entities in different rep
 
 <Steps>
   <Step title="Open Combine repositories">
-    Go to the cross-repository view and select **Combine repositories**. If you already have a combined graph, use **Combine graphs** in the right panel.
+    Go to the cross-repository view and select **Combine repositories**. If you already have a combined graph, select **New** on the **Combined graphs** card in the right panel, or open the graph selector and choose **Combine repositories**.
   </Step>
   <Step title="Pick repositories">
     Select two or more repositories.
   </Step>
   <Step title="Name it">
-    Enter a name, or leave it blank to use the suggested one.
+    Enter a name, or leave it blank to use the suggested one, then select **Combine 2 repositories** (the number matches how many you picked).
   </Step>
 </Steps>
 
+If you pick the same repositories as a combined graph you already have, the dialog says **You already have this combined graph** and the button changes to **Open it**, so you don't create a duplicate.
+
 The combined graph is listed under **Combined graphs** in the graph view's right panel, and you can pick it from the graph selector. When you select a node, its **Cross-repo** list shows edges to other repositories, and **What a change could affect** adds a **Cross-repo dependents** list when dependents are in other repositories.
+
+### Edit or delete a combined graph
+
+Owners and admins can change a combined graph after you create it. Open it, then select **Edit combined graph**.
+
+- **Rename it.** Change **Graph name** and select **Save changes**.
+- **Change its repositories.** Check or uncheck repositories and select **Save changes**. A combined graph needs at least two. Saving rebuilds the combined graph, and the graph updates when the build finishes. If the rebuild doesn't start or fails, select **Retry rebuild**.
+- **Delete it.** Select **Delete**, then **Delete combined graph**. This removes the combined graph for everyone in the workspace. Its repositories and their own graphs stay as they are.
+
+You can't delete a combined graph while it's rebuilding. Wait for the current rebuild to finish, then try again.
 
 ### Combined graph limits and states
 
 - A name is 2 to 120 characters.
-- A combined graph holds 1 to 100 repositories from your workspace.
+- A combined graph holds 2 to 100 repositories from your workspace.
 - Rebuilding with the same repositories and unchanged graphs doesn't start new work.
 
 A combined graph moves through `not_started`, `queued`, `running`, then `ready` or `failed`. If it fails, select **Retry build**.

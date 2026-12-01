@@ -41,9 +41,19 @@ Events cover:
 
 Owners, admins, and billing members can read the log through the API. Members cannot.
 
-```
-GET https://api.graphify.com/v1/audit
-Authorization: Bearer <token>
+The endpoint is `/v1/audit` on your Graphify API host. That host is the same origin as your MCP server.
+
+**Base URL**
+
+- Hosted Graphify: `https://api.graphify.com`
+- Private deployment: the origin of your MCP server. If the MCP server is `https://api.graphify.example.com/mcp`, the API host is `https://api.graphify.example.com`. If your MCP URL has a path before `/mcp`, keep that path and replace `/mcp` with `/v1`.
+
+```bash
+# Set this once in your shell. On a private deployment, use your MCP origin instead of the hosted URL.
+export GRAPHIFY_URL=https://api.graphify.com
+
+curl -sS "$GRAPHIFY_URL/v1/audit" \
+  -H "Authorization: Bearer <token>"
 ```
 
 On a private deployment, service logs stay in your environment. On AWS, they go to Splunk (HTTP Event Collector) or CloudWatch, inside your account. Graphify has no access to that environment. You choose which logs to share when you want help.

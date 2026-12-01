@@ -1,21 +1,36 @@
 ---
 title: "Graphify Enterprise"
 sidebarTitle: "Overview"
-description: "Enterprise for organizations that need a private AWS deployment, cross-repo graphs, code insights, and audit controls."
-keywords: ["graphify enterprise", "private deployment", "vpc", "okta", "enterprise security"]
+description: "Shared code intelligence for your developers and AI agents."
+keywords: ["graphify enterprise", "private deployment", "vpc", "okta", "enterprise security", "aws", "gcp", "azure", "shared context for agents and developers", "context for coding agents"]
 surface: "cloud"
 ---
 
-Graphify Enterprise is everything in Teams, plus a private deployment in your AWS account, one graph across your repositories, code insights, and the access and audit controls a security review asks for.
+Connect repositories, architecture documents, and engineering knowledge in one context layer. Understand dependencies across services, assess the impact of changes, and give coding agents the context they need before they act.
+
+Deploy in your AWS, GCP, or Azure environment, connect your identity provider, and manage repository access and audit controls around your enterprise requirements.
 
 <Note>
 Enterprise is provisioned by the Graphify team. There is no checkout. [Talk to us](https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview) to scope a pilot. Prices and hosted plan caps stay on [Plans and pricing](/platform/support/pricing).
 </Note>
 
+## Use cases
+
+| Use case | How Graphify helps |
+| --- | --- |
+| Context for coding agents | Give your existing agents and IDEs shared context across repositories through MCP. Retrieve relevant code, inspect dependencies, and check change impact before proposing a fix. |
+| Code and business knowledge | Bring architecture documents, specifications, and work items into the same investigation as your code, helping teams understand both the implementation and the decisions behind it. |
+| Changes across services | Trace relationships between services, APIs, schemas, and shared code. Investigate downstream impact before reviewing a pull request, upgrading a dependency, or planning a migration. |
+| Security remediation | Give security agents dependency and impact context to help assess what a vulnerability fix could affect, then hand findings to a coding agent and review the proposed changes. |
+| Engineering health | Identify dead and duplicate code, investigate dependencies, and turn findings into actionable tasks with supporting evidence. |
+| Architecture documentation | Use repository wikis and the graph across repositories to understand how services fit together and help engineers get productive faster. |
+
 ## What you get
 
-- **A private deployment** in your AWS account, on private subnets, with your Okta, GitHub Enterprise Server, and Amazon Bedrock. Hosted Graphify at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview) remains available in AWS us-east-1.
-- **One graph for many repositories.** Groups follow HTTP routes, gRPC and contracts, and shared symbols, and a group can have its own wiki.
+Graphify Enterprise includes everything in Teams, plus:
+
+- **A private deployment** in your AWS, GCP, or Azure environment. Hosted Graphify at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview) remains available in AWS us-east-1.
+- **One graph for many repositories.** Groups follow HTTP routes, gRPC and contracts, and shared symbols.
 - **Code insights** computed from the graph and Git history, with the evidence behind each number. No model reads your code to produce them.
 - **Access, data, and audit controls.** Roles, repository teams on a private deployment, encrypted connector tokens, and an audit log owners, admins, and billing members can read.
 
@@ -52,18 +67,18 @@ Deployment, security, cross-repo groups, code insights, agents, and API tokens a
 
 | | Hosted Graphify | Private deployment |
 | --- | --- | --- |
-| Where it runs | Our AWS, us-east-1 | Your AWS account, private subnets |
+| Where it runs | Our AWS, us-east-1 | Your AWS, GCP, or Azure environment |
 | Sign-in | GitHub, Google, GitLab, email | Your Okta (OIDC) |
 | Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server |
 | Models | Our providers | Your Amazon Bedrock, through a VPC endpoint |
 | Network | Public endpoints behind a WAF | Internal load balancer. No internet gateway or NAT required |
 
-See [Deployment options](/enterprise/deployment).
+A private deployment can run in your AWS, GCP, or Azure environment. The table and [Deployment options](/enterprise/deployment) describe the AWS setup.
 
 ## Security
 
 - TLS 1.3 with a FIPS cipher policy at the edge and on internal load balancers.
-- RDS storage encrypted with AWS KMS. Graph artifacts use a KMS key per workspace. Connector and OAuth tokens are encrypted and can be rotated.
+- On AWS, RDS storage is encrypted with AWS KMS. Graph artifacts use a KMS key per workspace. Connector and OAuth tokens are encrypted and can be rotated.
 - Secret files are never indexed. Tokens are scrubbed from logs, job errors, and connector payloads.
 - SOC 2 Type II audit is in progress. An independent penetration test was completed in October 2026. Reports are in the [Trust Center](https://trust.graphify.com). A DPA is available on request.
 

@@ -25,6 +25,8 @@ When the status is **Connected**, Graphify hides **My agent returned repositorie
 
 The same page has a **Connect your agent** card with install steps for your client, a rules block you can copy into `AGENTS.md` / `CLAUDE.md` / your client's rules file, and (once a repository is indexed) **Try it on your repository** starter tasks drawn from your code. Starter tasks are one-click handoffs; after a task finishes you can **Run again** for a fresh receipt instead of replaying a consumed one.
 
+If the workspace has more than one repository, pick which one the starter tasks use from **Task repository**. It starts on your default repository and only changes this task. Your agent setup stays the same. Repositories that aren't ready yet show their status in the list, such as **Indexing** or **Queued**.
+
 ## Step 1: Check the server is connected
 
 Your client should list a server named `graphify` at `https://api.graphify.com/mcp`, signed in, with its tools showing.

@@ -31,7 +31,7 @@ Yes. Graphify indexes `.kt` and `.kts` files and extracts classes, objects, func
 No. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing) for trials and what each plan includes.
 </Accordion>
 <Accordion title="Which branch does Graphify index?">
-The default branch. A push to another branch, or a pull request, does not change the repository graph. Pull requests get their own review against that graph.
+On hosted Graphify, the default branch. A push to another branch, or a pull request, does not change the repository graph. Pull requests get their own review against that graph. [Enterprise can index multiple branches](/enterprise/repositories#index-more-than-one-branch), each with its own graph.
 </Accordion>
 <Accordion title="How does Graphify compare to codebase-memory-mcp?">
 A comparison of Graphify and codebase-memory-mcp is on the [Graphify vs codebase-memory-mcp](https://graphify.com/vs/codebase-memory-mcp?utm_source=docs&utm_medium=link&utm_campaign=platform-support-faqs) page.
@@ -58,7 +58,7 @@ See [Repositories and builds](/platform/repositories).
 Open **Builds**, filter to the repository, and choose **Retry** on the latest failed build. On **Repositories**, a failed repository's **Options** also offer **Retry indexing**. Both index the current head of the default branch, not the commit that failed. An indexed, enabled repository that is still on GitHub offers **Reindex now** in the same menu, which rebuilds the graph from that current head.
 </Accordion>
 <Accordion title="An answer misses code I can see locally">
-Graphify indexes the default branch. Push the code there and wait for **Indexed**. Uncommitted work and other branches are not in the graph.
+Hosted Graphify indexes the default branch. Push the code there and wait for **Indexed**. Uncommitted work and other branches are not in the graph. On Enterprise, other work branches can be indexed too. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
 </Accordion>
 </AccordionGroup>
 
@@ -90,7 +90,7 @@ No. Workspace allowances are shared across the workspace and do not multiply by 
 
 <AccordionGroup>
 <Accordion title="When does Graphify review a pull request?">
-When it is opened, reopened, or marked ready for review. Pushing new commits does not start a review by itself. A repository owner, member, or collaborator comments `@graphify review` on the pull request to run one. Each review analyzes the full pull request, from where it branched to its latest commit. See [Pull request reviews](/platform/reviews).
+On hosted Graphify, when it is opened, reopened, or marked ready for review. Pushing new commits does not start a review by itself. A repository owner, member, or collaborator comments `@graphify review` on the pull request to run one. Each review analyzes the full pull request, from where it branched to its latest commit. See [Pull request reviews](/platform/reviews). On Enterprise, a new commit on the pull request also starts another review. See [Review and verification policy](/enterprise/review-policy).
 </Accordion>
 <Accordion title="How is the merge confidence score worked out?">
 Each completed review scores the pull request from 1 to 5 using confirmed findings only. A P0 or P1 bug gives 1/5 or 2/5, **Fix before merging**. A P2 bug or a bug with no priority gives 3/5, **Review before merging**. A single P2 bug with limited reach gives 4/5 but still says **Review before merging**. Only P3 bugs or cleanup suggestions give 4/5, and nothing found gives 5/5, both **Looks safe to merge**. Possible issues the review couldn't confirm never change the score, but a review with any of them says **Nothing blocking · N possible issues to check** instead of **Looks safe to merge**. A review that stopped early is scored on what it found. See [Merge confidence score](/platform/reviews#merge-confidence-score).

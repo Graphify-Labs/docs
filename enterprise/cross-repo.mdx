@@ -1,0 +1,63 @@
+---
+title: "Cross-repo groups"
+sidebarTitle: "Cross-repo groups"
+description: "Combine repositories into one code graph that follows calls, routes, and contracts between services, for impact analysis across microservices."
+keywords: ["cross-repo", "cross-repository", "combined graph", "microservices", "multi-repo", "cross-service impact", "polyrepo"]
+surface: "cloud"
+icon: "share-2"
+---
+
+Most systems span many repositories. A cross-repo group is one graph for all of them.
+
+## Create a group
+
+Graphify links repositories where they actually connect:
+
+- **HTTP routes.** A frontend `fetch("/api/orders")` linked to the handler that serves it.
+- **gRPC and contracts.** Clients linked to the services and schemas they use.
+- **Shared symbols.** Code in one repository that references code in another.
+
+<Steps>
+  <Step title="Open Combine repositories">
+    Go to the cross-repository view and select **Combine repositories**. If you already have a combined graph, select **New** on the **Combined graphs** card in the right panel, or open the graph selector and choose **Combine repositories**.
+  </Step>
+  <Step title="Pick repositories">
+    Select two or more repositories. Each one must already be indexed.
+  </Step>
+  <Step title="Name it">
+    Enter a name, or leave it blank to use the suggested one, then select **Combine 2 repositories** (the number matches how many you picked).
+  </Step>
+</Steps>
+
+If you pick the same repositories as a combined graph you already have, the dialog says **You already have this combined graph** and the button changes to **Open it**, so you don't create a duplicate.
+
+The combined graph is listed under **Combined graphs** in the graph view's right panel, and you can pick it from the graph selector. It moves through `not_started`, `queued`, `running`, then `ready` or `failed`. If it fails, select **Retry build**. The group updates when any member repository changes.
+
+### Edit or delete a combined graph
+
+Owners and admins can change a combined graph after you create it. Open it, then select **Edit combined graph**.
+
+- **Rename it.** Change **Graph name** and select **Save changes**.
+- **Change its repositories.** Check or uncheck repositories and select **Save changes**. A combined graph needs at least two. Saving rebuilds the combined graph, and the graph updates when the build finishes. If the rebuild doesn't start or fails, select **Retry rebuild**.
+- **Delete it.** Select **Delete**, then **Delete combined graph**. This removes the combined graph for everyone in the workspace. Its repositories and their own graphs stay as they are.
+
+You can't delete a combined graph while it's rebuilding. Wait for the current rebuild to finish, then try again.
+
+On a private deployment, a group can be assigned to a repository team the same way a repository can.
+
+How to read a node, share a `?group=` link, and query the group from an agent are on [Graphs](/platform/graphs). An agent targets the group by the id `list_repositories` returns with `kind: "workspace"`.
+
+## What a group is for
+
+- **Impact across services.** See which services a change can affect before it merges. A review comment can include a **Cross-repo impact** section. See [Reviews](/platform/reviews).
+- **Agent context.** Callers, impact, and tests-for run across the group when that group is selected.
+
+Enterprise does not apply a plan cap on group size. A combined graph still holds 2 to 100 repositories. How a group is built is the same procedure as on [Graphs](/platform/graphs).
+
+## Wikis
+
+Every repository gets a generated wiki: architecture, areas, key flows, and how-tos, linked to the code they describe and refreshed as the code changes.
+
+<Note>
+A model writes wiki pages from your graph. Each page links to the code it describes, so a reader can check it. See [Models and data](/enterprise/models).
+</Note>

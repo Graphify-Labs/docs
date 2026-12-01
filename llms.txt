@@ -96,68 +96,6 @@ Use for errors, rate limits, pricing, security, or moving from Graphify CLI to h
 - [Move from Graphify CLI](https://docs.graphify.com/platform/support/move-from-local.md): Move a repository from the local graphifyy package to Graphify: connect it, point assistants at the hosted MCP server, and keep a way back.
 - [Migrating from Sourcegraph Cody](https://docs.graphify.com/platform/support/migrate-from-cody.md): Move from Sourcegraph Cody to Graphify: sign in at app.graphify.com, index your repositories, and connect your agent over MCP.
 
-## Graphify CLI: Get started
-
-Use only when the user wants open-source Graphify on their machine: install graphifyy, build a graph, or serve it over MCP.
-
-- [Introduction to Graphify CLI](https://docs.graphify.com/open-source/overview.md): Open-source Graphify, the graphifyy package, builds a deterministic code knowledge graph on your machine with no vector store or hosted service.
-- [Graphify CLI quickstart: map a repo and ask it](https://docs.graphify.com/open-source/quickstart.md): Install graphifyy, map a repository with the agent skill or the terminal, and ask your first question. Code is parsed on your machine with no API key.
-- [Install graphifyy (Graphify CLI) with uv or pipx](https://docs.graphify.com/open-source/installation.md): Install the official graphifyy package with uv or pipx, fix PATH if graphify is missing, and register the Graphify skill. Or use hosted Graphify.
-- [MCP server quickstart: serve your graph](https://docs.graphify.com/open-source/mcp-server.md): Run graphify-mcp over stdio for one agent or over streamable HTTP for a team, then call query_graph and the other graph tools from any MCP client.
-- [Self-host the Graphify MCP server with Docker](https://docs.graphify.com/open-source/self-host.md): Build the open-source Graphify Docker image from source and run graphify-mcp over streamable HTTP so your whole team queries one graph.
-
-## Graphify CLI: Connect an agent
-
-Use when installing open-source Graphify CLI into a coding agent. Hosted Graphify setup stays under Integrations.
-
-- [Connect Graphify CLI to a coding agent](https://docs.graphify.com/open-source/agents/overview.md): Install the open-source graphifyy skill so a coding agent can build and query a graph on your machine.
-- [Graphify CLI for Claude Code](https://docs.graphify.com/open-source/agents/claude-code.md): Install the open-source Graphify skill in Claude Code and build the graph on your machine.
-- [Graphify CLI for Cursor](https://docs.graphify.com/open-source/agents/cursor.md): Install the open-source Graphify skill in Cursor and build the graph on your machine.
-- [Graphify CLI for Codex](https://docs.graphify.com/open-source/agents/codex.md): Install the open-source Graphify skill in Codex and build the graph on your machine.
-- [Graphify CLI for VS Code and Copilot](https://docs.graphify.com/open-source/agents/vscode.md): Install the open-source Graphify skill for Copilot CLI, or the VS Code integration, and query a local graph.
-- [Graphify CLI for Gemini CLI](https://docs.graphify.com/open-source/agents/gemini-cli.md): Install the open-source Graphify skill in Gemini CLI and build the graph on your machine.
-- [Graphify CLI for Hermes](https://docs.graphify.com/open-source/agents/hermes.md): Install the open-source Graphify skill in Hermes so it checks a local graph before reading source.
-- [Graphify CLI for other coding agents](https://docs.graphify.com/open-source/agents/other.md): Install the open-source Graphify skill in OpenCode, Antigravity, Cline, Zed, Pi, and other agents.
-
-## Graphify CLI: Features
-
-Use for what Graphify CLI can map and query: inputs, updates, PR impact, exports and its MCP tools.
-
-- [Vibe coding with Graphify CLI](https://docs.graphify.com/open-source/vibe-coding.md): Set up open-source Graphify so your coding agent checks the knowledge graph before it greps or reads files, and the graph stays current while you code.
-- [Supported inputs](https://docs.graphify.com/open-source/features/languages.md): The languages, schemas, documents, and media Graphify can map, which extractor handles each, and the optional extras to install.
-- [Documents, papers, and media](https://docs.graphify.com/open-source/features/documents-and-media.md): Add Markdown, PDFs, Office files, images, video, audio, web pages, and Google Workspace files to your open-source Graphify graph with semantic extraction.
-- [Databases and package graphs](https://docs.graphify.com/open-source/features/databases.md): Map a live PostgreSQL schema and Rust crate dependencies into your open-source Graphify graph, alongside the code that uses them.
-- [Deduplication and symbol resolution](https://docs.graphify.com/open-source/features/deduplication.md): How open-source Graphify links calls and imports across files, tags every edge with its confidence, and merges duplicate entities without guessing.
-- [Community detection in Graphify CLI](https://docs.graphify.com/open-source/features/community-detection.md): How open-source Graphify groups your code into communities with Leiden clustering, names them, and keeps their IDs stable as the graph changes.
-- [Keep the graph current](https://docs.graphify.com/open-source/features/incremental-updates.md): Keep your code knowledge graph current: refresh only changed files, exclude noisy paths, and recover from stale graphify output.
-- [Keep your code graph up to date](https://docs.graphify.com/open-source/features/keep-the-graph-fresh.md): Keep your Graphify code graph up to date with git hooks or graphify watch. See what each refreshes, how to check it works, and the known limits.
-- [Ask better graph questions](https://docs.graphify.com/open-source/features/querying.md): Ask better questions of your code knowledge graph with graphify query, path, and explain, and pick the right command for each kind of question.
-- [Trace callers and paths between symbols](https://docs.graphify.com/open-source/features/trace.md): Use open-source Graphify CLI commands to find a symbol, see who calls it, and check whether two names connect in the code graph, or ask a hosted agent.
-- [Record useful findings](https://docs.graphify.com/open-source/features/work-memory.md): Save useful findings from graph queries in graphify and turn previous investigations into lessons your assistant can reuse.
-- [Review pull requests locally with graphify prs](https://docs.graphify.com/open-source/features/pr-impact.md): Review pull requests locally with graphify prs: see the impact of each change, find overlapping PRs with --conflicts, and rank the queue with --triage.
-- [Multiple repositories](https://docs.graphify.com/open-source/features/multi-repo.md): Combine open-source Graphify graphs from several repositories into one cross-repo graph with merge-graphs, or keep a global graph of every project.
-- [Export and reuse your graph](https://docs.graphify.com/open-source/features/exports.md): Export a Graphify graph as an interactive map, a wiki, graph files, or database import scripts you can reuse in other tools.
-- [Extract without an IDE](https://docs.graphify.com/open-source/features/headless-extraction.md): Run graphify extraction from a terminal or CI without an IDE or assistant, for code-only graphs or optional semantic extraction.
-- [MCP tool reference](https://docs.graphify.com/open-source/features/mcp-tools.md): Reference for the tools in Graphify's local MCP server, including graph queries, paths, import cycles and pull request tools.
-- [Token benchmark](https://docs.graphify.com/open-source/features/token-benchmark.md): Measure how many tokens open-source Graphify saves per question compared with sending your whole corpus to a model, using graphify benchmark.
-- [Reduce token usage and cost](https://docs.graphify.com/open-source/features/honest-token-savings.md): See where Graphify spends model tokens, build from code only for free, avoid paying twice, and measure what your AI coding assistant saves.
-
-## Graphify CLI: Configuration
-
-Use for Graphify CLI settings: .graphifyrc, environment variables, model providers, ignore files and CLI flags.
-
-- [Project settings with .graphifyrc](https://docs.graphify.com/open-source/configuration/graphifyrc.md): Use a .graphifyrc file at your repository root to map ambiguous file extensions to a language and set the HTML node limit your git hooks use.
-- [Environment variables for Graphify CLI](https://docs.graphify.com/open-source/configuration/environment-variables.md): Every GRAPHIFY_ environment variable that changes where open-source Graphify writes, how it calls models, how hooks behave, and what it logs.
-- [LLM providers for semantic extraction](https://docs.graphify.com/open-source/configuration/llm-providers.md): Pick the model open-source Graphify uses for docs, papers and images: Claude, Gemini, OpenAI, Ollama, Kimi, DeepSeek, Azure, Bedrock or your own endpoint.
-- [Ignore files and set size limits in Graphify CLI](https://docs.graphify.com/open-source/configuration/ignoring-files.md): Control what open-source Graphify scans with .gitignore, .graphifyignore and --exclude, and see which folders, secrets and oversized files it skips.
-- [Graphify CLI commands](https://docs.graphify.com/open-source/configuration/cli.md): Every Graphify CLI command and flag, including extract, update, query, explain, path and agent skill installs.
-
-## Graphify CLI: Support
-
-Use when Graphify CLI fails to install or build a graph.
-
-- [Troubleshoot Graphify CLI](https://docs.graphify.com/open-source/troubleshooting.md): Fix common Graphify problems: install errors, an empty or stale graph, and MCP server connection issues in Claude Code, Cursor, and other clients.
-
 ## Integrations: Coding agents
 
 Use when connecting a coding agent to hosted Graphify. Graphify CLI setup is under Open Source, Connect an agent.
@@ -285,6 +223,99 @@ Use for CI comments on pull requests and self-hosting a shared MCP server.
 
 - [Post change impact comments on every PR](https://docs.graphify.com/cookbooks/pr-impact-comment-ci.md): Build a Graphify code graph in GitHub Actions and post each pull request's change impact, communities touched and changed files as a PR comment.
 - [Self-host a shared MCP server for your team](https://docs.graphify.com/cookbooks/self-host-shared-mcp.md): Run the open-source Graphify MCP server over HTTP in Docker with an API key, so your whole team and its agents query one shared code graph.
+
+## Enterprise: Start
+
+Use when evaluating or starting Graphify Enterprise: the overview and the first setup steps.
+
+- [Graphify Enterprise](https://docs.graphify.com/enterprise/overview.md): Shared code and infra intelligence for your developers and AI agents.
+- [Set up Enterprise](https://docs.graphify.com/enterprise/getting-started.md): The order an admin follows to stand up Graphify Enterprise, and what can wait until the first repositories are in use.
+
+## Enterprise: Set up
+
+Use when setting up a Graphify Enterprise workspace: sign-in, members, repositories, reviews, models, connectors, and usage.
+
+- [Create your workspace](https://docs.graphify.com/enterprise/workspace.md): What a Graphify workspace holds, how to create one on Enterprise, and how a private deployment admin manages several.
+- [Sign in and SSO with OIDC](https://docs.graphify.com/enterprise/sign-in.md): How people sign in to hosted Graphify, and how a private deployment uses SSO over OIDC, such as Okta, for the web app and MCP clients.
+- [Members, roles, and teams](https://docs.graphify.com/enterprise/members.md): Who can invite, manage repositories, read the audit log, and open billing, plus repository teams on a private deployment.
+- [Connect repositories](https://docs.graphify.com/enterprise/repositories.md): Connect GitHub, GitLab, Azure DevOps, GitHub Enterprise Server, or GitLab Enterprise, choose repositories, and keep each graph current.
+- [Review and verification policy](https://docs.graphify.com/enterprise/review-policy.md): How Enterprise reviews pull requests, re-runs a review on every new commit, and what custom rules and formal verification mean.
+- [Models and data](https://docs.graphify.com/enterprise/models.md): Which models Graphify uses, what each one sees, and how a private deployment keeps model calls in your AWS, GCP, or Azure environment.
+- [Connectors](https://docs.graphify.com/enterprise/connectors.md): Connect Slack, Confluence, Google Drive, Jira, Linear, and Sentry so tickets, docs, and errors sit next to the code they describe.
+- [Usage and audit](https://docs.graphify.com/enterprise/usage.md): Where to see builds, reviews, and verification, and who can read the audit log of administrative actions.
+
+## Enterprise: Reference
+
+Use for Enterprise reference: deployment, security, cross-repo graphs, code insights, MCP, and plans.
+
+- [Deployment options: hosted or self-hosted](https://docs.graphify.com/enterprise/deployment.md): Run hosted Graphify in AWS us-east-1, or a self-hosted private deployment in your AWS, GCP, or Azure environment.
+- [Security and data handling](https://docs.graphify.com/enterprise/security.md): Encryption, isolation, data residency, retention, and deletion for Graphify Enterprise, plus the reports a security review asks for.
+- [Cross-repo groups](https://docs.graphify.com/enterprise/cross-repo.md): Combine repositories into one code graph that follows calls, routes, and contracts between services, for impact analysis across microservices.
+- [Code insights](https://docs.graphify.com/enterprise/insights.md): Engineering health computed from your graph and Git history: dead code, duplication, hotspots, dependencies, drift, and verified change share.
+- [MCP and agents](https://docs.graphify.com/enterprise/mcp.md): Connect coding agents to your organization's graph with the hosted MCP server, a personal sign-in, or a workspace token.
+- [API tokens and support](https://docs.graphify.com/enterprise/plans.md): Workspace API tokens for agents, CI, and telemetry, and how Enterprise support works.
+
+## Graphify CLI: Get started
+
+Use only when the user wants open-source Graphify on their machine: install graphifyy, build a graph, or serve it over MCP.
+
+- [Introduction to Graphify CLI](https://docs.graphify.com/open-source/overview.md): Open-source Graphify, the graphifyy package, builds a deterministic code knowledge graph on your machine with no vector store or hosted service.
+- [Graphify CLI quickstart: map a repo and ask it](https://docs.graphify.com/open-source/quickstart.md): Install graphifyy, map a repository with the agent skill or the terminal, and ask your first question. Code is parsed on your machine with no API key.
+- [Install graphifyy (Graphify CLI) with uv or pipx](https://docs.graphify.com/open-source/installation.md): Install the official graphifyy package with uv or pipx, fix PATH if graphify is missing, and register the Graphify skill. Or use hosted Graphify.
+- [MCP server quickstart: serve your graph](https://docs.graphify.com/open-source/mcp-server.md): Run graphify-mcp over stdio for one agent or over streamable HTTP for a team, then call query_graph and the other graph tools from any MCP client.
+- [Self-host the Graphify MCP server with Docker](https://docs.graphify.com/open-source/self-host.md): Build the open-source Graphify Docker image from source and run graphify-mcp over streamable HTTP so your whole team queries one graph.
+
+## Graphify CLI: Connect an agent
+
+Use when installing open-source Graphify CLI into a coding agent. Hosted Graphify setup stays under Integrations.
+
+- [Connect Graphify CLI to a coding agent](https://docs.graphify.com/open-source/agents/overview.md): Install the open-source graphifyy skill so a coding agent can build and query a graph on your machine.
+- [Graphify CLI for Claude Code](https://docs.graphify.com/open-source/agents/claude-code.md): Install the open-source Graphify skill in Claude Code and build the graph on your machine.
+- [Graphify CLI for Cursor](https://docs.graphify.com/open-source/agents/cursor.md): Install the open-source Graphify skill in Cursor and build the graph on your machine.
+- [Graphify CLI for Codex](https://docs.graphify.com/open-source/agents/codex.md): Install the open-source Graphify skill in Codex and build the graph on your machine.
+- [Graphify CLI for VS Code and Copilot](https://docs.graphify.com/open-source/agents/vscode.md): Install the open-source Graphify skill for Copilot CLI, or the VS Code integration, and query a local graph.
+- [Graphify CLI for Gemini CLI](https://docs.graphify.com/open-source/agents/gemini-cli.md): Install the open-source Graphify skill in Gemini CLI and build the graph on your machine.
+- [Graphify CLI for Hermes](https://docs.graphify.com/open-source/agents/hermes.md): Install the open-source Graphify skill in Hermes so it checks a local graph before reading source.
+- [Graphify CLI for other coding agents](https://docs.graphify.com/open-source/agents/other.md): Install the open-source Graphify skill in OpenCode, Antigravity, Cline, Zed, Pi, and other agents.
+
+## Graphify CLI: Features
+
+Use for what Graphify CLI can map and query: inputs, updates, PR impact, exports and its MCP tools.
+
+- [Vibe coding with Graphify CLI](https://docs.graphify.com/open-source/vibe-coding.md): Set up open-source Graphify so your coding agent checks the knowledge graph before it greps or reads files, and the graph stays current while you code.
+- [Supported inputs](https://docs.graphify.com/open-source/features/languages.md): The languages, schemas, documents, and media Graphify can map, which extractor handles each, and the optional extras to install.
+- [Documents, papers, and media](https://docs.graphify.com/open-source/features/documents-and-media.md): Add Markdown, PDFs, Office files, images, video, audio, web pages, and Google Workspace files to your open-source Graphify graph with semantic extraction.
+- [Databases and package graphs](https://docs.graphify.com/open-source/features/databases.md): Map a live PostgreSQL schema and Rust crate dependencies into your open-source Graphify graph, alongside the code that uses them.
+- [Deduplication and symbol resolution](https://docs.graphify.com/open-source/features/deduplication.md): How open-source Graphify links calls and imports across files, tags every edge with its confidence, and merges duplicate entities without guessing.
+- [Community detection in Graphify CLI](https://docs.graphify.com/open-source/features/community-detection.md): How open-source Graphify groups your code into communities with Leiden clustering, names them, and keeps their IDs stable as the graph changes.
+- [Keep the graph current](https://docs.graphify.com/open-source/features/incremental-updates.md): Keep your code knowledge graph current: refresh only changed files, exclude noisy paths, and recover from stale graphify output.
+- [Keep your code graph up to date](https://docs.graphify.com/open-source/features/keep-the-graph-fresh.md): Keep your Graphify code graph up to date with git hooks or graphify watch. See what each refreshes, how to check it works, and the known limits.
+- [Ask better graph questions](https://docs.graphify.com/open-source/features/querying.md): Ask better questions of your code knowledge graph with graphify query, path, and explain, and pick the right command for each kind of question.
+- [Trace callers and paths between symbols](https://docs.graphify.com/open-source/features/trace.md): Use open-source Graphify CLI commands to find a symbol, see who calls it, and check whether two names connect in the code graph, or ask a hosted agent.
+- [Record useful findings](https://docs.graphify.com/open-source/features/work-memory.md): Save useful findings from graph queries in graphify and turn previous investigations into lessons your assistant can reuse.
+- [Review pull requests locally with graphify prs](https://docs.graphify.com/open-source/features/pr-impact.md): Review pull requests locally with graphify prs: see the impact of each change, find overlapping PRs with --conflicts, and rank the queue with --triage.
+- [Multiple repositories](https://docs.graphify.com/open-source/features/multi-repo.md): Combine open-source Graphify graphs from several repositories into one cross-repo graph with merge-graphs, or keep a global graph of every project.
+- [Export and reuse your graph](https://docs.graphify.com/open-source/features/exports.md): Export a Graphify graph as an interactive map, a wiki, graph files, or database import scripts you can reuse in other tools.
+- [Extract without an IDE](https://docs.graphify.com/open-source/features/headless-extraction.md): Run graphify extraction from a terminal or CI without an IDE or assistant, for code-only graphs or optional semantic extraction.
+- [MCP tool reference](https://docs.graphify.com/open-source/features/mcp-tools.md): Reference for the tools in Graphify's local MCP server, including graph queries, paths, import cycles and pull request tools.
+- [Token benchmark](https://docs.graphify.com/open-source/features/token-benchmark.md): Measure how many tokens open-source Graphify saves per question compared with sending your whole corpus to a model, using graphify benchmark.
+- [Reduce token usage and cost](https://docs.graphify.com/open-source/features/honest-token-savings.md): See where Graphify spends model tokens, build from code only for free, avoid paying twice, and measure what your AI coding assistant saves.
+
+## Graphify CLI: Configuration
+
+Use for Graphify CLI settings: .graphifyrc, environment variables, model providers, ignore files and CLI flags.
+
+- [Project settings with .graphifyrc](https://docs.graphify.com/open-source/configuration/graphifyrc.md): Use a .graphifyrc file at your repository root to map ambiguous file extensions to a language and set the HTML node limit your git hooks use.
+- [Environment variables for Graphify CLI](https://docs.graphify.com/open-source/configuration/environment-variables.md): Every GRAPHIFY_ environment variable that changes where open-source Graphify writes, how it calls models, how hooks behave, and what it logs.
+- [LLM providers for semantic extraction](https://docs.graphify.com/open-source/configuration/llm-providers.md): Pick the model open-source Graphify uses for docs, papers and images: Claude, Gemini, OpenAI, Ollama, Kimi, DeepSeek, Azure, Bedrock or your own endpoint.
+- [Ignore files and set size limits in Graphify CLI](https://docs.graphify.com/open-source/configuration/ignoring-files.md): Control what open-source Graphify scans with .gitignore, .graphifyignore and --exclude, and see which folders, secrets and oversized files it skips.
+- [Graphify CLI commands](https://docs.graphify.com/open-source/configuration/cli.md): Every Graphify CLI command and flag, including extract, update, query, explain, path and agent skill installs.
+
+## Graphify CLI: Support
+
+Use when Graphify CLI fails to install or build a graph.
+
+- [Troubleshoot Graphify CLI](https://docs.graphify.com/open-source/troubleshooting.md): Fix common Graphify problems: install errors, an empty or stale graph, and MCP server connection issues in Claude Code, Cursor, and other clients.
 
 ## Changelog
 

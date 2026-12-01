@@ -59,6 +59,9 @@ WHEN_TO_USE = {
     ("Cookbooks", "Agents"): "Use when making coding agents use the graph, including cloud agents and local models.",
     ("Cookbooks", "Data"): "Use for databases, graph exports and meeting or video sources.",
     ("Cookbooks", "CI and Ops"): "Use for CI comments on pull requests and self-hosting a shared MCP server.",
+    ("Enterprise", "Start"): "Use when evaluating or starting Graphify Enterprise: the overview and the first setup steps.",
+    ("Enterprise", "Set up"): "Use when setting up a Graphify Enterprise workspace: sign-in, members, repositories, reviews, models, connectors, and usage.",
+    ("Enterprise", "Reference"): "Use for Enterprise reference: deployment, security, cross-repo graphs, code insights, MCP, and plans.",
     ("Changelog", "Changelog"): "Use for what changed and when.",
 }
 

@@ -1,0 +1,94 @@
+---
+title: "Deployment options: hosted or self-hosted"
+sidebarTitle: "Deployment"
+description: "Run hosted Graphify in AWS us-east-1, or a self-hosted private deployment in your AWS, GCP, or Azure environment."
+keywords: ["graphify self hosted", "self-hosted", "private deployment", "on-premises", "on-prem", "vpc", "byoc", "terraform", "github enterprise server", "gitlab enterprise", "azure devops", "bedrock", "aws", "gcp", "azure", "network egress"]
+surface: "cloud"
+icon: "container"
+---
+
+Graphify Enterprise runs in one of two places. Hosted Graphify is the product we run for you in AWS us-east-1. A private deployment is the self-hosted option: Graphify runs in your AWS, GCP, or Azure environment, so code and model calls stay on your network.
+
+| | Hosted Graphify | Private deployment |
+| --- | --- | --- |
+| Where it runs | Our AWS, us-east-1 | Your AWS, GCP, or Azure environment |
+| Sign-in | GitHub, Google, GitLab, email | Your identity provider over OIDC, such as Okta |
+| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise |
+| Models | Our providers. See [Models and data](/enterprise/models) | You choose the model IDs in your environment. No code, prompt, or output is sent to Graphify or to any other model provider. On AWS, Amazon Bedrock through a VPC endpoint. See [Models and data](/enterprise/models) |
+| Network | Public endpoints behind a WAF | Internal load balancer on your private network. On AWS, no internet gateway or NAT required |
+| Workspaces | One or more | Several, from the Admin console |
+| Repository teams | No | Yes, with row-level security |
+| Logs | Ours | Your logging service. On AWS, Splunk or CloudWatch |
+| Upgrades | Continuous | A versioned release you apply |
+| Limits | No plan caps on Enterprise | Sized with you. A reference size is 200 repositories and 100 users |
+
+## How a private deployment works
+
+1. Your Git provider tells the deployment about pushes and pull requests.
+2. The deployment parses each repository into a graph inside your environment. Building the graph does not use a model.
+3. Reviews, wiki pages, and suggested fixes call the models you configured in your environment.
+4. People and coding agents sign in through your identity provider and query the graph over the web app and MCP.
+5. Logs go to your logging service. Graphify has no access to your environment.
+
+## What runs in your environment
+
+A private deployment can run in AWS, GCP, or Azure. The components below are the AWS setup. GCP and Azure deployments are scoped with you.
+
+- **Compute.** On AWS, containers on Amazon ECS (Fargate), in private subnets.
+- **Data.** On AWS, Amazon RDS for PostgreSQL, encrypted with your KMS key. Amazon S3 for graph artifacts. Amazon SQS for jobs.
+- **Ingress.** On AWS, an internal Application Load Balancer, reachable only from your network.
+- **Models.** On AWS, Amazon Bedrock through a VPC interface endpoint.
+- **Egress.** On AWS, none required for models. If your Git server or Confluence is outside the VPC, traffic can use your egress proxy. Internal certificate authorities are trusted.
+- **Images.** On AWS, each release is published to Amazon ECR in your account. The running services do not pull from the public internet.
+
+## Install
+
+The steps below describe an AWS install. A GCP or Azure install is scoped with you.
+
+<Steps>
+  <Step title="Prerequisites">
+    An AWS, GCP, or Azure environment, an Okta tenant, and a Git provider (GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise). For AWS, you also need a region where the Bedrock models you want are enabled, and a VPC with private subnets.
+  </Step>
+  <Step title="Receive the release">
+    Each release is versioned and includes a changelog.
+  </Step>
+  <Step title="Fill in Terraform">
+    For an AWS install: VPC and subnets, Okta issuer and client IDs, your Git provider settings (for GitHub Enterprise Server, the URL and app credentials), Bedrock model IDs, and Confluence Data Center and Splunk settings if you use them.
+  </Step>
+  <Step title="Apply">
+    Terraform creates the database, storage, queues, services, and load balancer.
+  </Step>
+  <Step title="Connect your Git provider">
+    For GitHub Enterprise Server, create the GitHub App on your instance and install it on your organizations. For Azure DevOps or GitLab Enterprise, connect that provider.
+  </Step>
+  <Step title="Sign in">
+    Sign in as the first deployment admin and open the Admin console.
+  </Step>
+</Steps>
+
+## Upgrades
+
+On AWS, apply the next versioned bundle with Terraform. The changelog lists every change and any migration step.
+
+Graphify has no access to your environment. When you want help, the log-sharing runbook shows which logs to export. You choose what to send.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Is a private deployment the same as self-hosted Graphify?">
+    Yes. A private deployment is a separate Graphify installation that runs in your AWS, GCP, or Azure environment. You apply each release, and Graphify has no access to it.
+  </Accordion>
+  <Accordion title="Can Graphify see our code in a private deployment?">
+    No. Code is parsed and stored in your environment, and model calls go to the models you configured there. You choose which logs to share when you want help.
+  </Accordion>
+  <Accordion title="Which cloud should we choose?">
+    Use the cloud where your code and identity already live. The install steps on this page describe AWS. GCP and Azure deployments are scoped with you.
+  </Accordion>
+  <Accordion title="How big can a private deployment be?">
+    It is sized with you. A reference size is 200 repositories and 100 users.
+  </Accordion>
+</AccordionGroup>
+
+## On a developer machine
+
+The open-source Graphify CLI runs on a developer machine, with no account, for an offline graph. Install it with `uv tool install --python 3.12 graphifyy`. See [Install Graphify CLI](/open-source/installation). Use hosted Graphify or a private deployment when the graph should be shared.

@@ -46,4 +46,4 @@ GET https://api.graphify.com/v1/audit
 Authorization: Bearer <token>
 ```
 
-On a private deployment, service logs also go to Splunk (HTTP Event Collector) or CloudWatch, inside your account. Graphify has no access to that account. You choose which logs to share when you want help.
+On a private deployment, service logs stay in your environment. On AWS, they go to Splunk (HTTP Event Collector) or CloudWatch, inside your account. Graphify has no access to that environment. You choose which logs to share when you want help.

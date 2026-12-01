@@ -240,7 +240,7 @@ Use when setting up a Graphify Enterprise workspace: sign-in, members, repositor
 - [Members, roles, and teams](https://docs.graphify.com/enterprise/members.md): Who can invite, manage repositories, read the audit log, and open billing, plus repository teams on a private deployment.
 - [Connect repositories](https://docs.graphify.com/enterprise/repositories.md): Connect GitHub, GitLab, Azure DevOps, or GitHub Enterprise Server, choose repositories, and keep each graph current.
 - [Review and verification policy](https://docs.graphify.com/enterprise/review-policy.md): How Graphify decides what a pull request comment shows, how to set review options, and what a formal verification result means.
-- [Models and data](https://docs.graphify.com/enterprise/models.md): Which providers see which data on hosted Graphify, and how a private deployment keeps every model call in your AWS account.
+- [Models and data](https://docs.graphify.com/enterprise/models.md): Which providers see which data on hosted Graphify, and how a private deployment keeps model calls in your AWS, GCP, or Azure environment.
 - [Connectors](https://docs.graphify.com/enterprise/connectors.md): Connect Slack, Confluence, Google Drive, Jira, Linear, and Sentry so tickets, docs, and errors sit next to the code they describe.
 - [Usage and audit](https://docs.graphify.com/enterprise/usage.md): Where to see builds, reviews, and verification, and who can read the audit log of administrative actions.
 
@@ -248,7 +248,7 @@ Use when setting up a Graphify Enterprise workspace: sign-in, members, repositor
 
 Use for Enterprise reference: deployment, security, cross-repo graphs, code insights, MCP, and plans.
 
-- [Deployment options](https://docs.graphify.com/enterprise/deployment.md): Hosted Graphify in us-east-1, or a private deployment in your AWS account with Okta, GitHub Enterprise Server, and Bedrock.
+- [Deployment options](https://docs.graphify.com/enterprise/deployment.md): Hosted Graphify in us-east-1, or a private deployment in your AWS, GCP, or Azure environment with Okta and GitHub Enterprise Server.
 - [Security and data handling](https://docs.graphify.com/enterprise/security.md): Encryption, isolation, retention, and deletion for Enterprise, plus the reports a security review usually asks for.
 - [Cross-repo groups](https://docs.graphify.com/enterprise/cross-repo.md): Combine repositories into one graph that follows calls, routes, and contracts between services.
 - [Code insights](https://docs.graphify.com/enterprise/insights.md): Engineering health computed from your graph and Git history: dead code, duplication, hotspots, dependencies, drift, and verified change share.

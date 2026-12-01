@@ -7,7 +7,7 @@ surface: "cloud"
 icon: "list-checks"
 ---
 
-You need an Enterprise agreement and the Owner role. A private deployment also needs an AWS account, an Okta admin, and GitHub Enterprise Server.
+You need an Enterprise agreement and the Owner role. A private deployment also needs an AWS, GCP, or Azure environment, an Okta admin, and GitHub Enterprise Server.
 
 You do not have to configure everything at once. Most teams connect one service's repositories, run reviews for a week, then add connectors, cross-repo groups, and the rest.
 
@@ -30,7 +30,7 @@ You do not have to configure everything at once. Most teams connect one service'
     Turn reviews on, then commit `.graphify/rules.json` if you want custom rules.
   </Card>
   <Card title="Models" icon="cpu" href="/enterprise/models">
-    On a private deployment, point model calls at your Bedrock endpoint.
+    On a private deployment, point model calls at the model endpoint in your environment. On AWS, that is your Bedrock endpoint.
   </Card>
   <Card title="Connectors" icon="cable" href="/enterprise/connectors">
     Connectors vary by deployment. Add them after the first graph exists.

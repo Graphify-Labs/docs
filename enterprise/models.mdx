@@ -1,8 +1,8 @@
 ---
 title: "Models and data"
 sidebarTitle: "Models and data"
-description: "Which providers see which data on hosted Graphify, and how a private deployment keeps every model call in your AWS account."
-keywords: ["graphify models", "amazon bedrock", "training", "wiki model", "data sent to models"]
+description: "Which providers see which data on hosted Graphify, and how a private deployment keeps model calls in your AWS, GCP, or Azure environment."
+keywords: ["graphify models", "amazon bedrock", "training", "wiki model", "data sent to models", "aws", "gcp", "azure"]
 surface: "cloud"
 icon: "cpu"
 ---
@@ -13,7 +13,9 @@ Graphify does not train models on your code.
 
 ## Private deployment
 
-Every model call goes to Amazon Bedrock in your AWS account, through a VPC endpoint. You choose the model IDs. No code, prompt, or output is sent to Graphify or to any other model provider.
+Model calls stay in your AWS, GCP, or Azure environment. No code, prompt, or output is sent to Graphify or to any other model provider.
+
+On AWS, every model call goes to Amazon Bedrock in your account, through a VPC endpoint. You choose the model IDs.
 
 ## Hosted Graphify
 

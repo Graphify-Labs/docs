@@ -1,8 +1,8 @@
 ---
 title: "Connect repositories"
 sidebarTitle: "Repositories"
-description: "Connect GitHub, GitLab, Azure DevOps, or GitHub Enterprise Server, choose repositories, and keep each graph current."
-keywords: ["connect github", "github enterprise server", "gitlab", "azure devops", "index repository"]
+description: "Connect GitHub, GitLab, Azure DevOps, GitHub Enterprise Server, or GitLab Enterprise, choose repositories, and keep each graph current."
+keywords: ["connect github", "github enterprise server", "gitlab", "gitlab enterprise", "azure devops", "index repository"]
 surface: "cloud"
 icon: "folder-git"
 ---
@@ -16,7 +16,8 @@ Graphify indexes each repository into a knowledge graph and updates that graph o
 | GitHub (github.com) | Yes | No |
 | GitHub Enterprise Server | No | Yes |
 | GitLab (gitlab.com) | Yes | No |
-| Azure DevOps (Entra ID or a PAT) | Yes | No |
+| GitLab Enterprise | No | Yes |
+| Azure DevOps (Entra ID or a PAT) | Yes | Yes |
 
 ## Add repositories
 
@@ -25,7 +26,7 @@ Graphify indexes each repository into a knowledge graph and updates that graph o
     In the workspace, open **Repositories**. For GitHub, choose **Add GitHub repositories**. For GitLab, open **Connectors** and choose **Connect** on the GitLab card.
   </Step>
   <Step title="Install the app">
-    Install the Graphify app on the GitHub organization, or connect GitLab or Azure DevOps. If you are not an organization admin, Graphify sends that admin a request to approve. On a private deployment, create the GitHub App on your GitHub Enterprise Server and install it on your organizations.
+    Install the Graphify app on the GitHub organization, or connect GitLab or Azure DevOps. If you are not an organization admin, Graphify sends that admin a request to approve. On a private deployment, connect GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise. For GitHub Enterprise Server, create the GitHub App on your instance and install it on your organizations.
   </Step>
   <Step title="Pick repositories">
     Each selected repository is listed. New ones show **Paused** or **Not indexed** until you turn indexing on.

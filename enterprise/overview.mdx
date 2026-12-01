@@ -21,6 +21,7 @@ Enterprise is provisioned by the Graphify team. There is no checkout. [Talk to u
 | Context for coding agents | Give your existing agents and IDEs shared context across repositories through MCP. Retrieve relevant code, inspect dependencies, and check change impact before proposing a fix. |
 | Code and business knowledge | Bring architecture documents, specifications, and work items into the same investigation as your code, helping teams understand both the implementation and the decisions behind it. |
 | Changes across services | Trace relationships between services, APIs, schemas, and shared code. Investigate downstream impact before reviewing a pull request, upgrading a dependency, or planning a migration. |
+| Code review | Graphify reviews pull requests with code-graph context, and when the repository is in a combined graph, it also lists impact in the other repositories before you merge. See [Pull request reviews](/platform/reviews). |
 | Security remediation | Give security agents dependency and impact context to help assess what a vulnerability fix could affect, then hand findings to a coding agent and review the proposed changes. |
 | Engineering health | Identify dead and duplicate code, investigate dependencies, and turn findings into actionable tasks with supporting evidence. |
 | Architecture documentation | Use repository wikis and the graph across repositories to understand how services fit together and help engineers get productive faster. |
@@ -51,7 +52,7 @@ You do not have to configure everything before the first review. Most teams conn
     Owner, Admin, Member, and Billing. Repository teams on a private deployment.
   </Card>
   <Card title="Connect repositories" icon="folder-git" href="/enterprise/repositories">
-    GitHub, GitLab, or Azure DevOps on hosted Graphify. GitHub Enterprise Server in your VPC.
+    GitHub, GitLab, or Azure DevOps on hosted Graphify. GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise on a private deployment.
   </Card>
   <Card title="Reviews and verification" icon="git-pull-request" href="/enterprise/review-policy">
     What a pull request comment shows, and on hosted Graphify, how formal verification labels a result.
@@ -69,8 +70,8 @@ Deployment, security, cross-repo groups, code insights, agents, and API tokens a
 | --- | --- | --- |
 | Where it runs | Our AWS, us-east-1 | Your AWS, GCP, or Azure environment |
 | Sign-in | GitHub, Google, GitLab, email | Your Okta (OIDC) |
-| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server |
-| Models | Our providers | Your models in that environment. On AWS, Amazon Bedrock through a VPC endpoint |
+| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise |
+| Models | Our providers | You choose the model IDs in your environment. No code, prompt, or output is sent to Graphify or to any other model provider. On AWS, Amazon Bedrock through a VPC endpoint |
 | Network | Public endpoints behind a WAF | Internal load balancer. No internet gateway or NAT required |
 
 A private deployment can run in your AWS, GCP, or Azure environment. The AWS model and network details, and [Deployment options](/enterprise/deployment), describe the current AWS setup.

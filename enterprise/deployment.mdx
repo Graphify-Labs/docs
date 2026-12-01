@@ -1,8 +1,8 @@
 ---
 title: "Deployment options"
 sidebarTitle: "Deployment"
-description: "Hosted Graphify in us-east-1, or a private deployment in your AWS, GCP, or Azure environment with Okta and GitHub Enterprise Server."
-keywords: ["private deployment", "vpc", "terraform", "github enterprise server", "bedrock", "aws", "gcp", "azure"]
+description: "Hosted Graphify in us-east-1, or a private deployment in your AWS, GCP, or Azure environment with Okta and your Git provider."
+keywords: ["private deployment", "vpc", "terraform", "github enterprise server", "gitlab enterprise", "azure devops", "bedrock", "aws", "gcp", "azure"]
 surface: "cloud"
 icon: "container"
 ---
@@ -13,8 +13,8 @@ Run Graphify as the hosted product, or in your AWS, GCP, or Azure environment so
 | --- | --- | --- |
 | Where it runs | Our AWS, us-east-1 | Your AWS, GCP, or Azure environment |
 | Sign-in | GitHub, Google, GitLab, email | Your Okta (OIDC) |
-| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server |
-| Models | Our providers. See [Models and data](/enterprise/models) | Your models in that environment. On AWS, Amazon Bedrock through a VPC endpoint |
+| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise |
+| Models | Our providers. See [Models and data](/enterprise/models) | You choose the model IDs in your environment. No code, prompt, or output is sent to Graphify or to any other model provider. On AWS, Amazon Bedrock through a VPC endpoint. See [Models and data](/enterprise/models) |
 | Network | Public endpoints behind a WAF | Internal load balancer on your private network. On AWS, no internet gateway or NAT required |
 | Workspaces | One or more | Several, from the Admin console |
 | Repository teams | No | Yes, with row-level security |
@@ -30,7 +30,7 @@ A private deployment can run in AWS, GCP, or Azure. The components below are the
 - **Data.** On AWS, Amazon RDS for PostgreSQL, encrypted with your KMS key. Amazon S3 for graph artifacts. Amazon SQS for jobs.
 - **Ingress.** On AWS, an internal Application Load Balancer, reachable only from your network.
 - **Models.** On AWS, Amazon Bedrock through a VPC interface endpoint.
-- **Egress.** On AWS, none required for models. If GitHub Enterprise Server or Confluence is outside the VPC, traffic can use your egress proxy. Internal certificate authorities are trusted.
+- **Egress.** On AWS, none required for models. If your Git server or Confluence is outside the VPC, traffic can use your egress proxy. Internal certificate authorities are trusted.
 - **Images.** On AWS, each release is published to Amazon ECR in your account. The running services do not pull from the public internet.
 
 ## Install
@@ -39,19 +39,19 @@ The steps below describe an AWS install. A GCP or Azure install is scoped with y
 
 <Steps>
   <Step title="Prerequisites">
-    An AWS, GCP, or Azure environment, an Okta tenant, and a GitHub Enterprise Server. For AWS, you also need a region where the Bedrock models you want are enabled, and a VPC with private subnets.
+    An AWS, GCP, or Azure environment, an Okta tenant, and a Git provider (GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise). For AWS, you also need a region where the Bedrock models you want are enabled, and a VPC with private subnets.
   </Step>
   <Step title="Receive the release">
     Each release is versioned and includes a changelog.
   </Step>
   <Step title="Fill in Terraform">
-    For an AWS install: VPC and subnets, Okta issuer and client IDs, GitHub Enterprise Server URL and app credentials, Bedrock model IDs, and Confluence Data Center and Splunk settings if you use them.
+    For an AWS install: VPC and subnets, Okta issuer and client IDs, your Git provider settings (for GitHub Enterprise Server, the URL and app credentials), Bedrock model IDs, and Confluence Data Center and Splunk settings if you use them.
   </Step>
   <Step title="Apply">
     Terraform creates the database, storage, queues, services, and load balancer.
   </Step>
-  <Step title="Create the GitHub App">
-    Create it on your GitHub Enterprise Server and install it on your organizations.
+  <Step title="Connect your Git provider">
+    For GitHub Enterprise Server, create the GitHub App on your instance and install it on your organizations. For Azure DevOps or GitLab Enterprise, connect that provider.
   </Step>
   <Step title="Sign in">
     Sign in as the first deployment admin and open the Admin console.

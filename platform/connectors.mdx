@@ -2,14 +2,14 @@
 title: "Connectors: agents, code hosts and tools"
 sidebarTitle: "Connectors"
 description: "Connect coding agents over MCP and connect source providers, docs, issue trackers, and CI to Graphify from the Connectors page in the Console."
-keywords: ["graphify connectors", "graphify integrations", "connect github", "api token"]
+keywords: ["graphify connectors", "graphify integrations", "connect github", "api token", "mcp calls per agent", "mcp usage"]
 surface: "cloud"
 icon: "plug"
 ---
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-**Connectors** is where you connect Graphify to the rest of your tools. It has two tabs: **MCP**, for coding agents, and **Integrations**, for source providers, knowledge sources, issue trackers, and CI. Connected sources give reviews and answers more context; none of them gives a verdict on their own.
+**Connectors** is where you connect Graphify to the rest of your tools. It has two tabs: **Agents (MCP)**, for coding agents, and **Integrations**, for source providers, knowledge sources, issue trackers, and CI. Connected sources give reviews and answers more context; none of them gives a verdict on their own.
 
 <Note>
 **Use Connectors when** you're setting up an agent, connecting a code provider, or creating a token for a pipeline.
@@ -20,9 +20,22 @@ import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 - A Graphify account at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-connectors).
 - For workspace tokens, owner or admin rights. Other members need to ask an owner or admin.
 
-## The MCP tab
+## The Agents (MCP) tab
 
 Pick your coding agent and follow its setup. The tab fills in your endpoint and shows the config file to edit. See [Graphify MCP](/platform/graphify-mcp) for each client.
+
+### See which agents call Graphify
+
+Cards at the top of the tab count MCP calls per agent. Every MCP call counts, sign-in and setup checks included.
+
+| Card | Who sees it | What it shows |
+| --- | --- | --- |
+| **Your agents** | Every member | MCP calls from your account in this workspace over the last 7 days, one row per agent, with its last MCP call. An agent that called in the last 24 hours shows **Active**, otherwise **Not active**. |
+| **Agents in this workspace** | Owners and admins | MCP calls per agent from all members and workspace API tokens, for the last 7 or 30 days. Totals are per agent, never per person. |
+
+An agent that doesn't say which app it is shows as **Other agent**. Calls made with a workspace API token count toward **Agents in this workspace**, not your account. If Graphify started counting partway through the range, the card shows the start date instead, such as "since Nov 30".
+
+**Connect agent**, or **Connect another agent** once one is listed, takes you to the setup steps. If your agent is calling Graphify in a different workspace, **Your agents** tells you. Select **Copy workspace switch prompt** and paste it into your agent to switch.
 
 ## The Integrations tab
 

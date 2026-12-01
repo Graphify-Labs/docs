@@ -16,10 +16,12 @@ On **Connectors → MCP**, the **Try a query** step shows a live connection stat
 | Status | Meaning |
 | --- | --- |
 | Waiting for your agent's call. Still waiting? Run any Graphify tool in your agent. | No tool call from your account is on record for this workspace in the last 30 days. After you check the list, you can select **My agent returned repositories**. |
-| Connected. Graphify just received a tool call from your account. | A tool call reached this workspace while the page was open. |
-| Connected. Last tool call from your account: … | A tool call from your account already reached this workspace in the last 30 days. |
-| Connected. Graphify has a record of a tool call from your account. | Graphify recorded a call from your account, but not when it happened. |
+| Connected. Graphify just received an MCP call from … | An MCP call reached this workspace while the page was open. |
+| Connected. Last MCP call from …: … | An MCP call from your account already reached this workspace in the last 30 days. |
+| Connected. Graphify has a record of an MCP call from … | Graphify recorded a call from your account, but not when it happened. |
 | Recent activity from your account is in … | The latest call was in a different workspace. Switch with `set_workspace`, or use a token from this workspace. |
+
+The **Connected** lines name your agent, such as Claude Code or Cursor, when it identifies itself, and say "your account" when it doesn't.
 
 When the status is **Connected**, Graphify hides **My agent returned repositories** and unlocks **Try a repository task**.
 

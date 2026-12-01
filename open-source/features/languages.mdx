@@ -93,7 +93,7 @@ python -c "import graphify.detect as d; print(sorted(d.CODE_EXTENSIONS))"
 
 **A file in my language was skipped.** Check its extension against the table. If it's a script without an extension, add a shebang line.
 
-**Does Graphify support Kotlin?** Yes. Graphify parses `.kt` and `.kts` files and extracts classes, objects, functions, imports, and calls. Hosted combined graphs do not link Kotlin calls across repositories.
+**Does Graphify support Kotlin?** Yes. Graphify parses `.kt` and `.kts` files and extracts classes, objects, functions, imports, and calls.
 
 **Does Graphify support Node.js?** Yes. Node.js code is JavaScript or TypeScript, and Graphify parses `.js`, `.mjs`, `.cjs`, `.ts`, `.mts` and `.cts` files. It also reads `package.json`, so each dependency becomes an `imports` edge from the manifest, and it resolves `tsconfig.json` path aliases, `package.json` subpath imports, and workspace packages from `pnpm-workspace.yaml` or the `workspaces` field when it links imports across files.
 

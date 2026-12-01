@@ -2,12 +2,12 @@
 title: "Connect repositories"
 sidebarTitle: "Repositories"
 description: "Connect GitHub, GitLab, Azure DevOps, GitHub Enterprise Server, or GitLab Enterprise, choose repositories, and keep each graph current."
-keywords: ["multi-branch indexing", "index multiple branches", "staging branch", "dev branch", "branch-aware code graph", "connect github", "github enterprise server", "ghes", "gitlab", "gitlab enterprise", "azure devops", "ado", "index repository", "secret files not indexed"]
+keywords: ["multi-branch indexing", "index multiple branches", "staging branch", "dev branch", "release branch", "hotfix branch", "qa branch", "branch-aware code graph", "query branch graph", "mcp branch graph", "connect github", "github enterprise server", "ghes", "gitlab", "gitlab enterprise", "azure devops", "ado", "index repository", "secret files not indexed"]
 surface: "cloud"
 icon: "folder-git"
 ---
 
-Graphify indexes each repository into a knowledge graph and updates that graph on every push to the default branch. On Enterprise, Graphify can also index other long-lived branches, such as `staging` and `dev`.
+Graphify indexes each repository into a knowledge graph. Hosted Graphify updates that graph on every push to the default branch. On Enterprise, work branches such as `dev`, `staging`, `release`, and QA or hotfix branches are each indexed with their own graph.
 
 ## Providers
 
@@ -51,36 +51,29 @@ Graphify never indexes:
 
 ## Keeping graphs current
 
-A push to the default branch starts an incremental build. A pull request is reviewed against a graph of the pull request head, seeded from the base branch.
+A push to an indexed branch starts an incremental build of that branch's graph. A pull request is reviewed against a graph of the pull request head, seeded from the base branch. On Enterprise, a new commit on the pull request starts another review.
 
 ## Index more than one branch
 
-On Enterprise, a repository can have more than one indexed branch. Most teams keep `main` and add the branches where work waits before it ships, such as `staging` and `dev`.
+On Enterprise, Graphify indexes more than the default branch. If your team maintains work branches such as `dev`, `staging`, `release`, or a QA or hotfix branch, each of those branches is indexed with its own graph, and that graph stays current on every push.
 
-Why it matters:
+Agents can query the graph for a specific branch over MCP, so the context they retrieve matches the branch they are working on.
 
-- **Agents read the code that will ship next.** A coding agent working against `staging` gets the graph of `staging`, not a `main` that is weeks behind.
-- **Impact checks match the release.** Callers, routes, and contracts are traced on the branch you are about to promote, so a change that only exists on `staging` is not missed.
-- **People stop guessing.** An engineer can ask how a function works on `dev`, not only on `main`.
+- **Agents get context that matches the branch they work on.** A coding agent on `staging` reads the `staging` graph, not a `main` that is weeks behind.
+- **Catch drift before you release.** See how `staging` and `main` differ, and fix the gap before you promote.
+- **Reviews and impact analysis use the branch's actual code.** Callers, routes, and contracts are traced on the branch the pull request targets.
+- **Onboarding is faster on long-lived branches.** New engineers can ask how a service works on `dev` or `release`, not only on `main`.
 
-How it works:
-
-| | Default branch | Other indexed branches |
-| --- | --- | --- |
-| Graph | Updated on every push | Updated on pushes to that branch |
-| Pull request reviews | Compared against the base branch | Compared against the base branch |
-| Plans | All plans | Enterprise |
-
-Additional branches are set up with the Graphify team when your workspace is scoped. [Talk to us](https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=enterprise-repositories) to choose which branches to index.
+Hosted Graphify indexes the default branch only.
 
 ## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="Can Graphify index more than the default branch?">
-    Yes, on Enterprise. Branches such as `staging` and `dev` can be indexed beside `main`. Other plans index the default branch only.
+    Yes, on Enterprise. Work branches such as `dev`, `staging`, `release`, and QA or hotfix branches are each indexed with their own graph. Agents can query the graph for a specific branch over MCP. Hosted Graphify indexes the default branch only.
   </Accordion>
   <Accordion title="Which branch does a pull request review use?">
-    A pull request is reviewed against a graph of the pull request head, seeded from its base branch.
+    A pull request is reviewed against a graph of the pull request head, seeded from its base branch. On Enterprise, a new commit on the pull request starts another review.
   </Accordion>
   <Accordion title="Are secrets indexed?">
     No. `.env` files, private keys, certificates, credential directories, and files named as a secret, token, or password are skipped.

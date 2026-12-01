@@ -239,7 +239,7 @@ Use when setting up a Graphify Enterprise workspace: sign-in, members, repositor
 - [Sign in and SSO with OIDC](https://docs.graphify.com/enterprise/sign-in.md): How people sign in to hosted Graphify, and how a private deployment uses SSO over OIDC, such as Okta, for the web app and MCP clients.
 - [Members, roles, and teams](https://docs.graphify.com/enterprise/members.md): Who can invite, manage repositories, read the audit log, and open billing, plus repository teams on a private deployment.
 - [Connect repositories](https://docs.graphify.com/enterprise/repositories.md): Connect GitHub, GitLab, Azure DevOps, GitHub Enterprise Server, or GitLab Enterprise, choose repositories, and keep each graph current.
-- [Review and verification policy](https://docs.graphify.com/enterprise/review-policy.md): How Graphify decides what a pull request comment shows, how to set review options, and what a formal verification result means.
+- [Review and verification policy](https://docs.graphify.com/enterprise/review-policy.md): How Enterprise reviews pull requests, re-runs a review on every new commit, and what custom rules and formal verification mean.
 - [Models and data](https://docs.graphify.com/enterprise/models.md): Which models Graphify uses, what each one sees, and how a private deployment keeps model calls in your AWS, GCP, or Azure environment.
 - [Connectors](https://docs.graphify.com/enterprise/connectors.md): Connect Slack, Confluence, Google Drive, Jira, Linear, and Sentry so tickets, docs, and errors sit next to the code they describe.
 - [Usage and audit](https://docs.graphify.com/enterprise/usage.md): Where to see builds, reviews, and verification, and who can read the audit log of administrative actions.

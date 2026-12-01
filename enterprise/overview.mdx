@@ -2,11 +2,11 @@
 title: "Graphify Enterprise"
 sidebarTitle: "Overview"
 description: "Shared code and infra intelligence for your developers and AI agents."
-keywords: ["graphify enterprise", "graphify self hosted", "self-hosted", "on-premises", "on-prem", "private deployment", "vpc", "byoc", "sso", "oidc", "okta", "aws", "gcp", "azure", "github enterprise server", "azure devops", "gitlab enterprise", "enterprise code review", "multi-branch indexing", "shared context for agents and developers", "context for coding agents"]
+keywords: ["graphify enterprise", "graphify self hosted", "self-hosted", "on-premises", "on-prem", "private deployment", "vpc", "byoc", "sso", "oidc", "okta", "aws", "gcp", "azure", "github enterprise server", "azure devops", "gitlab enterprise", "enterprise code review", "multi-branch indexing", "incident memory", "shared context for agents and developers", "context for coding agents"]
 surface: "cloud"
 ---
 
-Connect repositories, architecture documents, and engineering knowledge in one context layer. Understand dependencies across services, assess the impact of changes, and give coding agents the context they need before they act.
+Connect repositories, architecture documents, and engineering knowledge as shared memory across the software development lifecycle (SDLC) and the product development lifecycle (PDLC), from code and architecture to past incidents. Understand dependencies across services, assess the impact of changes, and give coding agents the context they need before they act.
 
 Deploy in your AWS, GCP, or Azure environment, connect your identity provider, and manage repository access and audit controls around your enterprise requirements.
 
@@ -18,11 +18,11 @@ Enterprise is provisioned by the Graphify team. There is no checkout. [Talk to u
 
 | Use case | How Graphify helps |
 | --- | --- |
-| Context for coding agents | Give your existing agents and IDEs shared context across repositories through MCP. Retrieve relevant code, inspect dependencies, and check change impact before proposing a fix. |
-| Code and business knowledge | Bring architecture documents, specifications, and work items into the same investigation as your code, helping teams understand both the implementation and the decisions behind it. |
+| Context for coding agents | Give your existing agents and IDEs shared context across repositories through MCP, so they work from the same memory of your code, architecture, and past incidents. Retrieve relevant code, inspect dependencies, and check change impact before proposing a fix. |
+| Code and business knowledge | Bring architecture documents, specifications, work items, and past incidents into the same investigation as your code, helping teams understand both the implementation and the decisions behind it. |
 | Changes across services | Trace relationships between services, APIs, schemas, and shared code. Investigate downstream impact before reviewing a pull request, upgrading a dependency, or planning a migration. |
 | Code review | Graphify reviews pull requests with code-graph context, and when the repository is in a combined graph, it also lists impact in the other repositories before you merge. See [Pull request reviews](/platform/reviews). |
-| Security remediation | Give security agents dependency and impact context to help assess what a vulnerability fix could affect, then hand findings to a coding agent and review the proposed changes. |
+| Security remediation | Give security agents dependency and impact context, and incident memory, to help assess what a vulnerability fix could affect, then hand findings to a coding agent and review the proposed changes. |
 | Engineering health | Identify dead and duplicate code, investigate dependencies, and turn findings into actionable tasks with supporting evidence. |
 | Architecture documentation | Use repository wikis and the graph across repositories to understand how services fit together and help engineers get productive faster. |
 

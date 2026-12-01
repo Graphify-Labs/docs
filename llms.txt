@@ -228,7 +228,7 @@ Use for CI comments on pull requests and self-hosting a shared MCP server.
 
 Use when evaluating or starting Graphify Enterprise: the overview and the first setup steps.
 
-- [Graphify Enterprise](https://docs.graphify.com/enterprise/overview.md): Shared code intelligence for your developers and AI agents.
+- [Graphify Enterprise](https://docs.graphify.com/enterprise/overview.md): Shared code and infra intelligence for your developers and AI agents.
 - [Set up Enterprise](https://docs.graphify.com/enterprise/getting-started.md): The order an admin follows to stand up Graphify Enterprise, and what can wait until the first repositories are in use.
 
 ## Enterprise: Set up
@@ -236,11 +236,11 @@ Use when evaluating or starting Graphify Enterprise: the overview and the first 
 Use when setting up a Graphify Enterprise workspace: sign-in, members, repositories, reviews, models, connectors, and usage.
 
 - [Create your workspace](https://docs.graphify.com/enterprise/workspace.md): What a Graphify workspace holds, how to create one on Enterprise, and how a private deployment admin manages several.
-- [Sign in and SSO](https://docs.graphify.com/enterprise/sign-in.md): How people sign in to hosted Graphify, and how a private deployment uses Okta for the web app and for MCP clients.
+- [Sign in and SSO with OIDC](https://docs.graphify.com/enterprise/sign-in.md): How people sign in to hosted Graphify, and how a private deployment uses SSO over OIDC, such as Okta, for the web app and MCP clients.
 - [Members, roles, and teams](https://docs.graphify.com/enterprise/members.md): Who can invite, manage repositories, read the audit log, and open billing, plus repository teams on a private deployment.
 - [Connect repositories](https://docs.graphify.com/enterprise/repositories.md): Connect GitHub, GitLab, Azure DevOps, GitHub Enterprise Server, or GitLab Enterprise, choose repositories, and keep each graph current.
 - [Review and verification policy](https://docs.graphify.com/enterprise/review-policy.md): How Graphify decides what a pull request comment shows, how to set review options, and what a formal verification result means.
-- [Models and data](https://docs.graphify.com/enterprise/models.md): Which providers see which data on hosted Graphify, and how a private deployment keeps model calls in your AWS, GCP, or Azure environment.
+- [Models and data](https://docs.graphify.com/enterprise/models.md): Which models Graphify uses, what each one sees, and how a private deployment keeps model calls in your AWS, GCP, or Azure environment.
 - [Connectors](https://docs.graphify.com/enterprise/connectors.md): Connect Slack, Confluence, Google Drive, Jira, Linear, and Sentry so tickets, docs, and errors sit next to the code they describe.
 - [Usage and audit](https://docs.graphify.com/enterprise/usage.md): Where to see builds, reviews, and verification, and who can read the audit log of administrative actions.
 
@@ -248,9 +248,9 @@ Use when setting up a Graphify Enterprise workspace: sign-in, members, repositor
 
 Use for Enterprise reference: deployment, security, cross-repo graphs, code insights, MCP, and plans.
 
-- [Deployment options](https://docs.graphify.com/enterprise/deployment.md): Hosted Graphify in us-east-1, or a private deployment in your AWS, GCP, or Azure environment with Okta and your Git provider.
-- [Security and data handling](https://docs.graphify.com/enterprise/security.md): Encryption, isolation, retention, and deletion for Enterprise, plus the reports a security review usually asks for.
-- [Cross-repo groups](https://docs.graphify.com/enterprise/cross-repo.md): Combine repositories into one graph that follows calls, routes, and contracts between services.
+- [Deployment options: hosted or self-hosted](https://docs.graphify.com/enterprise/deployment.md): Run hosted Graphify in AWS us-east-1, or a self-hosted private deployment in your AWS, GCP, or Azure environment.
+- [Security and data handling](https://docs.graphify.com/enterprise/security.md): Encryption, isolation, data residency, retention, and deletion for Graphify Enterprise, plus the reports a security review asks for.
+- [Cross-repo groups](https://docs.graphify.com/enterprise/cross-repo.md): Combine repositories into one code graph that follows calls, routes, and contracts between services, for impact analysis across microservices.
 - [Code insights](https://docs.graphify.com/enterprise/insights.md): Engineering health computed from your graph and Git history: dead code, duplication, hotspots, dependencies, drift, and verified change share.
 - [MCP and agents](https://docs.graphify.com/enterprise/mcp.md): Connect coding agents to your organization's graph with the hosted MCP server, a personal sign-in, or a workspace token.
 - [API tokens and support](https://docs.graphify.com/enterprise/plans.md): Workspace API tokens for agents, CI, and telemetry, and how Enterprise support works.

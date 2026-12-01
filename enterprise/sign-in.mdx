@@ -1,11 +1,13 @@
 ---
-title: "Sign in and SSO"
+title: "Sign in and SSO with OIDC"
 sidebarTitle: "Sign in"
-description: "How people sign in to hosted Graphify, and how a private deployment uses Okta for the web app and for MCP clients."
-keywords: ["graphify sso", "okta oidc", "enterprise sign-in", "mfa"]
+description: "How people sign in to hosted Graphify, and how a private deployment uses SSO over OIDC, such as Okta, for the web app and MCP clients."
+keywords: ["graphify sso", "sso", "oidc", "openid connect", "okta", "okta oidc", "identity provider", "enterprise sign-in", "mfa", "offboarding"]
 surface: "cloud"
 icon: "circle-user"
 ---
+
+Hosted Graphify signs people in with GitHub, Google, GitLab, or email. A private deployment signs people in through your identity provider over OpenID Connect (OIDC), such as Okta.
 
 Sign-in proves who someone is. It does not decide which repositories they can open. That is roles, and on a private deployment, repository teams.
 
@@ -15,9 +17,9 @@ People sign in at [app.graphify.com](https://app.graphify.com?utm_source=docs&ut
 
 Multi-factor authentication follows the identity provider. GitHub, Google, and GitLab enforce their own MFA. Graphify does not add a second factor on top.
 
-## Private deployment: Okta
+## Private deployment: SSO with Okta
 
-A private deployment uses two Okta OIDC applications. One is the web app. One is for MCP clients. Graphify checks each token against Okta's signing keys on every request.
+A private deployment works with an OIDC identity provider. The steps below use Okta, with two OIDC applications. One is the web app. One is for MCP clients. Graphify checks each token against Okta's signing keys on every request.
 
 <Steps>
   <Step title="Create an authorization server">
@@ -42,7 +44,7 @@ A private deployment uses two Okta OIDC applications. One is the web app. One is
 
 MFA, session lifetime, and conditional access are Okta policies. Graphify does not override them.
 
-## End someone's access
+## Remove someone's access
 
 <Steps>
   <Step title="Remove them in Graphify">

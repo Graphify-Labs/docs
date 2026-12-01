@@ -1,8 +1,8 @@
 ---
 title: "Graphify Enterprise"
 sidebarTitle: "Overview"
-description: "Shared code intelligence for your developers and AI agents."
-keywords: ["graphify enterprise", "private deployment", "vpc", "okta", "enterprise security", "aws", "gcp", "azure", "shared context for agents and developers", "context for coding agents"]
+description: "Shared code and infra intelligence for your developers and AI agents."
+keywords: ["graphify enterprise", "graphify self hosted", "self-hosted", "on-premises", "on-prem", "private deployment", "vpc", "byoc", "sso", "oidc", "okta", "aws", "gcp", "azure", "github enterprise server", "azure devops", "gitlab enterprise", "enterprise code review", "shared context for agents and developers", "context for coding agents"]
 surface: "cloud"
 ---
 
@@ -28,16 +28,30 @@ Enterprise is provisioned by the Graphify team. There is no checkout. [Talk to u
 
 If you are moving from Greptile, read [Migrating from Greptile to Graphify](https://graphify.com/blog/migrating-from-greptile?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview).
 
-## What you get
+## What Enterprise adds
 
 Graphify Enterprise includes everything in Teams, plus:
 
-- **A private deployment** in your AWS, GCP, or Azure environment. Hosted Graphify at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview) remains available in AWS us-east-1.
+- **A private deployment** in your AWS, GCP, or Azure environment. This is Graphify's self-hosted option. Hosted Graphify at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview) remains available in AWS us-east-1.
 - **One graph for many repositories.** Groups follow HTTP routes, gRPC and contracts, and shared symbols.
 - **Code insights** computed from the graph and Git history, with the evidence behind each number. No model reads your code to produce them.
 - **Access, data, and audit controls.** Roles, repository teams on a private deployment, encrypted connector tokens, and an audit log owners, admins, and billing members can read.
 
 This list is not every switch in the product. The pages in this section are.
+
+## Hosted Graphify or a private deployment
+
+Choose hosted Graphify when you want nothing to run. Choose a private deployment when code, model calls, and logs must stay in your own cloud environment.
+
+| | Hosted Graphify | Private deployment |
+| --- | --- | --- |
+| Where it runs | Our AWS, us-east-1 | Your AWS, GCP, or Azure environment |
+| Sign-in | GitHub, Google, GitLab, email | Your identity provider over OIDC, such as Okta |
+| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise |
+| Models | Our providers | You choose the model IDs in your environment. No code, prompt, or output is sent to Graphify or to any other model provider. On AWS, Amazon Bedrock through a VPC endpoint |
+| Network | Public endpoints behind a WAF | Internal load balancer on your private network. On AWS, no internet gateway or NAT required |
+
+The AWS model and network details, and [Deployment options](/enterprise/deployment), describe the current AWS setup.
 
 ## Where to start
 
@@ -48,7 +62,7 @@ You do not have to configure everything before the first review. Most teams conn
     One place for repositories, people, graphs, and the bill.
   </Card>
   <Card title="Sign in" icon="circle-user" href="/enterprise/sign-in">
-    GitHub, Google, GitLab, or email on hosted Graphify. Okta on a private deployment.
+    GitHub, Google, GitLab, or email on hosted Graphify. OIDC, such as Okta, on a private deployment.
   </Card>
   <Card title="Invite people" icon="users" href="/enterprise/members">
     Owner, Admin, Member, and Billing. Repository teams on a private deployment.
@@ -66,18 +80,6 @@ You do not have to configure everything before the first review. Most teams conn
 
 Deployment, security, cross-repo groups, code insights, agents, and API tokens are in **Reference**.
 
-## Deployment
-
-| | Hosted Graphify | Private deployment |
-| --- | --- | --- |
-| Where it runs | Our AWS, us-east-1 | Your AWS, GCP, or Azure environment |
-| Sign-in | GitHub, Google, GitLab, email | Your Okta (OIDC) |
-| Git | GitHub, GitLab, Azure DevOps | GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise |
-| Models | Our providers | You choose the model IDs in your environment. No code, prompt, or output is sent to Graphify or to any other model provider. On AWS, Amazon Bedrock through a VPC endpoint |
-| Network | Public endpoints behind a WAF | Internal load balancer. No internet gateway or NAT required |
-
-A private deployment can run in your AWS, GCP, or Azure environment. The AWS model and network details, and [Deployment options](/enterprise/deployment), describe the current AWS setup.
-
 ## Security
 
 - TLS 1.3 with a FIPS cipher policy at the edge and on internal load balancers.
@@ -91,9 +93,32 @@ See [Security and data handling](/enterprise/security). Share that page with you
 
 Hosted Graphify signs people in with GitHub, Google, GitLab, or email and password. Multi-factor authentication follows that identity provider.
 
-A private deployment signs people in with Okta (OIDC). There are two Okta applications: one for the web app and one for MCP clients. Each token is checked against Okta's signing keys on every request. Repository access is still roles, and repository teams, not the SSO login itself.
+A private deployment signs people in through your identity provider over OpenID Connect (OIDC). With Okta, there are two applications: one for the web app and one for MCP clients. Each token is checked against the provider's signing keys on every request. Repository access is still roles, and repository teams, not the SSO login itself.
 
 See [Sign in and SSO](/enterprise/sign-in) and [Members, roles, and teams](/enterprise/members).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I self-host Graphify?">
+    Yes. A private deployment is Graphify's self-hosted option. It runs in your AWS, GCP, or Azure environment, and Graphify has no access to it. To keep a graph on one developer machine instead, use the open-source [Graphify CLI](/open-source/installation).
+  </Accordion>
+  <Accordion title="Does our code leave our network on a private deployment?">
+    No code, prompt, or output is sent to Graphify or to any other model provider. Model calls stay in your environment. On AWS, they go to Amazon Bedrock through a VPC endpoint. See [Models and data](/enterprise/models).
+  </Accordion>
+  <Accordion title="Which Git providers does a private deployment support?">
+    GitHub Enterprise Server, Azure DevOps, or GitLab Enterprise. Hosted Graphify connects GitHub, GitLab, and Azure DevOps. See [Connect repositories](/enterprise/repositories).
+  </Accordion>
+  <Accordion title="Which identity providers work for SSO?">
+    A private deployment uses OpenID Connect (OIDC), and the setup guide uses Okta. Hosted Graphify uses GitHub, Google, GitLab, or email and password. See [Sign in and SSO](/enterprise/sign-in).
+  </Accordion>
+  <Accordion title="Does a private deployment need internet access?">
+    On AWS, no internet gateway or NAT is required. Models are reached through a VPC endpoint, and each release is published to Amazon ECR in your account. See [Deployment options](/enterprise/deployment).
+  </Accordion>
+  <Accordion title="How much does Enterprise cost?">
+    Enterprise is a custom agreement scoped with you. There is no checkout. [Talk to us](https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview).
+  </Accordion>
+</AccordionGroup>
 
 ## Get started
 

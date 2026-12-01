@@ -2,7 +2,7 @@
 title: "Review and verification policy"
 sidebarTitle: "Reviews"
 description: "How Graphify decides what a pull request comment shows, how to set review options, and what a formal verification result means."
-keywords: ["pr review policy", "formal verification", "graphify rules", "test impact"]
+keywords: ["pr review policy", "enterprise code review", "ai code review", "custom review rules", "formal verification", "graphify rules", "test impact"]
 surface: "cloud"
 icon: "git-pull-request"
 ---
@@ -18,7 +18,7 @@ Each finding is checked against the code before it is published.
 - **Confirmed** findings, where the code supports the claim, are shown in full.
 - **Unconfirmed** findings are capped and labeled, so they do not crowd out confirmed ones.
 
-The comment includes a verdict, a short summary, and a **View in Graphify** link. Pushing new commits starts another review. Dismissed findings stay dismissed.
+The comment includes a verdict, a short summary, and a **View in Graphify** link. A later push does not start another review. Comment `@graphify review` to run it again. Dismissed findings stay dismissed.
 
 The same review appears as a check run named **Graphify** on the reviewed commit. On hosted Graphify, formal verification posts its own check, **Graphify Formal Verification**. A private deployment does not offer Formal Verification, so that check, the per-repository switch, and the **Verifications** page are not available there.
 

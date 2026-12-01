@@ -1,7 +1,7 @@
 ---
 title: "Supported inputs"
 description: "The languages, schemas, documents, and media Graphify can map, which extractor handles each, and the optional extras to install."
-keywords: ["supported languages", "file extensions", "terraform hcl", "documents and media", "sql", "oracle", "plsql", "pl/sql", "t-sql", "postgres", "c#", "csharp", "c sharp", "javascript", "typescript", "node.js", "nodejs", "node", "node js", "does graphify support node", "package.json", "esm", "commonjs", "dart", "flutter", "django", "fastapi", "flask", "python web framework", "spring", "micronaut", "egui", "redscript", "unsupported language", "markitdown", "convert docs to markdown for agents", "pdf to markdown for ai", "oracl", "liquid", "shopify", ".liquid", "shopify theme"]
+keywords: ["supported languages", "kotlin", ".kt", ".kts", "does graphify support kotlin", "file extensions", "terraform hcl", "documents and media", "sql", "oracle", "plsql", "pl/sql", "t-sql", "postgres", "c#", "csharp", "c sharp", "javascript", "typescript", "node.js", "nodejs", "node", "node js", "does graphify support node", "package.json", "esm", "commonjs", "dart", "flutter", "django", "fastapi", "flask", "python web framework", "spring", "micronaut", "egui", "redscript", "unsupported language", "markitdown", "convert docs to markdown for agents", "pdf to markdown for ai", "oracl", "liquid", "shopify", ".liquid", "shopify theme"]
 surface: "both"
 icon: "languages"
 ---
@@ -92,6 +92,8 @@ python -c "import graphify.detect as d; print(sorted(d.CODE_EXTENSIONS))"
 **Does `--code-only` need an API key?** No. Code goes through local AST extraction. Documents, papers and images are skipped.
 
 **A file in my language was skipped.** Check its extension against the table. If it's a script without an extension, add a shebang line.
+
+**Does Graphify support Kotlin?** Yes. Graphify parses `.kt` and `.kts` files and extracts classes, objects, functions, imports, and calls.
 
 **Does Graphify support Node.js?** Yes. Node.js code is JavaScript or TypeScript, and Graphify parses `.js`, `.mjs`, `.cjs`, `.ts`, `.mts` and `.cts` files. It also reads `package.json`, so each dependency becomes an `imports` edge from the manifest, and it resolves `tsconfig.json` path aliases, `package.json` subpath imports, and workspace packages from `pnpm-workspace.yaml` or the `workspaces` field when it links imports across files.
 

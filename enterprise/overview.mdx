@@ -2,7 +2,7 @@
 title: "Graphify Enterprise"
 sidebarTitle: "Overview"
 description: "Shared code and infra intelligence for your developers and AI agents."
-keywords: ["graphify enterprise", "graphify self hosted", "self-hosted", "on-premises", "on-prem", "private deployment", "vpc", "byoc", "sso", "oidc", "okta", "aws", "gcp", "azure", "github enterprise server", "azure devops", "gitlab enterprise", "enterprise code review", "shared context for agents and developers", "context for coding agents"]
+keywords: ["graphify enterprise", "graphify self hosted", "self-hosted", "on-premises", "on-prem", "private deployment", "vpc", "byoc", "sso", "oidc", "okta", "aws", "gcp", "azure", "github enterprise server", "azure devops", "gitlab enterprise", "enterprise code review", "multi-branch indexing", "shared context for agents and developers", "context for coding agents"]
 surface: "cloud"
 ---
 
@@ -34,6 +34,7 @@ Graphify Enterprise includes everything in Teams, plus:
 
 - **A private deployment** in your AWS, GCP, or Azure environment. This is Graphify's self-hosted option. Hosted Graphify at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview) remains available in AWS us-east-1.
 - **One graph for many repositories.** Groups follow HTTP routes, gRPC and contracts, and shared symbols.
+- **More than one branch per repository.** Index `staging` and `dev` beside `main`, so agents and reviewers see the code that ships next. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
 - **Code insights** computed from the graph and Git history, with the evidence behind each number. No model reads your code to produce them.
 - **Access, data, and audit controls.** Roles, repository teams on a private deployment, encrypted connector tokens, and an audit log owners, admins, and billing members can read.
 
@@ -114,6 +115,9 @@ See [Sign in and SSO](/enterprise/sign-in) and [Members, roles, and teams](/ente
   </Accordion>
   <Accordion title="Does a private deployment need internet access?">
     On AWS, no internet gateway or NAT is required. Models are reached through a VPC endpoint, and each release is published to Amazon ECR in your account. See [Deployment options](/enterprise/deployment).
+  </Accordion>
+  <Accordion title="Can Graphify index staging and dev branches?">
+    Yes, on Enterprise. A repository can have more than one indexed branch, such as `main`, `staging`, and `dev`. Additional branches are set up with the Graphify team. Other plans index the default branch only. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
   </Accordion>
   <Accordion title="How much does Enterprise cost?">
     Enterprise is a custom agreement scoped with you. There is no checkout. [Talk to us](https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=enterprise-overview).

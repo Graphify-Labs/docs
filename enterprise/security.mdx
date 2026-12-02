@@ -20,7 +20,7 @@ Share this page with your security reviewer. GitHub App permissions, Google Driv
 
 | Layer | How |
 | --- | --- |
-| In transit | TLS 1.3 with a FIPS cipher policy at the edge and on internal load balancers. Database connections verify TLS certificates |
+| In transit | TLS 1.2+ (TLS 1.3 preferred) on the HTTPS load balancer. Database connections verify TLS certificates |
 | Database at rest | On hosted Graphify and on AWS, Amazon RDS storage encrypted with AWS KMS |
 | Graph artifacts at rest | On hosted Graphify and on AWS, a dedicated KMS key per workspace |
 | Connector and OAuth tokens | Encrypted in the application, with keys that can be rotated |

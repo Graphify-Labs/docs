@@ -130,6 +130,7 @@ The worst confirmed bug sets the score. A few details:
 
 - **Limited reach** means the review ranked the bug's impact as moderate, and the bug either stays within a small part of the code or only happens under specific conditions. Several P2 bugs, a P2 bug that ordinary use can hit, and a P2 bug without that ranking still score 3/5. A 4/5 from one P2 bug still says **Review before merging**, because there is a real bug to look at.
 - A bug that was already in the code before the pull request counts one priority level milder.
+- A score of 2/5 or less shows the **Graphify** check as neutral, not green. Neutral never blocks a merge. To fail the check on a confirmed P0 or P1 bug, turn on [**Fail on confirmed P0/P1**](#repository-review-settings) for the repository.
 - A review that confirmed nothing and inspected no files gets no score.
 - The impact shown next to the score, such as **Low impact** or **High impact**, says how much code the change touches. It doesn't change the score.
 - Scores saved before a scoring change aren't recomputed. Run `@graphify review` to get a score under the current rules.
@@ -198,6 +199,8 @@ On **Repositories**, open **Options** for a repository. **PR reviews** turns the
 
 - **Risky patterns** lists risky patterns on lines the pull request adds. The review can then include **Risky patterns (advisory)**.
 - **Stale docs** lists docs that mention code the pull request changed. The review can then include **Docs that may be stale (advisory)**.
+
+**Fail on confirmed P0/P1** is off by default. Turn it on for a repository when you want the **Graphify** check to fail on a bug the review confirmed as P0 or P1 and the pull request introduced. A bug that was already in the code never fails the check, and neither does a possible issue. With the switch off, the check doesn't fail on bugs. It applies to the GitHub check run. On GitLab the commit status stays advisory.
 
 Expand the repository row to see **Unreferenced code (heuristic)**. It is not a switch. The card appears when indexing is on and the graph has nodes. It lists private functions, methods, and classes that nothing in that repository's graph references, and that a text search of the source finds no other use of. A symbol is listed only after it has stayed unreferenced for the number of days the card states, across at least two indexed builds. Code reached through reflection, a string lookup, or another repository can still appear, so check it before you remove it.
 

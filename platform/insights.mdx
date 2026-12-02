@@ -1,114 +1,250 @@
 ---
-title: "Insights: code findings across repositories"
-sidebarTitle: "Insights"
-description: "Review code findings across your repositories and pull requests in Graphify, with evidence, priority, and a team decision on each one."
-keywords: ["graphify insights", "code findings", "repository findings", "pr findings"]
+title: "Code Insights: codebase health from your code graph"
+sidebarTitle: "Code Insights"
+description: "Find unused code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one."
+keywords: ["code insights", "graphify code insights", "codebase health", "code health metrics", "engineering health", "unused code", "dead code detection", "find dead code", "retired code", "no longer used", "duplicate code", "duplicate functions", "copies out of sync", "divergent copies", "copy paste bugs", "architecture drift", "dependency cycles", "circular dependencies", "change reach", "propagation cost", "cross-module dependencies", "dependency inventory", "dependency version skew", "different versions in use", "verified change share", "ai written code checks", "agent pull requests", "pr checks", "metric history", "code metrics trends", "code findings", "pr findings", "insights", "insight", "copy fix prompt"]
 surface: "cloud"
 icon: "chart-line"
 ---
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
+import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 
-**Insights** collects code findings in one place: findings from pull request reviews and findings from repository-wide analysis. Each finding has its evidence, a priority, and a status, so your team can decide what to fix, what's intentional, and what's wrong.
+**Code Insights** shows what needs attention across your repositories and why: code that lost its last caller, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt for my agent**.
 
 <Note>
-**Use Insights when** you want one list of what needs attention across repositories, instead of reading each pull request.
+**Use Code Insights when** you want one place to see unused code, risky copies, architecture changes, and dependency drift across repositories, before you or your agent start a cleanup.
 </Note>
 
 ## Before you start
 
-- A Graphify account at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-insights).
-- An indexed repository. Pull request findings need [reviews](/platform/reviews) on that repository.
+- A Graphify account at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-insights). You can create one for free.
+- At least one indexed repository. Pull request findings and **PR checks** also need [reviews](/platform/reviews) on that repository.
 
-## Find what matters
+Open **Code Insights** in the sidebar, between **Reviews** and **Formal Verification**. It lives at `app.graphify.com/<workspace>/insights`.
+
+## What each tab shows
+
+| Tab | Answers | Built from |
+| --- | --- | --- |
+| **Findings** | What should we look at first? | Repository scans and pull request reviews |
+| **Repository health** | What stopped being used, which copies drifted apart, and how the structure changed | The code graph, compared build to build |
+| **Trends** | Is the codebase growing, getting more tangled, or getting cleaner? | A measurement after each index |
+| **Dependencies** | Which packages do we use, and where are versions different? | The dependency files in each repository |
+| **PR checks** | How many merged pull requests had real checks behind them? | Reviews, tests and formal verification on merged pull requests |
+
+**How the numbers are made.** Repository health, Trends and Dependencies come from the code graph and Git history. No model reads your code to produce them, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews) and carry the review's evidence level.
+
+## Findings
+
+**Findings** is the default tab. It lists every finding as a card in two groups: **Repository findings** and **Pull requests**.
+
+| Finding type | What it means | What to check |
+| --- | --- | --- |
+| **Unused code** | A symbol nothing in the graph references. | Dynamic or outside use, such as reflection, config, or another service. |
+| **Duplicate code** | Complete function bodies that match, shown with a location count such as "2 locations". | Compare their callers before you change one of them. |
+| Pull request findings | Bugs and improvements found by a review, each with a priority from `P0` to `P3`. | The evidence level, then the code. |
 
 <Steps>
-  <Step title="Open Insights">
-    Choose a **Repository**, or **All repositories**.
+  <Step title="Choose a source">
+    Pick **All findings**, **Repository scans**, or **Pull requests**.
   </Step>
-  <Step title="Filter">
-    Switch between **PR findings** and **Repository findings**. Filter by **Priority**, **Review category**, and **Finding status**, or **Search findings by title or file path**.
+  <Step title="Search and filter">
+    Use **Search findings by title or file path**. Open **Filters** to narrow the list.
   </Step>
-  <Step title="Sort">
-    **Highest priority (PRs)** puts the most urgent first. `P0 · Critical` is the top priority.
+  <Step title="Open a card">
+    Select a card to open its side panel. A repository finding offers **Open file**. A pull request finding offers **Open full report**.
   </Step>
 </Steps>
-
-## Read a finding
-
-Open a finding to see:
-
-- **Evidence**: the code and reasoning behind it.
-- Its status, such as **Supported by code**, **Confirmed by test**, or **Not yet verified**.
-- **Observed history**: earlier analysis of the same finding.
-- **Show in graph**: the code in [Graph explorer](/platform/graphs).
-
-When some checks didn't finish, the finding says **Some checks incomplete**.
-
-## Act on a finding
-
-<Tabs>
-  <Tab title="Hand it to an agent">
-    **Copy task for my agent** copies a task your coding agent can work from. Use **Preview or edit the task** first to adjust it.
-  </Tab>
-  <Tab title="Ask about it">
-    **Ask about this finding** opens a conversation grounded in the same graph.
-  </Tab>
-  <Tab title="Decide as a team">
-    Set a **Team decision** (**Open**, **Acknowledged**, **Fix proposed** or **Dismissed**), write a **Reason**, and select **Save team decision**.
-  </Tab>
-  <Tab title="Hide it">
-    **Hide or give feedback** hides the finding for you, with a reason and optional feedback. Turn on **Include findings I hid** to see them again.
-  </Tab>
-</Tabs>
-
-## Filters and what they mean
 
 | Filter | Options |
 | --- | --- |
 | Show | **Current findings**, **Earlier analysis**, **Hidden by me** |
 | Sort | **Newest first**, **Oldest first**, **Highest priority (PRs)** |
-| Category | **All review findings**, **Bugs**, **Improvements** |
-| Evidence | **Any evidence**, **Not yet verified**, **Supported by code**, **Confirmed by test** |
-| Priority | **Any priority**, **P0 · Critical**, **P1 · High**, **P2 · Medium**, **P3 · Low** |
+| PR category | **All review findings**, **Bugs**, **Improvements** |
+| PR evidence | **Any evidence**, **Not yet verified**, **Supported by code**, **Confirmed by test** |
+| PR priority | `P0` to `P3`, with `P0 · Critical` as the most urgent |
 
-Searches match a finding's title or file path, up to 200 characters. Use **Clear filters** or **Reset filters** to start over. Findings load a page at a time. Select **More repository findings** or **Next PR findings** to load the next page.
+Evidence levels go from weakest to strongest. **Not yet verified** is a claim nobody has checked yet. **Supported by code** means the code backs it up. **Confirmed by test** means a test reproduced it.
 
-The evidence levels go from weakest to strongest. **Not yet verified** is a claim nobody has checked yet. **Supported by code** means the code backs it up. **Confirmed by test** means a test reproduced it.
-
-## Team decisions and hiding
-
-These do different things:
+### Decide as a team, or hide for yourself
 
 | | Team decision | Hide this finding |
 | --- | --- | --- |
-| Who sees it | Everyone in the workspace | Only you (**Personal visibility**) |
+| Who sees it | Everyone in the workspace | Only you |
 | Choices | **Open**, **Acknowledged**, **Fix proposed**, **Dismissed** | **Not useful**, **Intentional behavior**, **Finding appears incorrect** |
-| Reason | Required, up to 1,000 characters | Choose one |
-| Effect on evidence | None. "A team decision does not verify a fix or change the recorded evidence." | None |
+| Effect on evidence | None. The app confirms with **Team decision saved. Verification is unchanged.** | None. **Undo hide** brings it back. |
 
-After you save, the Console shows **Team decision saved. Verification is unchanged.** After you hide a finding, it shows **Hidden for you. You can undo this below.**
+To see what you hid, set **Show** to **Hidden by me**.
 
-## Verify and troubleshoot
+## Repository health
 
-| Message | What to do |
+**Repository health** shows one repository at a time, in three sections: **No longer used**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current, for example "Updated 2 hours ago", or **Updating** while a new index is being measured. Earlier results stay on screen while it updates.
+
+### No longer used
+
+**What it means.** A symbol that had a real caller, lost it in a specific commit, and has stayed unused since. The card says it in one line, for example: "`_legacy_tax()` lost its last caller in commit a1b2c3d on Oct 3, 2026."
+
+**How it's worked out.**
+
+1. Graphify compares each indexed build with the one before it and records the commit where a private symbol's last real use was removed.
+2. The symbol must then stay unused for at least 45 days and at least two more indexed builds. Until then it counts as waiting, and the section says how many are waiting.
+3. Before a symbol is listed, Graphify rules out common hidden uses: the name appearing elsewhere in the code as text, names built at runtime, decorators, framework and test hooks, route handlers, overrides of outside classes, and dynamic attribute access.
+4. Code that never had a caller is not listed here. It shows as **Unused code** in **Findings**.
+
+**Evidence you see.** The symbol, its file and lines, the commit where it lost its last caller, and the date.
+
+**What to do.** Open the commit to see which use was removed and confirm nothing replaced it. Check for dynamic or outside use, such as another service or a plugin, before you remove it. Then hand it to your agent with **Copy fix prompt for my agent**.
+
+<Note>
+If part of a repository's graph is incomplete, this section shows **Not checked** with "Part of this repository's code graph was incomplete, so unused code couldn't be confirmed." Graphify does not report unused code from a partial graph. It checks again after the next index.
+</Note>
+
+### Copies out of sync
+
+**What it means.** Two or more copies of the same function, where one copy changed and the others did not. This is how a bug gets fixed in one place and stays in another. The card reads, for example: "`parse_date` changed in `api/dates.py`, but its copy in `worker/dates.py` did not."
+
+**How it's worked out.** Graphify tracks groups of matching function bodies from build to build. When one member of a group changes and the others stay the same, Graphify opens an entry. If only the comments changed, the card says so.
+
+**Evidence you see.** The file that changed (**Changed**), the files that did not (**Not changed**), and when Graphify found it.
+
+**What to do.** Read the change. If it fixed a bug, port the fix to each copy, or replace the copies with one shared function and update the callers.
+
+### Architecture
+
+**What it means.** How the files in a repository depend on each other, measured after each index.
+
+| Number | What it measures |
 | --- | --- |
-| **Couldn't refresh. Showing saved results.** | The latest analysis is unavailable. Saved findings stay. Try again later. |
-| **Code findings are not available for this workspace.** | Insights isn't turned on for this workspace. |
-| No PR findings | The repository has no reviewed pull requests yet. |
-| **Could not save the team decision. Refresh and retry.** | Reload the page and save again. |
-| **This report is unavailable. It may no longer be accessible to your workspace.** | The repository was removed or you lost access to it. |
-| **PR findings are not available on this deployment yet.** | Use **Repository findings** instead. |
+| **Files in cycles** | Files that sit in a dependency cycle, with the number of cycles and the size of the largest. |
+| **Cross-module** | The share of file dependencies that cross from one module to another. |
+| **Change reach** | The share of files one change can affect through dependencies, also called propagation cost. Lower means changes stay local. |
+| **Modules** | How many modules Graphify finds, and how many module cycles connect them. |
+
+**Recent changes** lists each indexed commit with what changed, for example "6 new dependencies (2 across modules) · 3 removed · 1 cycle closed". Open **New cross-module dependencies** to see each file pair and the modules it crosses.
+
+**What to do.** When a commit adds a dependency across modules that you didn't intend, copy the fix prompt and ask your agent to trace why. Watch **Change reach** and **Files in cycles** over time on **Trends**.
+
+## Trends
+
+**Trends** charts one measurement over time for the **Whole workspace**, a repository group, or one repository. Choose a **Metric**, a **Scope**, and a **Date range** of 30, 90 or 180 days. The default is 90 days.
+
+| Metric | What it counts |
+| --- | --- |
+| **Code files** | Code files in the index |
+| **Lines of code** | Lines of code |
+| **Modules** | Modules in the code graph |
+| **Code symbols** | Functions, classes and other definitions |
+| **Cross-module share** | File dependencies that cross modules, as a share |
+| **File coupling edges** | Dependencies between files |
+| **Matching function-body groups** | Groups of duplicate function bodies |
+| **Reportable unused symbols** | Unused symbols Graphify reports |
+
+Each chart shows **Latest**, **Change** and **Range**, plus **Show as table**. Measurements are added a few minutes after each index, so a new repository starts with one point. A point marked "Not every repository reported" covers only part of the scope. "Measured differently from here" marks a change in how the metric is measured, so compare values on each side of it with care.
+
+**Export.** When a chart has data, **CSV** and **JSON** download exactly what the chart shows.
+
+## Dependencies
+
+**Dependencies** lists every package your repositories declare, read from their dependency files on each index.
+
+- **Different versions in use** lists packages pinned to different versions in different repositories. This is version skew: the same library behaving differently from one service to the next.
+- **All dependencies** lists every package and version. Use **Search packages by name**, or pick one repository.
+
+**What to do.** Start with **Different versions in use**. Agree on one version, then ask your agent to update each repository and run its tests.
+
+## PR checks
+
+**PR checks** shows, for the pull requests merged in a period, which ones Graphify checked and which ones merged with a confirmed issue still open. Choose the **Whole workspace** or one repository, and the last 7, 14 or 30 days.
+
+**Checks on merged pull requests** is a table. Each row is one kind of evidence:
+
+| Row | Counts a merged pull request when |
+| --- | --- |
+| **Formal verification** | [Formal verification](/platform/verification) bounded-checked at least one changed function. |
+| **Tests on the final commit** | A Graphify review or formal verification run finished on the exact commit that was merged, not an earlier one. |
+| **Review issues confirmed** | The final Graphify review found at least one issue that is **Supported by code** or **Confirmed by test**, and nobody dismissed it. |
+
+The first two rows are coverage: higher is better. The third row is risk: these pull requests merged with a confirmed issue still open.
+
+Each column is a group of pull requests, split by agent signal: **Opened by an agent account** and **No agent detected**. "No agent detected" means Graphify found no agent signal. It does not mean a person wrote the change.
+
+**How to read it.**
+
+- Every cell reads "x of N merged". A pull request can count in more than one row, so a column does not add up to its total.
+- Percentages show once a group has 30 merged pull requests. Below that, you see counts only.
+- A pull request is counted after it settles, about a day after merge. Until then the column says how many are still being counted.
+- A check is evidence, not proof. Formal verification checks behavior up to a set bound.
+
+**What to do.** Compare the agent column with the other one. If agent pull requests merge with fewer checks on the final commit, ask for `@graphify review` after the last push, before you merge. Open the pull requests counted under **Review issues confirmed** and fix or dismiss each issue.
+
+## Hand an insight to your agent
+
+Every card in **Findings** and **Repository health** has **Copy fix prompt for my agent**. Paste it into Claude Code, Cursor, Codex or any coding agent. The prompt includes:
+
+- the repository, and the Git revision that was analyzed
+- the file, lines and commit behind the insight
+- what the insight can't tell you, such as dynamic use
+- numbered investigation steps, ending with running the existing tests
+- an instruction not to delete code, apply a change, or open a pull request until you say so
+
+The prompt works without Graphify MCP. If your agent is connected to [Graphify MCP](/platform/graphify-mcp), it scopes its graph queries to that repository. Before removing or merging code, have it list the callers:
+
+```text
+Use graphify_callers on parse_date in this repository. Then use graphify_impact on each copy and tell me which callers would change if I merge them into one function.
+```
+
+See [What your agent can do](/agents/capabilities) for the tools behind this.
+
+## Limits and what to do
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| No **Code Insights** entry in the sidebar | Code Insights isn't on for this workspace yet. | Open `app.graphify.com/<workspace>/insights` for **Code findings**, which has the same findings. Ask in [Discord](https://discord.gg/graphify) if you expect the other tabs. |
+| "Code Insights is paused because this workspace's plan isn't active." | The workspace plan isn't active. | Select **Go to billing**. See [Plans and pricing](/platform/support/pricing). |
+| **Not checked yet** | The repository hasn't been measured since Code Insights turned on. | Wait for the next index, or push to the default branch. |
+| **Update failed**: "The check ran out of time." | The measurement hit its time limit. | It runs again after the next index. |
+| **Update failed**: "This repository is too large for the check." | The repository is over a size limit for that insight. | Exclude generated or vendored code with `.graphifyignore`, then reindex. |
+| **Update failed**: "Some of the code couldn't be read." | Part of the code didn't parse. | Check the build on [Repositories](/platform/repositories). |
+| "This repository's languages aren't supported yet." | That insight doesn't cover the repository's languages. | Other tabs still work. |
+| **Didn't finish** | The measurement didn't report for the latest index. | It runs again after the next index. |
+| "Part of the repository couldn't be read, so these numbers may be low." | **Architecture** measured a partial graph. | Fix the build, then reindex. |
+| "Percentages show once a group has 30 merged pull requests." | Small samples give misleading ratios. | Widen the date range or the scope. |
+| "PR findings are not available on this deployment yet." | Pull request findings aren't served here. | Use **Repository scans**. |
+| **Some checks incomplete** | Some checks didn't finish, so findings may be missing. | Look again after the next index. |
+
+## FAQs
 
 <AccordionGroup>
+  <Accordion title="Is Code Insights the same as a linter or static analysis?">
+    No. A linter checks rules inside one file. Code Insights reads the code graph across files and repositories, and compares builds over time, so it can say when code lost its last caller, or that one copy of a function changed and another didn't.
+  </Accordion>
+  <Accordion title="Does an AI model read my code to produce these insights?">
+    Not for **Repository health**, **Trends** or **Dependencies**. They come from the code graph and Git history, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews).
+  </Accordion>
+  <Accordion title="How does Graphify find dead code?">
+    Graphify calls it **No longer used**. It records the commit where a private symbol lost its last real caller, waits at least 45 days and two more indexed builds, and rules out hidden uses such as decorators, route handlers and names built at runtime. Code that never had a caller shows as **Unused code** in **Findings**.
+  </Accordion>
+  <Accordion title="Is it safe to delete code listed under No longer used?">
+    Check first. Graphify rules out common hidden uses, but it can't see code outside your indexed repositories, such as a plugin or another team's service. Open the commit, search for dynamic use, and run the tests. **Copy fix prompt for my agent** asks your agent to investigate before it changes anything.
+  </Accordion>
+  <Accordion title="What is the difference between duplicate code and copies out of sync?">
+    **Duplicate code** means function bodies match today. **Copies out of sync** means they used to match and one changed while the others didn't, which is often a fix that reached only one copy.
+  </Accordion>
+  <Accordion title="What does Change reach mean?">
+    The share of files that one change can affect through dependencies, also called propagation cost. A lower number means changes stay local. Track it on **Trends**.
+  </Accordion>
+  <Accordion title="Does PR checks show how much code AI wrote?">
+    No. It counts merged pull requests by the evidence behind them: formal verification, a Graphify check on the final commit, or confirmed review issues left open. Each count is split by whether an agent account opened the pull request. "No agent detected" doesn't mean a person wrote it.
+  </Accordion>
+  <Accordion title="Can I export Code Insights data?">
+    Yes, from **Trends**. When a chart has data, **CSV** and **JSON** download what it shows.
+  </Accordion>
   <Accordion title="Do findings block merges?">
-    No. Findings are advisory.
+    No. Findings and insights are advisory. To fail the Graphify check on serious review findings, see [Fail on confirmed P0/P1](/platform/reviews).
   </Accordion>
   <Accordion title="Does hiding a finding hide it for the team?">
-    Hiding is personal. A team decision is shared.
-  </Accordion>
-  <Accordion title="Does Dismissed mean the finding was wrong?">
-    No. It records the team's decision and reason. The evidence level stays as it was.
+    No. Hiding is personal. A team decision is shared, and neither one changes the evidence.
   </Accordion>
 </AccordionGroup>
 
@@ -116,12 +252,20 @@ After you save, the Console shows **Team decision saved. Verification is unchang
 
 <Columns cols={2}>
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
-    Where PR findings come from.
+    Where pull request findings and PR checks come from.
   </Card>
-  <Card title="Read a result" icon="file-search" href="/platform/reviews/read-a-result">
-    How to read a review result.
+  <Card title="Graph explorer" icon="network" href="/platform/graphs">
+    See the code behind an insight in the graph.
+  </Card>
+  <Card title="What your agent can do" icon="bot" href="/agents/capabilities">
+    Callers, impact and tests over MCP.
+  </Card>
+  <Card title="Reuse existing code" icon="recycle" href="/cookbooks/reuse-existing-code">
+    Stop agents from adding another copy.
   </Card>
 </Columns>
+
+<StartFreeCta campaign="platform-insights" content="end-cta-insights" title="See your codebase health">Connect a repository and Graphify measures it after the first index.</StartFreeCta>
 
 <HostedMcpCard />
 

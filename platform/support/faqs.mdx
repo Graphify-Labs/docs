@@ -100,6 +100,20 @@ Reply on the pull request with `@graphify wrong <finding>`, `@graphify good <fin
 </Accordion>
 </AccordionGroup>
 
+## Code Insights
+
+<AccordionGroup>
+<Accordion title="What is Code Insights in Graphify?">
+Code Insights shows codebase health from the code graph and Git history: code that lost its last caller, copies of a function that drifted apart, architecture changes per commit, dependency versions across repositories, and the checks behind merged pull requests. Each item shows its evidence. See [Code Insights](/platform/insights).
+</Accordion>
+<Accordion title="How does Graphify find dead code?">
+Graphify records the commit where a private symbol lost its last real caller, waits at least 45 days and two more indexed builds, and rules out hidden uses such as decorators, route handlers and names built at runtime. These show under **No longer used** in **Repository health**. Check for outside use before you remove anything.
+</Accordion>
+<Accordion title="I don't see Code Insights in the sidebar">
+Code Insights isn't on for your workspace yet. You can still open `app.graphify.com/<workspace>/insights`, which shows **Code findings**: unused code, duplicate code and pull request findings. Ask in [Discord](https://discord.gg/graphify) if you expect the other tabs.
+</Accordion>
+</AccordionGroup>
+
 ## Assistants and MCP
 
 <AccordionGroup>

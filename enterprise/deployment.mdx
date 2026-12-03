@@ -2,7 +2,7 @@
 title: "Deployment options: hosted or self-hosted"
 sidebarTitle: "Deployment"
 description: "Run hosted Graphify in AWS us-east-1, or a self-hosted private deployment in your AWS, GCP, or Azure environment."
-keywords: ["graphify self hosted", "self-hosted", "private deployment", "on-premises", "on-prem", "vpc", "byoc", "terraform", "github enterprise server", "gitlab enterprise", "azure devops", "bedrock", "aws", "gcp", "azure", "network egress"]
+keywords: ["graphify self hosted", "self-hosted", "private deployment", "on-premises", "on-prem", "vpc", "byoc", "terraform", "github enterprise server", "gitlab enterprise", "azure devops", "bedrock", "aws", "gcp", "azure", "network egress", "azure repos", "ado", "does graphify support azure devops"]
 surface: "cloud"
 icon: "container"
 ---
@@ -80,6 +80,9 @@ Graphify has no access to your environment. When you want help, the log-sharing 
   </Accordion>
   <Accordion title="Can Graphify see our code in a private deployment?">
     No. Code is parsed and stored in your environment, and model calls go to the models you configured there. You choose which logs to share when you want help.
+  </Accordion>
+  <Accordion title="Does Graphify work with Azure DevOps (Azure Repos)?">
+    Yes. Azure DevOps is a Git host for hosted Graphify and for a private deployment. For a private deployment, connect it in the "Connect your Git provider" install step. To try a single Azure DevOps repository on a laptop first, clone it with `git clone` and run [open-source Graphify](/open-source/quickstart) on the checkout.
   </Accordion>
   <Accordion title="Which cloud should we choose?">
     Use the cloud where your code and identity already live. The install steps on this page describe AWS. GCP and Azure deployments are scoped with you.

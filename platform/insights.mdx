@@ -43,6 +43,8 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
 
 If some repository scans didn't finish, a banner at the top reads **Some checks incomplete**, then the first reason, for example "Duplicate code: the scan reached its time limit", and how many other incomplete checks there are. Open the banner to see each check and **View indexing activity**.
 
+<img src="/images/platform/insights/findings-light.png" alt="Code Insights Findings tab with unused and duplicate code cards, filters, and Copy fix prompt for my agent" width="1672" height="1072" className="block h-auto w-full rounded-lg" />
+
 | Finding type | What you see on the card | What to check |
 | --- | --- | --- |
 | **Unused code** | A type badge with a count such as "1 symbol", a title, and a description such as "No recorded callers were found in the completed usage checks." The card also shows the repository and the file. | Dynamic or outside use, such as reflection, config, or another service. |
@@ -88,6 +90,8 @@ To see what you hid, set **Show** to **Hidden by me**.
 **Repository health** shows one repository at a time, in three sections: **No longer used**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current. It may read **Updated 2 hours ago**, or **Didn't finish** with a sentence such as "No longer used, Copies out of sync, Architecture and Trends didn't finish for the latest index. They run again after the next index. Earlier results are still shown." That line can name **Trends** even though Trends has its own tab. Earlier results stay on screen.
 
 When a section has nothing to show yet, **No longer used** and **Copies out of sync** read "Not checked yet. This runs a few minutes after the repository is indexed." **Architecture** reads "No architecture snapshot yet. One is taken a few minutes after each index."
+
+<img src="/images/platform/insights/repository-health-light.png" alt="Code Insights Repository health tab with No longer used, Copies out of sync, and Architecture numbers for Files in cycles, Cross-module, Change reach, and Modules" width="1672" height="780" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
 
 ### No longer used
 
@@ -151,6 +155,8 @@ If part of a repository's graph is incomplete, this section shows **Not checked*
 Each chart shows **Latest**, **Change** (the amount and a percentage), and **Range**, labelled "Lowest and highest in 90 days" when the range is 90 days, plus **Show as table**. A short note under the title says how the metric is computed, for example "Computed from the build's graph and checkout (graph-metrics/1)." Measurements are added a few minutes after each index, so a new repository starts with one point. A point marked "Not every repository reported" covers only part of the scope. "Measured differently from here" marks a change in how the metric is measured, so compare values on each side of it with care.
 
 **Export.** When a chart has data, **CSV** and **JSON** download exactly what the chart shows.
+
+<img src="/images/platform/insights/trends-light.png" alt="Code Insights Trends tab for Code files, with Latest, Change, and Range, plus CSV and JSON export and Show as table" width="1672" height="660" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
 
 ## Dependencies
 

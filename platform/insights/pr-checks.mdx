@@ -1,0 +1,46 @@
+---
+title: "PR checks in Code Insights"
+sidebarTitle: "PR checks"
+description: "See how many merged pull requests had a Graphify check on the final commit, or merged with a confirmed issue still open."
+keywords: ["pr checks", "verified change share", "agent pull requests", "checks on merged pull requests", "tests on the final commit", "review issues confirmed"]
+surface: "cloud"
+icon: "clipboard-list"
+---
+
+**PR checks** in [Code Insights](/platform/insights) shows, for the pull requests merged in a period, which ones Graphify checked and which ones merged with a confirmed issue still open. Choose the **Whole workspace** or one repository, and the last 7, 14 or 30 days.
+
+**Checks on merged pull requests** is a table. Under the title it says "Each check is counted on its own, split by whether an agent opened the pull request. A check is evidence, not proof." A status line then gives the merged count and date range, for example "12 pull requests merged, Dec 1, 2026 to Dec 3, 2026. 4 more still being counted."
+
+Each row is one kind of evidence:
+
+| Row | Counts a merged pull request when |
+| --- | --- |
+| **Formal verification** | [Formal verification](/platform/verification) bounded-checked at least one changed function. |
+| **Tests on the final commit** | A Graphify review or formal verification run finished on the exact commit that was merged, not an earlier one. |
+| **Review issues confirmed** | The final Graphify review found at least one issue that is **Supported by code** or **Confirmed by test**, and nobody dismissed it. |
+
+The first two rows are coverage: higher is better. The third row is risk: these pull requests merged with a confirmed issue still open.
+
+Each column is a group of pull requests, split by agent signal: **Opened by an agent account** and **No agent detected**. "No agent detected" means Graphify found no agent signal. It does not mean a person wrote the change.
+
+**How to read it.**
+
+- Every cell reads "x of N merged", then a percentage when the group is large enough. A pull request can count in more than one row, so a column does not add up to its total.
+- Percentages show once a group has 30 merged pull requests. Below that, you see counts only.
+- A pull request is counted after it settles, about a day after merge. Until then the column says how many are still being counted.
+- A check is evidence, not proof. Formal verification checks behavior up to a set bound.
+
+**What to do.** Compare the agent column with the other one. If agent pull requests merge with fewer checks on the final commit, ask for `@graphify review` after the last push, before you merge. Open the pull requests counted under **Review issues confirmed** and fix or dismiss each issue.
+
+**Tests on the final commit** is not a count of CI tests. It counts a Graphify review or formal verification run that finished on the merged commit.
+
+## What's next
+
+<Columns cols={2}>
+  <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
+    How a review runs and how to read a finding.
+  </Card>
+  <Card title="Findings" icon="list" href="/platform/insights/findings">
+    Individual pull request findings and their evidence.
+  </Card>
+</Columns>

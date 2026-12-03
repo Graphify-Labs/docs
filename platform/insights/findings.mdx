@@ -1,0 +1,73 @@
+---
+title: "Findings: unused code, duplicates, and PR issues"
+sidebarTitle: "Findings"
+description: "Review unused code, matching function bodies and pull request findings, with evidence and a fix prompt for your agent."
+keywords: ["code findings", "unused code", "dead code detection", "duplicate code", "duplicate functions", "pr findings", "copy fix prompt", "checked against the code"]
+surface: "cloud"
+icon: "list"
+---
+
+**Findings** is the default tab in [Code Insights](/platform/insights). It lists every finding as a card in two groups: **Repository findings** and **Pull requests**. A group count such as **Pull requests (20+)** means another page is available. Use **Next PR findings** or **More repository findings** to load it.
+
+If some repository scans didn't finish, a banner at the top reads **Some checks incomplete**, then the first reason, for example "Duplicate code: the scan reached its time limit", and how many other incomplete checks there are. Open the banner to see each check and **View indexing activity**.
+
+<img src="/images/platform/insights/findings-light.png" alt="Code Insights Findings tab with unused and duplicate code cards, filters, and Copy fix prompt for my agent" width="1672" height="1072" className="block h-auto w-full rounded-lg" />
+
+| Finding type | What you see on the card | What to check |
+| --- | --- | --- |
+| **Unused code** | A type badge with a count such as "1 symbol", a title, and a description such as "No recorded callers were found in the completed usage checks." The card also shows the repository and the file. | Dynamic or outside use, such as reflection, config, or another service. |
+| **Duplicate code** | A type badge with a count such as "3 locations", a title, a description of the match, the repository and the file. | Compare their callers before you change one of them. |
+| Pull request findings | A severity word (**Critical**, **High**, **Medium**, or **Low**), **PR #n**, the evidence label when the finding was confirmed, a relative time, the path and line, and the title and description. | The evidence, then the code. |
+
+Every card has **Copy fix prompt for my agent**. Paste it into your coding agent. The prompt tells the agent to investigate first and not to change code until you say so. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
+
+<Steps>
+  <Step title="Choose a source">
+    Pick **All findings**, **Repository scans**, or **Pull requests**.
+  </Step>
+  <Step title="Search and filter">
+    Use **Search findings by title or file path**. Open **Filters** to narrow the list.
+  </Step>
+  <Step title="Open a card">
+    Select a card to open its side panel. A repository finding offers **Open file**. A pull request finding offers **Open full report**.
+  </Step>
+</Steps>
+
+| Filter | Options |
+| --- | --- |
+| Show | **Current findings**, **Earlier analysis**, **Hidden by me** |
+| Sort | **Newest first**, **Oldest first**, **Highest priority (PRs)** |
+| PR category | **All review findings**, **Bugs**, **Improvements** |
+| PR evidence | **Any evidence**, **Not yet verified**, **Supported by code**, **Confirmed by test** |
+| PR priority | `P0` to `P3`. Cards show the same levels as **Critical**, **High**, **Medium**, and **Low**. `P0` is **Critical**. |
+
+On a pull request card, confirmed evidence reads **Checked against the code** or **Confirmed by a test**. The Filters popover uses **Supported by code** and **Confirmed by test** for the same levels. **Not yet verified** is a claim nobody has checked yet. **Checked against the code** means the review traced the problem in the source. **Confirmed by a test** means a test reproduced it.
+
+Code that never had a caller shows here as **Unused code**. Code that had a caller, lost it in a known commit, and has stayed unused is listed under **No longer used** in [Repository health](/platform/insights/repository-health). Matching function bodies show as **Duplicate code**. Copies that later drifted apart are in **Copies out of sync** on that same page.
+
+## Decide as a team, or hide for yourself
+
+| | Team decision | Hide this finding |
+| --- | --- | --- |
+| Who sees it | Everyone in the workspace | Only you |
+| Choices | **Open**, **Acknowledged**, **Fix proposed**, **Dismissed** | **Not useful**, **Intentional behavior**, **Finding appears incorrect** |
+| Effect on evidence | None. The app confirms with **Team decision saved. Verification is unchanged.** | None. **Undo hide** brings it back. |
+
+To see what you hid, set **Show** to **Hidden by me**.
+
+## If a check didn't finish
+
+When the banner says **Some checks incomplete**, findings may be missing. Open it for each check's reason, such as "the scan reached its time limit", or look again after the next index. If you see "PR findings are not available on this deployment yet," use **Repository scans**.
+
+Findings are advisory. They don't block a merge. To fail the Graphify check on a confirmed P0 or P1, see [Fail on confirmed P0/P1](/platform/reviews).
+
+## What's next
+
+<Columns cols={2}>
+  <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
+    Code that lost its last caller, and copies that drifted apart.
+  </Card>
+  <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
+    Where pull request findings come from.
+  </Card>
+</Columns>

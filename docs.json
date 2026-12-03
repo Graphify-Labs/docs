@@ -76,7 +76,18 @@
                   "platform/verification/check-results"
                 ]
               },
-              "platform/insights",
+              {
+                "group": "Code Insights",
+                "icon": "chart-line",
+                "root": "platform/insights",
+                "pages": [
+                  "platform/insights/findings",
+                  "platform/insights/repository-health",
+                  "platform/insights/trends",
+                  "platform/insights/dependencies",
+                  "platform/insights/pr-checks"
+                ]
+              },
               "platform/wiki",
               "platform/memory",
               "platform/learning",

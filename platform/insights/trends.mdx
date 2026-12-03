@@ -1,0 +1,40 @@
+---
+title: "Trends in Code Insights"
+sidebarTitle: "Trends"
+description: "Chart code files, coupling, unused symbols and other measurements after each index, and export them as CSV or JSON."
+keywords: ["code metrics trends", "metric history", "code files", "lines of code", "cross-module share", "file coupling edges", "csv export", "json export"]
+surface: "cloud"
+icon: "trending-up"
+---
+
+**Trends** in [Code Insights](/platform/insights) charts one measurement over time for the **Whole workspace**, a repository group, or one repository. Choose a **Metric**, a **Scope**, and a **Date range** of 30, 90 or 180 days. The default is 90 days.
+
+| Metric | What it counts |
+| --- | --- |
+| **Code files** | Code files in the index |
+| **Lines of code** | Lines of code |
+| **Modules** | Modules in the code graph |
+| **Code symbols** | Functions, classes and other definitions |
+| **Cross-module share** | File dependencies that cross modules, as a share |
+| **File coupling edges** | Dependencies between files |
+| **Matching function-body groups** | Groups of duplicate function bodies |
+| **Reportable unused symbols** | Unused symbols Graphify reports |
+
+Each chart shows **Latest**, **Change** (the amount and a percentage), and **Range**, labelled "Lowest and highest in 90 days" when the range is 90 days, plus **Show as table**. A short note under the title says how the metric is computed, for example "Computed from the build's graph and checkout (graph-metrics/1)." Measurements are added a few minutes after each index, so a new repository starts with one point. A point marked "Not every repository reported" covers only part of the scope. "Measured differently from here" marks a change in how the metric is measured, so compare values on each side of it with care.
+
+**Export.** When a chart has data, **CSV** and **JSON** download exactly what the chart shows.
+
+<img src="/images/platform/insights/trends-light.png" alt="Code Insights Trends tab for Code files, with Latest, Change, and Range, plus CSV and JSON export and Show as table" width="1672" height="660" className="block h-auto w-full rounded-lg" />
+
+The status line on [Repository health](/platform/insights/repository-health) can name **Trends** when a measurement didn't finish for the latest index. Earlier results stay on screen, and the chart updates after the next index.
+
+## What's next
+
+<Columns cols={2}>
+  <Card title="Dependencies" icon="package" href="/platform/insights/dependencies">
+    Every declared package, and version skew across repositories.
+  </Card>
+  <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
+    Architecture numbers from the latest index.
+  </Card>
+</Columns>

@@ -56,7 +56,7 @@ Use when explaining how the graph answers questions about code, and how to read 
 
 ## Graphify: Features
 
-Use when the user asks about a hosted feature: Ask, graphs, reviews, verification, Wiki, Memory, or connectors.
+Use when the user asks about a hosted feature: Ask, graphs, reviews, verification, Code Insights, Wiki, Memory, or connectors.
 
 - [Console tour: the Graphify web app](https://docs.graphify.com/platform/console.md): A tour of the Graphify web app at app.graphify.com: Overview, repository graphs, pull request reviews, formal verification, Wiki, memory and connectors.
 - [Ask your codebase: answers with citations](https://docs.graphify.com/platform/ask.md): Ask your codebase plain-language questions. Graphify answers from the graph or the wiki, handles PR questions, and abstains when it has no answer.
@@ -69,6 +69,11 @@ Use when the user asks about a hosted feature: Ask, graphs, reviews, verificatio
 - [Formal verification: prove behavior is kept](https://docs.graphify.com/platform/verification.md): Graphify proves changed functions behave like the previous version, or shows the input that differs. What a pass means, languages and limits.
 - [Read a formal verification check on GitHub](https://docs.graphify.com/platform/verification/check-results.md): Each Graphify verification check title and verdict: Behavior changed, Proven same, No change found, Not checked, Couldn't run, and what to do next.
 - [Code Insights: codebase health from your code graph](https://docs.graphify.com/platform/insights.md): Find unused code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one.
+- [Findings: unused code, duplicates, and PR issues](https://docs.graphify.com/platform/insights/findings.md): Review unused code, matching function bodies and pull request findings, with evidence and a fix prompt for your agent.
+- [Repository health in Code Insights](https://docs.graphify.com/platform/insights/repository-health.md): See code that lost its last caller, copies that drifted apart, and how architecture changes after each index.
+- [Trends in Code Insights](https://docs.graphify.com/platform/insights/trends.md): Chart code files, coupling, unused symbols and other measurements after each index, and export them as CSV or JSON.
+- [Dependencies in Code Insights](https://docs.graphify.com/platform/insights/dependencies.md): See every declared package and where the same library is pinned to different versions across repositories.
+- [PR checks in Code Insights](https://docs.graphify.com/platform/insights/pr-checks.md): See how many merged pull requests had a Graphify check on the final commit, or merged with a confirmed issue still open.
 - [Wiki: generated docs for every repository](https://docs.graphify.com/platform/wiki.md): Read, search, and ask questions about the wiki Graphify generates for each repository from its code knowledge graph, with a confidence trail on every page.
 - [Agent memory for coding agents](https://docs.graphify.com/platform/memory.md): Explore the facts your coding agents remember about a repository, organized by code entity, with provenance and graph anchors behind every fact.
 - [Learning: tune AI code review findings](https://docs.graphify.com/platform/learning.md): Teach Graphify which review findings matter with @graphify wrong, good, and suppress. Learning reduces noise and never changes verification results.

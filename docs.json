@@ -1072,10 +1072,6 @@
       "destination": "/open-source/features/languages"
     },
     {
-      "source": "/concepts/how-it-works",
-      "destination": "/concepts/architecture"
-    },
-    {
       "source": "/open-source/features/ignore",
       "destination": "/open-source/configuration/ignoring-files"
     },

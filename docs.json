@@ -80,6 +80,7 @@
                 "group": "Code Insights",
                 "icon": "chart-line",
                 "root": "platform/insights",
+                "tag": "NEW",
                 "pages": [
                   "platform/insights/findings",
                   "platform/insights/repository-health",

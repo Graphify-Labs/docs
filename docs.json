@@ -1101,6 +1101,30 @@
     {
       "source": "/open-source/agents/codebuddy",
       "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/getting-started/installation",
+      "destination": "/open-source/installation"
+    },
+    {
+      "source": "/open-source/features/mcp-server",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/open-source/integrations/mcp",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/languages",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/security",
+      "destination": "/platform/support/security"
+    },
+    {
+      "source": "/reference/cli-reference",
+      "destination": "/open-source/configuration/cli"
     }
   ]
 }

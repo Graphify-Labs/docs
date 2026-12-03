@@ -33,19 +33,23 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
 | **Repository health** | What stopped being used, which copies drifted apart, and how the structure changed | The code graph, compared build to build |
 | **Trends** | Is the codebase growing, getting more tangled, or getting cleaner? | A measurement after each index |
 | **Dependencies** | Which packages do we use, and where are versions different? | The dependency files in each repository |
-| **PR checks** | How many merged pull requests had real checks behind them? | Reviews, tests and formal verification on merged pull requests |
+| **PR checks** | How many merged pull requests had real checks behind them? | Graphify reviews and formal verification on merged pull requests |
 
 **How the numbers are made.** Repository health, Trends and Dependencies come from the code graph and Git history. No model reads your code to produce them, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews) and carry the review's evidence level.
 
 ## Findings
 
-**Findings** is the default tab. It lists every finding as a card in two groups: **Repository findings** and **Pull requests**.
+**Findings** is the default tab. It lists every finding as a card in two groups: **Repository findings** and **Pull requests**. A group count such as **Pull requests (20+)** means another page is available. Use **Next PR findings** or **More repository findings** to load it.
 
-| Finding type | What it means | What to check |
+If some repository scans didn't finish, a banner at the top reads **Some checks incomplete**, then the first reason, for example "Duplicate code: the scan reached its time limit", and how many other incomplete checks there are. Open the banner to see each check and **View indexing activity**.
+
+| Finding type | What you see on the card | What to check |
 | --- | --- | --- |
-| **Unused code** | A symbol nothing in the graph references. | Dynamic or outside use, such as reflection, config, or another service. |
-| **Duplicate code** | Complete function bodies that match, shown with a location count such as "2 locations". | Compare their callers before you change one of them. |
-| Pull request findings | Bugs and improvements found by a review, each with a priority from `P0` to `P3`. | The evidence level, then the code. |
+| **Unused code** | A type badge with a count such as "1 symbol", a title, and a description such as "No recorded callers were found in the completed usage checks." The card also shows the repository and the file. | Dynamic or outside use, such as reflection, config, or another service. |
+| **Duplicate code** | A type badge with a count such as "3 locations", a title, a description of the match, the repository and the file. | Compare their callers before you change one of them. |
+| Pull request findings | A severity word (**Critical**, **High**, **Medium**, or **Low**), **PR #n**, the evidence label when the finding was confirmed, a relative time, the path and line, and the title and description. | The evidence, then the code. |
+
+Every card has **Copy fix prompt for my agent**.
 
 <Steps>
   <Step title="Choose a source">
@@ -65,9 +69,9 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
 | Sort | **Newest first**, **Oldest first**, **Highest priority (PRs)** |
 | PR category | **All review findings**, **Bugs**, **Improvements** |
 | PR evidence | **Any evidence**, **Not yet verified**, **Supported by code**, **Confirmed by test** |
-| PR priority | `P0` to `P3`, with `P0 · Critical` as the most urgent |
+| PR priority | `P0` to `P3`. Cards show the same levels as **Critical**, **High**, **Medium**, and **Low**. `P0` is **Critical**. |
 
-Evidence levels go from weakest to strongest. **Not yet verified** is a claim nobody has checked yet. **Supported by code** means the code backs it up. **Confirmed by test** means a test reproduced it.
+On a pull request card, confirmed evidence reads **Checked against the code** or **Confirmed by a test**. The Filters popover uses **Supported by code** and **Confirmed by test** for the same levels. **Not yet verified** is a claim nobody has checked yet. **Checked against the code** means the review traced the problem in the source. **Confirmed by a test** means a test reproduced it.
 
 ### Decide as a team, or hide for yourself
 
@@ -81,7 +85,9 @@ To see what you hid, set **Show** to **Hidden by me**.
 
 ## Repository health
 
-**Repository health** shows one repository at a time, in three sections: **No longer used**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current, for example "Updated 2 hours ago", or **Updating** while a new index is being measured. Earlier results stay on screen while it updates.
+**Repository health** shows one repository at a time, in three sections: **No longer used**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current. It may read **Updated 2 hours ago**, or **Didn't finish** with a sentence such as "No longer used, Copies out of sync, Architecture and Trends didn't finish for the latest index. They run again after the next index. Earlier results are still shown." That line can name **Trends** even though Trends has its own tab. Earlier results stay on screen.
+
+When a section has nothing to show yet, **No longer used** and **Copies out of sync** read "Not checked yet. This runs a few minutes after the repository is indexed." **Architecture** reads "No architecture snapshot yet. One is taken a few minutes after each index."
 
 ### No longer used
 
@@ -108,7 +114,7 @@ If part of a repository's graph is incomplete, this section shows **Not checked*
 
 **How it's worked out.** Graphify tracks groups of matching function bodies from build to build. When one member of a group changes and the others stay the same, Graphify opens an entry. If only the comments changed, the card says so.
 
-**Evidence you see.** The file that changed (**Changed**), the files that did not (**Not changed**), and when Graphify found it.
+**Evidence you see.** When a copy is listed, the card shows the file that changed (**Changed**), the files that did not (**Not changed**), and when Graphify found it.
 
 **What to do.** Read the change. If it fixed a bug, port the fix to each copy, or replace the copies with one shared function and update the callers.
 
@@ -142,7 +148,7 @@ If part of a repository's graph is incomplete, this section shows **Not checked*
 | **Matching function-body groups** | Groups of duplicate function bodies |
 | **Reportable unused symbols** | Unused symbols Graphify reports |
 
-Each chart shows **Latest**, **Change** and **Range**, plus **Show as table**. Measurements are added a few minutes after each index, so a new repository starts with one point. A point marked "Not every repository reported" covers only part of the scope. "Measured differently from here" marks a change in how the metric is measured, so compare values on each side of it with care.
+Each chart shows **Latest**, **Change** (the amount and a percentage), and **Range**, labelled "Lowest and highest in 90 days" when the range is 90 days, plus **Show as table**. A short note under the title says how the metric is computed, for example "Computed from the build's graph and checkout (graph-metrics/1)." Measurements are added a few minutes after each index, so a new repository starts with one point. A point marked "Not every repository reported" covers only part of the scope. "Measured differently from here" marks a change in how the metric is measured, so compare values on each side of it with care.
 
 **Export.** When a chart has data, **CSV** and **JSON** download exactly what the chart shows.
 
@@ -150,8 +156,8 @@ Each chart shows **Latest**, **Change** and **Range**, plus **Show as table**. M
 
 **Dependencies** lists every package your repositories declare, read from their dependency files on each index.
 
-- **Different versions in use** lists packages pinned to different versions in different repositories. This is version skew: the same library behaving differently from one service to the next.
-- **All dependencies** lists every package and version. Use **Search packages by name**, or pick one repository.
+- **Different versions in use** lists packages pinned to different versions in different repositories, with that sentence under the title. Each row reads like "requests is on 3 versions across 5 repositories" and has **Copy fix prompt for my agent**. This is version skew: the same library can behave differently from one service to the next.
+- **All dependencies** lists every package and version, plus the manifest or lockfile and line where it's declared. Use **Search packages by name**, or pick one repository. **More** loads the next page.
 
 **What to do.** Start with **Different versions in use**. Agree on one version, then ask your agent to update each repository and run its tests.
 
@@ -159,7 +165,9 @@ Each chart shows **Latest**, **Change** and **Range**, plus **Show as table**. M
 
 **PR checks** shows, for the pull requests merged in a period, which ones Graphify checked and which ones merged with a confirmed issue still open. Choose the **Whole workspace** or one repository, and the last 7, 14 or 30 days.
 
-**Checks on merged pull requests** is a table. Each row is one kind of evidence:
+**Checks on merged pull requests** is a table. Under the title it says "Each check is counted on its own, split by whether an agent opened the pull request. A check is evidence, not proof." A status line then gives the merged count and date range, for example "12 pull requests merged, Dec 1, 2026 to Dec 3, 2026. 4 more still being counted."
+
+Each row is one kind of evidence:
 
 | Row | Counts a merged pull request when |
 | --- | --- |
@@ -173,7 +181,7 @@ Each column is a group of pull requests, split by agent signal: **Opened by an a
 
 **How to read it.**
 
-- Every cell reads "x of N merged". A pull request can count in more than one row, so a column does not add up to its total.
+- Every cell reads "x of N merged", then a percentage when the group is large enough. A pull request can count in more than one row, so a column does not add up to its total.
 - Percentages show once a group has 30 merged pull requests. Below that, you see counts only.
 - A pull request is counted after it settles, about a day after merge. Until then the column says how many are still being counted.
 - A check is evidence, not proof. Formal verification checks behavior up to a set bound.
@@ -182,7 +190,7 @@ Each column is a group of pull requests, split by agent signal: **Opened by an a
 
 ## Hand an insight to your agent
 
-Every card in **Findings** and **Repository health** has **Copy fix prompt for my agent**. Paste it into Claude Code, Cursor, Codex or any coding agent. The prompt includes:
+Every card in **Findings** and **Repository health**, and each row in **Different versions in use**, has **Copy fix prompt for my agent**. Paste it into Claude Code, Cursor, Codex or any coding agent. The prompt includes:
 
 - the repository, and the Git revision that was analyzed
 - the file, lines and commit behind the insight
@@ -203,16 +211,16 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
 | What you see | Why | What to do |
 | --- | --- | --- |
 | "Code Insights is paused because this workspace's plan isn't active." | The workspace plan isn't active. | Select **Go to billing**. See [Plans and pricing](/platform/support/pricing). |
-| **Not checked yet** | The repository hasn't been measured since Code Insights turned on. | Wait for the next index, or push to the default branch. |
+| "Not checked yet. This runs a few minutes after the repository is indexed." | This insight hasn't been measured since the repository was indexed, or it's still waiting. | Wait a few minutes after the index, or push to the default branch. |
 | **Update failed**: "The check ran out of time." | The measurement hit its time limit. | It runs again after the next index. |
 | **Update failed**: "This repository is too large for the check." | The repository is over a size limit for that insight. | Exclude generated or vendored code with `.graphifyignore`, then reindex. |
 | **Update failed**: "Some of the code couldn't be read." | Part of the code didn't parse. | Check the build on [Repositories](/platform/repositories). |
 | "This repository's languages aren't supported yet." | That insight doesn't cover the repository's languages. | Other tabs still work. |
-| **Didn't finish** | The measurement didn't report for the latest index. | It runs again after the next index. |
+| **Didn't finish**, with "They run again after the next index. Earlier results are still shown." | The measurement didn't report for the latest index. The line lists each section that didn't finish, and can include **Trends**. | Wait for the next index. Earlier results stay on screen. |
 | "Part of the repository couldn't be read, so these numbers may be low." | **Architecture** measured a partial graph. | Fix the build, then reindex. |
 | "Percentages show once a group has 30 merged pull requests." | Small samples give misleading ratios. | Widen the date range or the scope. |
 | "PR findings are not available on this deployment yet." | Pull request findings aren't served here. | Use **Repository scans**. |
-| **Some checks incomplete** | Some checks didn't finish, so findings may be missing. | Look again after the next index. |
+| **Some checks incomplete**, then a reason such as "Duplicate code: the scan reached its time limit" | Some repository scans didn't finish, so findings may be missing. | Open the banner for each check, or look again after the next index. |
 
 ## FAQs
 

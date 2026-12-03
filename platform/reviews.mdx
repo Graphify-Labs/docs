@@ -3,7 +3,7 @@ title: "AI pull request reviews with code graph context"
 sidebarTitle: "Pull request reviews"
 description: "How Graphify reviews pull requests: when a review runs, cross-repo impact in combined repos, @graphify review, and the 1 to 5 merge confidence score."
 surface: "cloud"
-keywords: ["AI code review", "pull request review", "@graphify review", "merge confidence score", "possible issues", "AI code review context", "cross-repo PR review", "code review benchmark", "AI code review accuracy"]
+keywords: ["AI code review", "pull request review", "@graphify review", "merge confidence score", "possible issues", "AI code review context", "cross-repo PR review", "code review benchmark", "AI code review accuracy", "copy fix prompt"]
 icon: "git-pull-request"
 ---
 
@@ -178,6 +178,8 @@ On **Repositories**, open **Options** for the repository and switch **PR reviews
 4. Compare advisory findings with the run's verification evidence, where present.
 
 <img src="https://graphify.com/assets/shots/reviews.webp" alt="Graphify Reviews with pull request runs, findings, and affected code" width="1704" height="910" className="block h-auto w-full" />
+
+The review header has **Copy fix prompt** next to **Open PR** and **Ask about this PR**. The button includes a count, for example **Copy fix prompt 5**. It copies one fix prompt covering the review's confirmed bugs, for your coding agent. After you copy, the button reads **Copied**. A review that only has code impact notes doesn't show the button.
 
 Graph context helps you look beyond the diff: callers, dependencies, and relationships can explain why a small edit has wider effects.
 

@@ -127,6 +127,8 @@ Select a node and find **What a change could affect** in its details. Under **De
 
 This is a structural over-estimate. It's not a prediction that anything will break, and it doesn't verify anything. **No dependents found in this view** means nothing in the loaded graph depends on the node within that depth. Dynamic and external callers may not be represented.
 
+For repository-wide signals built from the same graph, such as code that lost its last caller or new dependencies across modules, see [Code Insights](/platform/insights).
+
 ## Very large repositories
 
 When a repository's graph has more functions and files than the browser can lay out, the graph page shows **This graph is too large to draw node by node**. Instead of drawing every node, it shows a precomputed map of the graph's structure, with the full node and edge totals. MCP and Ask still answer from the full graph, so your agents and questions aren't limited by the map.

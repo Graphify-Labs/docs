@@ -3,7 +3,7 @@ title: "Introduction to Graphify CLI"
 sidebarTitle: "Introduction"
 "og:title": "Graphify CLI: open-source code knowledge graph"
 description: "Open-source Graphify, the graphifyy package, builds a deterministic code knowledge graph on your machine with no vector store or hosted service."
-keywords: ["open source code knowledge graph", "graphifyy", "tree-sitter", "local MCP server", "offline", "offline code graph", "graphify github", "graphify open source", "graphify repo"]
+keywords: ["open source code knowledge graph", "graphifyy", "tree-sitter", "local MCP server", "offline", "offline code graph", "graphify github", "graphify open source", "graphify repo", "azure devops", "azure repos", "ado", "any git host", "local git checkout"]
 surface: "local"
 ---
 
@@ -89,6 +89,9 @@ Both build the same kind of graph. The difference is who runs it.
   </Accordion>
   <Accordion title="Does it use embeddings or a vector database?">
     No. Queries traverse the graph (breadth-first or depth-first) from nodes that match your question, then trim the result to a token budget.
+  </Accordion>
+  <Accordion title="Does it work with Azure DevOps or another Git host?">
+    Yes. It reads the files in a local folder, so a checkout from Azure DevOps, GitLab, Bitbucket or any other host works. Run `git clone` with your repository URL, then `graphify extract . --code-only` inside it. `graphify clone` accepts GitHub URLs only, and `graphify prs` uses the GitHub CLI. Git hooks from `graphify hook install` work on any checkout. For a hosted graph on Azure DevOps, see [Enterprise deployment](/enterprise/deployment).
   </Accordion>
   <Accordion title="Which Python versions are supported?">
     Python 3.11.5 to 3.14. If you install with uv, it fetches a compatible version if you need it.

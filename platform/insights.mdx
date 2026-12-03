@@ -23,6 +23,8 @@ import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 
 Open **Code Insights** in the sidebar, between **Reviews** and **Formal Verification**. It lives at `app.graphify.com/<workspace>/insights`.
 
+Code Insights is available on every plan, including Free. See [Plans and pricing](/platform/support/pricing).
+
 ## What each tab shows
 
 | Tab | Answers | Built from |
@@ -200,7 +202,6 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
 
 | What you see | Why | What to do |
 | --- | --- | --- |
-| No **Code Insights** entry in the sidebar | Code Insights isn't on for this workspace yet. | Open `app.graphify.com/<workspace>/insights` for **Code findings**, which has the same findings. Ask in [Discord](https://discord.gg/graphify) if you expect the other tabs. |
 | "Code Insights is paused because this workspace's plan isn't active." | The workspace plan isn't active. | Select **Go to billing**. See [Plans and pricing](/platform/support/pricing). |
 | **Not checked yet** | The repository hasn't been measured since Code Insights turned on. | Wait for the next index, or push to the default branch. |
 | **Update failed**: "The check ran out of time." | The measurement hit its time limit. | It runs again after the next index. |
@@ -236,6 +237,9 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
   </Accordion>
   <Accordion title="Does PR checks show how much code AI wrote?">
     No. It counts merged pull requests by the evidence behind them: formal verification, a Graphify check on the final commit, or confirmed review issues left open. Each count is split by whether an agent account opened the pull request. "No agent detected" doesn't mean a person wrote it.
+  </Accordion>
+  <Accordion title="Is Code Insights available on the Free plan?">
+    Yes. Code Insights is available on every plan, including Free. See [Plans and pricing](/platform/support/pricing).
   </Accordion>
   <Accordion title="Can I export Code Insights data?">
     Yes, from **Trends**. When a chart has data, **CSV** and **JSON** download what it shows.

@@ -27,7 +27,7 @@ Each section lists the error codes it covers. You see a code in the app only whe
 | The build was interrupted on our side. | Retry | [Interrupted](#interrupted) |
 | Indexing was busy, so this build didn't start. | Retry | [Indexing busy](#indexing-busy) |
 | Graphify can't index repositories from this address. | No | [Address not allowed](#address-not-allowed) |
-| Stopped to stay within this month's usage budget. | Yes | [Usage budget reached](#usage-budget-reached) |
+| Stopped to stay within this month's usage budget. | Upgrade or wait | [Usage budget reached](#usage-budget-reached) |
 | A newer build replaced this one. | Nothing to do | [Replaced by a newer build](#replaced-by-a-newer-build) |
 | Cancelled because indexing was turned off. | Yes | [Indexing turned off](#indexing-turned-off) |
 | Cancelled because the repository's connection changed. | Retry | [Connection changed](#connection-changed) |
@@ -44,7 +44,7 @@ Graphify read the default branch and found no file it can turn into a graph. The
 Common causes:
 
 - The repository holds only housekeeping files, such as a fresh repository with just a `.gitignore`, `.gitattributes`, or `.editorconfig`.
-- The files are in a language or format Graphify doesn't support, or have no file extension. See [supported languages](/open-source/features/languages).
+- The files are in a language or format Graphify doesn't support, such as a file with no extension that isn't a recognized script or build file. See [supported languages](/open-source/features/languages).
 - The code lives on a branch other than the default branch. Graphify indexes the default branch only.
 - A `.graphifyignore` file excludes every code file. See [Ignoring files](/open-source/configuration/ignoring-files).
 - On the Free plan, the repository has only documents. Free indexes code plus the README, so a documents-only repository has nothing in scope. Pro indexes every document.
@@ -53,9 +53,9 @@ To fix it, push supported code to the default branch, loosen `.graphifyignore`, 
 
 ## No graph built
 
-**Codes:** `graph_empty` or `extraction_failed`, with `failureKind` `graph_empty_unattributed` or `ast_yielded_no_nodes`
+**Codes:** `graph_empty` with `failureKind` `graph_empty_unattributed` or `ast_yielded_no_nodes`, and `extraction_failed` with `failureKind` `graph_empty_unattributed`
 
-The build ran but produced an empty graph, and Graphify couldn't tell why. This differs from [Nothing to index](#nothing-to-index): there, Graphify proved there was nothing to read. Here it found files but got nothing out of them.
+The build ran but produced an empty graph, and Graphify couldn't tell why. This differs from [Nothing to index](#nothing-to-index): there, Graphify proved the repository has nothing it can read. Here it couldn't prove that. The files may all have been skipped, or a step that reads them may have failed.
 
 This can be a short-lived fault, so select **Retry** first. If it fails the same way again and the repository has code in a [supported language](/open-source/features/languages), contact support from the build's row. The build ID in that email lets us find the cause.
 
@@ -63,7 +63,7 @@ This can be a short-lived fault, so select **Retry** first. If it fails the same
 
 **Codes:** `index_build_out_of_memory`, `index_build_graph_too_large`
 
-The repository is bigger than one build can handle. Either the build ran out of memory, or the graph it produced was over the size limit. For a repository of a given size the result is always the same, so Graphify doesn't retry it on its own.
+The repository is bigger than one build can handle. Either the build ran out of memory, or the graph it produced was over the size limit. A build that runs out of memory may get one automatic retry on a larger machine. If you still see this message, retrying again gives the same result.
 
 Most oversized repositories are large because of files that don't need to be in the graph:
 
@@ -84,7 +84,7 @@ Select **Retry**. A busy moment can slow a build down, so the next attempt often
 
 ## Error on our side
 
-**Codes:** `extraction_failed`, `index_build_failed`, `artifact_validation_failed`, `internal`
+**Codes:** `extraction_failed` (unless its `failureKind` puts it under [Timed out](#timed-out) or [No graph built](#no-graph-built)), `index_build_failed`, `artifact_validation_failed`, `internal`
 
 A fault in Graphify stopped the build, not something in your repository. Graphify retries some of these on its own before showing the failure.
 
@@ -159,7 +159,7 @@ You can't fix this from the repository. Contact support if you think the address
 
 The workspace reached its usage budget for the month, so Graphify stopped the build to keep spend within it.
 
-A workspace owner can raise the budget or upgrade the plan in **Billing**, then select **Retry**. Otherwise the build can run again once the budget resets at the start of the next month. See [Rate limits and plan limits](/platform/support/rate-limits).
+The budget depends on your plan. A workspace owner can upgrade the plan in **Billing** to get a higher budget, then select **Retry**. To ask for a higher budget on your current plan, contact support. Otherwise the build can run again once the budget resets at the start of the next month. See [Rate limits and plan limits](/platform/support/rate-limits).
 
 ## Replaced by a newer build
 

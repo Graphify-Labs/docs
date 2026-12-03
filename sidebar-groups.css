@@ -29,3 +29,18 @@ html.dark #navigation-items a.nav-anchor svg {
 html.dark #navigation-items a.nav-anchor:hover svg {
   background-color: rgb(var(--gray-300)) !important;
 }
+
+/* Sidebar tags such as NEW. Mintlify draws them as primary text on
+   bg-primary/10. Our primary colour is black in both themes, so that
+   chip is clear in light mode and disappears in dark mode. Keep the
+   default light-mode chip, and use a light translucent chip in dark
+   mode. Body text is set to 400 across chrome, so restore the weight
+   Mintlify already asks for on the tag. */
+.nav-tag-pill-text {
+  font-weight: 600;
+}
+
+html.dark .nav-tag-pill-text {
+  background-color: rgb(255 255 255 / 14%);
+  color: #fff;
+}

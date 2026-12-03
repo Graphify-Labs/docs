@@ -110,6 +110,7 @@
             "pages": [
               "platform/support/faqs",
               "platform/support/troubleshooting",
+              "platform/support/build-errors",
               {
                 "group": "Plans and pricing",
                 "icon": "credit-card",

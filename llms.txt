@@ -95,6 +95,7 @@ Use for errors, rate limits, pricing, security, or moving from Graphify CLI to h
 
 - [FAQs](https://docs.graphify.com/platform/support/faqs.md): Answers to common Graphify questions: getting started, indexing, failed builds, plan limits, reviews, assistants, data, and where to get help.
 - [Troubleshooting: MCP, 429 and error codes](https://docs.graphify.com/platform/support/troubleshooting.md): Fix MCP OAuth errors, 429 rate_limited, indexing and reindex failures, query and Ask error codes, and GitHub or GitLab connection issues.
+- [Build errors](https://docs.graphify.com/platform/support/build-errors.md): What each failed index build message means in Graphify, why it happens, whether Retry helps, and how to fix it.
 - [Plans and pricing](https://docs.graphify.com/platform/support/pricing.md): Free plan for up to 3 repositories, no card required. Compare Free, Pro, Teams, and Enterprise pricing, allowances, and billing.
 - [Rate limits and plan limits](https://docs.graphify.com/platform/support/rate-limits.md): Per-minute request limits for Ask, query, and MCP, memory limits, plan allowances, and how to handle a 429 from Graphify.
 - [Security and data handling](https://docs.graphify.com/platform/support/security.md): What Graphify stores, how long it keeps it, which GitHub and Google Drive permissions it asks for, and how assistants reach your graphs.

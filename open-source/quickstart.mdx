@@ -30,7 +30,7 @@ Then open your coding agent in the repository and type `/graphify .`. The steps 
 
 ## Build your first graph
 
-Pick how you want to work. The **Skill** tab lets your agent build and query the graph. The **Terminal** tab is for scripts, CI, or checking what your agent will see.
+Pick how you want to work. The **Skill** tab uses the [Graphify skill](/open-source/agents/overview) so your agent builds and queries the graph. The **Terminal** tab runs the [`graphify` command](/open-source/configuration/cli) yourself, for scripts, CI, or checking what your agent will see.
 
 <Tabs>
   <Tab title="Skill">
@@ -142,7 +142,7 @@ graphify-out/
 graphify god-nodes --top 5
 ```
 
-You should see the five most connected symbols in your code. If the command says it can't find a graph, run it from the folder that contains `graphify-out/`, or pass `--graph graphify-out/graph.json`.
+You should see the five most connected symbols in your code, the god nodes. See the [command reference](/open-source/configuration/cli#commands-at-a-glance) for every option. If the command says it can't find a graph, run it from the folder that contains `graphify-out/`, or pass `--graph graphify-out/graph.json`.
 
 ## Ask better questions
 
@@ -150,7 +150,7 @@ Four commands cover most questions. They work the same from a terminal and, with
 
 <Tabs>
   <Tab title="query">
-    Traverse from the nodes that match your words and return a token-budgeted subgraph.
+    Traverse from the nodes that match your words and return a token-budgeted subgraph. See [Gather context with query](/open-source/features/querying#gather-context-with-query).
 
     ```bash
     graphify query "cluster leiden" --budget 300
@@ -169,7 +169,7 @@ Four commands cover most questions. They work the same from a terminal and, with
     Add `--dfs` to follow one chain deeply instead of exploring broadly.
   </Tab>
   <Tab title="path">
-    Find the shortest path between two symbols.
+    Find the shortest path between two symbols. See [Trace a relationship with path](/open-source/features/querying#trace-a-relationship-with-path).
 
     ```bash
     graphify path "cluster()" "build()" --undirected
@@ -181,7 +181,7 @@ Four commands cover most questions. They work the same from a terminal and, with
     ```
   </Tab>
   <Tab title="explain">
-    Show one node, where it lives, and everything connected to it.
+    Show one node, where it lives, and everything connected to it. See [Inspect one concept with explain](/open-source/features/querying#inspect-one-concept-with-explain).
 
     ```bash
     graphify explain "reflect()"
@@ -197,7 +197,7 @@ Four commands cover most questions. They work the same from a terminal and, with
     ```
   </Tab>
   <Tab title="god-nodes">
-    List the most connected symbols, the ones most changes touch.
+    List the most connected symbols, the ones most changes touch. See [commands at a glance](/open-source/configuration/cli#commands-at-a-glance).
 
     ```bash
     graphify god-nodes --top 5

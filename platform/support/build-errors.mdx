@@ -1,0 +1,204 @@
+---
+title: "Build errors"
+sidebarTitle: "Build errors"
+description: "What each failed index build message means in Graphify, why it happens, whether Retry helps, and how to fix it."
+keywords: ["graphify build failed", "indexing failed", "nothing to index", "graph_empty", "extraction_failed", "repository too large", "graphifyignore"]
+surface: "cloud"
+icon: "triangle-alert"
+---
+
+When an index build fails, Graphify shows a one-line reason on **Builds**, in the repository's row on **Repositories** and **Overview**, and where the graph would appear. **Learn more** opens the section below for that reason. If you can't fix the cause yourself, the line also has a **Contact support** link that opens an email with the build ID filled in.
+
+A failed build never removes your last good graph. Graphify keeps serving the previous graph until a new build succeeds.
+
+Each section lists the error codes it covers. You see a code in the app only when Graphify has no message for it yet (see [Unknown error](#unknown-error)). The API returns the code in `errorCode`, and some codes carry a more specific `failureKind`.
+
+| Message | Fix it yourself? | Section |
+| --- | --- | --- |
+| No supported source files, so there's nothing to index. | Yes | [Nothing to index](#nothing-to-index) |
+| We couldn't find anything to build a graph from. | Sometimes | [No graph built](#no-graph-built) |
+| This repository is too large to index. | Usually | [Too large](#too-large) |
+| Building the graph took too long and was stopped. | Usually | [Timed out](#timed-out) |
+| Something went wrong on our side. | No | [Error on our side](#error-on-our-side) |
+| We couldn't download this repository from your code host. | Retry | [Download failed](#download-failed) |
+| Graphify can't access this repository anymore. | Yes | [No access](#no-access) |
+| The default branch has no commits. | Yes | [No commits](#no-commits) |
+| Indexing was temporarily unavailable. | Retry | [Indexing unavailable](#indexing-unavailable) |
+| The build was interrupted on our side. | Retry | [Interrupted](#interrupted) |
+| Indexing was busy, so this build didn't start. | Retry | [Indexing busy](#indexing-busy) |
+| Graphify can't index repositories from this address. | No | [Address not allowed](#address-not-allowed) |
+| Stopped to stay within this month's usage budget. | Yes | [Usage budget reached](#usage-budget-reached) |
+| A newer build replaced this one. | Nothing to do | [Replaced by a newer build](#replaced-by-a-newer-build) |
+| Cancelled because indexing was turned off. | Yes | [Indexing turned off](#indexing-turned-off) |
+| Cancelled because the repository's connection changed. | Retry | [Connection changed](#connection-changed) |
+| This build was cancelled. | Retry | [Cancelled](#cancelled) |
+| This build stopped before it finished. | Retry | [Stopped](#stopped) |
+| This build failed. | No | [Unknown error](#unknown-error) |
+
+## Nothing to index
+
+**Codes:** `graph_empty`, with `failureKind` `no_extractable_files`
+
+Graphify read the default branch and found no file it can turn into a graph. The build is finished: running it again gives the same result, so Graphify doesn't retry it on its own.
+
+Common causes:
+
+- The repository holds only housekeeping files, such as a fresh repository with just a `.gitignore`, `.gitattributes`, or `.editorconfig`.
+- The files are in a language or format Graphify doesn't support, or have no file extension. See [supported languages](/open-source/features/languages).
+- The code lives on a branch other than the default branch. Graphify indexes the default branch only.
+- A `.graphifyignore` file excludes every code file. See [Ignoring files](/open-source/configuration/ignoring-files).
+- On the Free plan, the repository has only documents. Free indexes code plus the README, so a documents-only repository has nothing in scope. Pro indexes every document.
+
+To fix it, push supported code to the default branch, loosen `.graphifyignore`, or change the default branch on your code host. Then select **Retry**. A new push to the default branch also starts a new build.
+
+## No graph built
+
+**Codes:** `graph_empty` or `extraction_failed`, with `failureKind` `graph_empty_unattributed` or `ast_yielded_no_nodes`
+
+The build ran but produced an empty graph, and Graphify couldn't tell why. This differs from [Nothing to index](#nothing-to-index): there, Graphify proved there was nothing to read. Here it found files but got nothing out of them.
+
+This can be a short-lived fault, so select **Retry** first. If it fails the same way again and the repository has code in a [supported language](/open-source/features/languages), contact support from the build's row. The build ID in that email lets us find the cause.
+
+## Too large
+
+**Codes:** `index_build_out_of_memory`, `index_build_graph_too_large`
+
+The repository is bigger than one build can handle. Either the build ran out of memory, or the graph it produced was over the size limit. For a repository of a given size the result is always the same, so Graphify doesn't retry it on its own.
+
+Most oversized repositories are large because of files that don't need to be in the graph:
+
+- generated code, such as protobuf output, API clients, or migrations
+- vendored dependencies, such as `vendor/`, `third_party/`, or copied `node_modules`
+- build output, such as `dist/`, `build/`, or minified bundles
+- large fixtures and test data
+
+Add those paths to a `.graphifyignore` file at the repository root (see [Ignoring files](/open-source/configuration/ignoring-files)), push it, then select **Retry**. If the repository is still too large with generated and vendored code excluded, contact support.
+
+## Timed out
+
+**Codes:** `extraction_failed`, with `failureKind` `command_timeout`
+
+Each build has a time limit. This build reached it and was stopped.
+
+Select **Retry**. A busy moment can slow a build down, so the next attempt often finishes. If it keeps timing out, the repository probably has a lot of generated or vendored code. Exclude it with `.graphifyignore` as described in [Too large](#too-large), then retry.
+
+## Error on our side
+
+**Codes:** `extraction_failed`, `index_build_failed`, `artifact_validation_failed`, `internal`
+
+A fault in Graphify stopped the build, not something in your repository. Graphify retries some of these on its own before showing the failure.
+
+Select **Retry**. If it keeps failing, contact support from the build's row so we get the build ID.
+
+## Download failed
+
+**Codes:** `clone_failed`
+
+Graphify couldn't download the repository from GitHub or GitLab. This is usually a short outage or rate limit at the code host.
+
+Select **Retry**. If it keeps failing, check your code host's status page, then contact support.
+
+## No access
+
+**Codes:** `repository_unavailable`
+
+Graphify can no longer see the repository. It was deleted, renamed, moved to another owner, or removed from the Graphify app's repository access. GitHub returns the same answer for a missing repository and one Graphify isn't allowed to see. Retrying gives the same result, so Graphify doesn't retry on its own.
+
+To fix it:
+
+1. Check that the repository still exists on your code host.
+2. On GitHub, open the Graphify Labs app's settings for the account or organization and check that the repository is selected under **Repository access**.
+3. On GitLab, reconnect GitLab in Graphify.
+4. Select **Retry**.
+
+If the repository moved, see [No longer on GitHub](/platform/repositories#no-longer-on-github).
+
+## No commits
+
+**Codes:** `repository_empty`
+
+The default branch has no commits, so there is no code to read yet.
+
+Push a commit to the default branch. That starts a build on its own. You can also select **Retry** after pushing.
+
+## Indexing unavailable
+
+**Codes:** `engine_unavailable`
+
+The indexing service was briefly unavailable when the build started.
+
+Wait a few minutes and select **Retry**. Contact support if it keeps failing.
+
+## Interrupted
+
+**Codes:** `infrastructure_interrupted`
+
+The machine running the build was stopped before it finished, for example when Graphify moved work to other capacity. This says nothing about your repository, and Graphify may retry it on its own.
+
+If the build stays failed, select **Retry**.
+
+## Indexing busy
+
+**Codes:** `dispatch_capacity_exhausted`
+
+Graphify had no capacity to start the build in time.
+
+Select **Retry**. The next attempt usually starts. Contact support if it keeps happening.
+
+## Address not allowed
+
+**Codes:** `policy_rejected`
+
+Graphify refused to download from the repository's address. This protects Graphify from addresses it isn't allowed to reach, such as private network hosts on a self-managed code host.
+
+You can't fix this from the repository. Contact support if you think the address should be allowed.
+
+## Usage budget reached
+
+**Codes:** `cancelled_over_budget`
+
+The workspace reached its usage budget for the month, so Graphify stopped the build to keep spend within it.
+
+A workspace owner can raise the budget or upgrade the plan in **Billing**, then select **Retry**. Otherwise the build can run again once the budget resets at the start of the next month. See [Rate limits and plan limits](/platform/support/rate-limits).
+
+## Replaced by a newer build
+
+**Codes:** `superseded`
+
+A later push to the default branch started a newer build, and that build replaced this one. Only the newest commit needs a graph.
+
+There's nothing to do. Check the newer build on **Builds**.
+
+## Indexing turned off
+
+**Codes:** `repository_disabled`
+
+Someone turned off indexing for this repository while the build was running.
+
+To build it, turn **Indexing** back on for the repository. A new build starts on its own.
+
+## Connection changed
+
+**Codes:** `repository_disconnected`
+
+The repository's GitHub or GitLab connection changed while the build was running, for example after reinstalling the app or reconnecting GitLab.
+
+Select **Retry** to build with the current connection.
+
+## Cancelled
+
+The build was cancelled before it finished, and no error code was recorded.
+
+Select **Retry** if you still want the build.
+
+## Stopped
+
+The build stopped before it finished without reporting a reason.
+
+Select **Retry**. If it keeps stopping, contact support from the build's row.
+
+## Unknown error
+
+The build failed with an error code Graphify doesn't have a message for yet. The app shows the code next to the message.
+
+Select **Retry**. If it fails again, contact support from the build's row. The email includes the code and build ID.

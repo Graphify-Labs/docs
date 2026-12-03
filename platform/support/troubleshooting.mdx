@@ -112,22 +112,7 @@ Large repositories take longer. The build is still running. Wait, and keep using
 
 Open the repository in the console and select **Retry indexing**. For a combined graph, the message is "Your graph couldn’t finish building" with a **Retry build** button.
 
-A failed build says why. The reason shows on **Builds**, in the repository's row and notice on **Overview** and **Repositories**, and where the repository's graph would appear. When you can't fix the cause yourself, the message ends with a **Contact support** link that opens an email with the build ID filled in.
-
-| What you see | What it means | What to do |
-| --- | --- | --- |
-| No supported source files were found, so there was nothing to index | The default branch has no code in a supported language, or `.graphifyignore` excludes all of it. | Check the default branch and your `.graphifyignore`, then retry. |
-| This repository is too large to index | The repository is bigger than the build can handle. | Skip generated or vendored folders with a `.graphifyignore` file, then retry. Contact support if it still fails. |
-| Building the graph took too long and was stopped | The build hit its time limit. | Retry. If it keeps timing out, skip generated or vendored folders with a `.graphifyignore` file. |
-| We couldn’t download this repository from your code host | The clone failed, usually for a short time. | Retry. Contact support if it keeps failing. |
-| Graphify can’t access this repository anymore | The repository was deleted, moved, or no longer shared with Graphify. | Check that it still exists and that Graphify still has access on your code host. |
-| The default branch has no commits | There is nothing to index yet. | Push a commit, then retry. |
-| Something went wrong on our side, not in your repository | A fault in Graphify, not your code. | Retry. Contact support if it keeps failing. |
-| Indexing was stopped to stay within this month’s usage budget | The workspace reached its usage budget. | Raise the budget or upgrade your plan to finish. |
-| A newer build for this repository replaced this one | A later push started a newer build. | Nothing. Check the newer build. |
-| Cancelled because indexing was turned off for this repository | Indexing was paused before the build finished. | Turn **Indexing** back on. |
-| Cancelled because the repository’s connection changed | The GitHub or GitLab connection changed during the build. | Retry to build with the current connection. |
-| This build failed, with an error code | A cause the app doesn't have a message for yet. | Retry, and include the error code and build ID if you contact support. |
+A failed build says why in one line on **Builds**, in the repository's row on **Overview** and **Repositories**, and where the graph would appear. Select **Learn more** next to it, or see [Build errors](/platform/support/build-errors), for what each message means, whether **Retry** helps, and how to fix it. When you can't fix the cause yourself, the line also has a **Contact support** link that opens an email with the build ID filled in.
 
 ### "Nothing to show yet"
 

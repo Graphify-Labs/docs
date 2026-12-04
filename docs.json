@@ -1127,6 +1127,34 @@
     {
       "source": "/reference/cli-reference",
       "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/reference/installation",
+      "destination": "/open-source/installation"
+    },
+    {
+      "source": "/agents/memory",
+      "destination": "/platform/memory"
+    },
+    {
+      "source": "/integrations/model-backends",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/open-source/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/concepts/how-graphify-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/platform/app-tour",
+      "destination": "/platform/console"
+    },
+    {
+      "source": "/open-source/configuration/ignoring-files-and-limits",
+      "destination": "/open-source/configuration/ignoring-files"
     }
   ]
 }

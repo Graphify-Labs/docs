@@ -38,7 +38,7 @@ Member management is available on **Teams** workspaces. Free and Pro personal wo
 
 <Steps>
   <Step title="Open Members">
-    In your [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-workspaces-and-members) workspace, open **Members**.
+    In your [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-workspaces-and-members) workspace, open **Settings**, then the **Members** tab.
   </Step>
   <Step title="Send an invite">
     Click **Invite**, enter their email, and choose **Admin** or **Member**. Each person uses one seat. When every seat is in use, only the Owner can add one by sending the invite.
@@ -64,9 +64,26 @@ Approving a request needs a **Teams** workspace. On a Free or Pro personal works
 
 When you belong to more than one workspace, the sidebar workspace switcher lists every workspace you can open. Pick one to move there. Agents keep their own workspace selection over MCP with `list_workspaces` and `set_workspace`. See [Graphify MCP](/platform/graphify-mcp).
 
-## Last active on Members
+## The Members tab
 
-The **Members** roster shows **Last active** for each person. It combines console use and agent calls into one line. Hover for the split between Graphify, agent, and pull request activity.
+Open **Settings**, then the **Members** tab. The other tabs are **Organization**, **Permissions**, **Review policy**, **System health**, and **Appearance**. A link that still uses `?tab=people` opens **Members**.
+
+Search with **Search members or invites**. The list columns are **Member**, **Role**, and **Last active**. **Last active** combines app use and agent calls into one line. Hover for the split between Graphify, agent, and pull request activity. On your own row, the menu includes **Leave workspace**, unless you are the Owner. The Owner can't leave.
+
+**What each role can do** sits under the list:
+
+| Permission | Owner | Admin | Member | Billing |
+| --- | --- | --- | --- | --- |
+| Browse graphs, memory and reviews | Yes | Yes | Yes | |
+| Rebuild graphs and edit memory | Yes | Yes | Yes | |
+| Add repositories and connect tools | Yes | Yes | | |
+| Create API and CI tokens | Yes | Yes | | |
+| See everyone's agent usage | Yes | Yes | | |
+| Invite and manage members | Yes | Yes | | |
+| Manage seats, plan and invoices | Yes | | | Yes |
+| Move the workspace off Teams | Yes | | | |
+
+On a Teams workspace, owners and admins also see how many seats are in use (**N of M seats used**), an **Invite** button, a role menu on each row (**Admin**, **Member**, or **Billing**), and **Resend** or **Revoke** for a pending invite. **Resend** issues a new one-time accept link. When every seat is taken, the invite dialog can offer **Add a seat and invite**. On Free and Pro, the tab shows only you. Owners and billing members see **Upgrade to Teams**; other roles see **See the Teams plan**.
 
 ## Related
 

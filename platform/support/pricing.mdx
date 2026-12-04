@@ -58,8 +58,12 @@ Usage is counted at the scope shown in each row. Workspace allowances are shared
 | Concurrent PR reviews | 2 | 10 | 20 |
 | Formal verification runs per workspace | 1/day | 400/day | 800/day |
 | Concurrent formal verification runs | 1 | 2 | 2 |
+| Wiki repositories | 1 | One per repository | One per repository |
+| Wiki refresh | At most once every 7 days | At most once per day | At most once per day |
 
 **Uncapped** applies to graph size on Pro and Teams. Build, review, verification, and operational limits still apply.
+
+On the Free plan, the first repository you index gets a wiki. Other indexed repositories still get a graph, Ask, and agents. The empty state on those repositories reads **No wiki for this repository on the Free plan**. After that first wiki is built, it refreshes at most once every 7 days. On Pro and Teams, each indexed repository gets a wiki, and it refreshes at most once per day after 00:00 UTC. A reindex in between still refreshes the graph. See [Wiki](/platform/wiki).
 
 Every hosted plan, including Free, includes [Code Insights](/platform/insights): unused code, copies out of sync, architecture changes, dependency versions, and the checks behind merged pull requests.
 

@@ -1141,6 +1141,10 @@
       "destination": "/open-source/configuration/llm-providers"
     },
     {
+      "source": "/integrations/gemini",
+      "destination": "/integrations/gemini-cli"
+    },
+    {
       "source": "/open-source/opencode",
       "destination": "/cookbooks/opencode"
     },

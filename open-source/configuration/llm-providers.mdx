@@ -47,7 +47,7 @@ Ollama is checked after every paid key on purpose. If you have `OPENAI_API_KEY` 
 
 To point a backend at a different endpoint, set `ANTHROPIC_BASE_URL`, `GEMINI_BASE_URL`, `OPENAI_BASE_URL`, `KIMI_BASE_URL`, or `OLLAMA_BASE_URL` (or `OLLAMA_HOST`, default `http://localhost:11434/v1`). Azure also reads `AZURE_OPENAI_API_VERSION` (default `2024-12-01-preview`), and Bedrock uses `AWS_REGION`.
 
-`claude-cli` runs extraction through the `claude` command, so it uses your Claude Code plan instead of an API key. It is never auto-detected; choose it with `--backend claude-cli`.
+`claude-cli` runs through the `claude` command, so it uses your Claude Code plan instead of an API key. `graphify extract` never auto-detects it; pass `--backend claude-cli` to use it there. `graphify label` and `graphify cluster-only` fall back to `claude -p` when they name communities, no backend is set, and the `claude` command is on your PATH. Graphify prints a notice when that happens. Set `GRAPHIFY_BACKEND=none` to turn that fallback off.
 
 ## Configure
 

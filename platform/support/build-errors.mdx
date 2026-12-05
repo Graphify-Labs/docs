@@ -45,6 +45,7 @@ Common causes:
 
 - The repository holds only housekeeping files, such as a fresh repository with just a `.gitignore`, `.gitattributes`, or `.editorconfig`.
 - The files are in a language or format Graphify doesn't support, such as a file with no extension that isn't a recognized script or build file. See [supported languages](/open-source/features/languages).
+- The code is inside an archive, such as a `.zip`, `.tar.gz` or `.jar`. Graphify doesn't unpack archives, so extract the files and commit them instead.
 - The code lives on a branch other than the default branch. Graphify indexes the default branch only.
 - A `.graphifyignore` file excludes every code file. See [Ignoring files](/open-source/configuration/ignoring-files).
 - On the Free plan, the repository has only documents. Free indexes code plus the README, so a documents-only repository has nothing in scope. Pro indexes every document.

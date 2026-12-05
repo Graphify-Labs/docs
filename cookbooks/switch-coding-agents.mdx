@@ -16,6 +16,20 @@ Switching coding agents usually means the new one starts from zero. It doesn't k
 **Works with:** Graphify (hosted), with any mix of Claude Code, Cursor, Codex, Antigravity, VS Code and other MCP clients.
 </Info>
 
+```mermaid
+flowchart LR
+  OA[Old agent]
+  NA[New agent]
+  OA -->|MCP| WS
+  NA -->|MCP| WS
+  subgraph WS[Graphify workspace]
+    G[Code graph]
+    M[Memory]
+    R[Review status]
+    W[Wiki: read in the app,<br/>save a page over MCP]
+  end
+```
+
 ## What carries over
 
 | Stays in Graphify | How the new agent gets it |

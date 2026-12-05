@@ -248,6 +248,7 @@
               "cookbooks/claude-code-monorepo",
               "cookbooks/opencode",
               "cookbooks/cloud-coding-agents",
+              "cookbooks/switch-coding-agents",
               "cookbooks/make-agents-use-the-graph",
               "cookbooks/fix-review-findings",
               {

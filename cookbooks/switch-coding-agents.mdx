@@ -1,0 +1,144 @@
+---
+title: "Switch coding agents without starting over"
+sidebarTitle: "Switch coding agents"
+description: "Move from Claude Code, Cursor or Codex to another coding agent and keep your repo context. Connect it to Graphify and it reads the graph and Memory."
+keywords: ["switch coding agents", "migrate coding agent", "switch from claude code to cursor", "switch from cursor to codex", "move to antigravity", "coding agent harness", "harness", "new agent starts from zero", "keep context when switching agents"]
+surface: "cloud"
+hideFooterPagination: true
+icon: "arrow-left-right"
+---
+
+import TryCloudCard from '/snippets/try-cloud-card.mdx';
+
+Switching coding agents usually means the new one starts from zero. It doesn't know your repository, your conventions or why the retry limit is 3. With Graphify, that context lives with the repository, not with the agent. The graph, Memory and pull request review results stay in your Graphify workspace, so a newly connected agent can read them straight away. Some people call the agent you code in a harness. This recipe works the same way for Claude Code, Cursor, Codex, Antigravity and any other agent that supports remote MCP.
+
+<Info>
+**Works with:** Graphify (hosted), with any mix of Claude Code, Cursor, Codex, Antigravity, VS Code and other MCP clients.
+</Info>
+
+## What carries over
+
+| Stays in Graphify | How the new agent gets it |
+| --- | --- |
+| Code graph of your indexed repositories | MCP tools such as `query_graph`, `graphify_find`, `graphify_callers` and `graphify_impact` |
+| Memory your workspace has kept | `recall`, and `remember` to add to it |
+| Pull request review results | `review_status`. Reviews run on the pull request, whichever agent opened it. |
+| Wiki | Read it in the [Graphify app](/platform/wiki). Over MCP, an agent can save a question as a wiki page with `save_wiki_page`, but it can't read the wiki. |
+
+Two things don't move. The old agent's own chat history and its own memory files stay with that agent, and Graphify doesn't sync with another memory store. Its rules files, such as `CLAUDE.md` and `AGENTS.md`, live in your repository, so you carry those over yourself in step 4.
+
+## What you'll build
+
+- A new coding agent connected to the same Graphify workspace as the old one.
+- A check that both agents see the same repositories and the same Memory.
+- The same rules file in the repository for the new agent.
+- A short period where you run both agents, then retire the old one.
+
+## Before you start
+
+- Your repositories indexed in one [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=cookbooks-switch-coding-agents) workspace. If you don't have an account yet, you can create one for free while connecting. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing).
+- The old agent, still connected to Graphify, so you can compare. If it isn't, connect it first with the steps in [Graphify MCP](/platform/graphify-mcp).
+
+## Step 1: Note what the old agent sees
+
+In the agent you're leaving, ask:
+
+```text
+Call list_workspaces and list_repositories. Tell me which Graphify workspace you're in and which repositories you can query.
+```
+
+Write down the workspace and the repository names. The new agent should report the same ones.
+
+## Step 2: Connect the new agent
+
+Add the hosted server to the new agent and sign in with the same Graphify account. Reuse the setup page for that agent instead of copying commands from here:
+
+| New agent | Setup |
+| --- | --- |
+| Claude Code | [Graphify for Claude Code](/integrations/claude-code) |
+| Cursor | [Graphify for Cursor](/integrations/cursor) |
+| Codex | [Graphify for Codex](/integrations/codex) |
+| Antigravity | [How do I use Graphify with Antigravity?](/integrations/other-agents#how-do-i-use-graphify-with-antigravity) |
+| VS Code and GitHub Copilot | [Connect Graphify to VS Code and GitHub Copilot](/integrations/vscode) |
+| Gemini CLI | [Graphify for Gemini CLI](/integrations/gemini-cli) |
+| JetBrains | [Graphify MCP for JetBrains](/integrations/jetbrains) |
+| Anything else | [Other MCP clients](/integrations/other-agents) |
+
+Every agent connects to the same endpoint, `https://api.graphify.com/mcp`, and signs in with OAuth. There is no API key and nothing to reindex. The graph belongs to the repository, not to the agent that asks about it.
+
+## Step 3: Check the new agent sees the same context
+
+Start a new session in the new agent and paste:
+
+```text
+Call list_workspaces and list_repositories and tell me which Graphify workspace you're in and which repositories you can query. Then call recall with a short question about the file I'm about to change.
+```
+
+You should see the same workspace and repositories you wrote down in step 1, and the same Memory the old agent would recall. An empty `recall` means nothing relevant has been remembered yet, not that the connection failed.
+
+If the workspace is wrong, ask the agent to call `set_workspace` with the right handle. For more test prompts, see [Check your agent is using Graphify](/platform/verify-connection).
+
+## Step 4: Carry over your rules files
+
+Agents follow the instruction file they read at the start of each session, and agents don't all read the same file. If you only wrote the Graphify instructions for the old agent, the new one has the tools but no reason to reach for them. Follow [Tell the agent when to use the graph](/cookbooks/make-agents-use-the-graph#step-2-tell-the-agent-when-to-use-the-graph) to add the block to the file your new agent reads, and commit it. The Memory block in [Tell your agent to use memory](/platform/memory#tell-your-agent-to-use-memory) goes in the same file.
+
+## Step 5: Run both agents side by side
+
+Keep both agents connected for a while. Give them the same small task, such as finding the callers of a function you know, and compare the answers.
+
+When one agent records a decision, the other can recall it:
+
+```text
+Remember that payments retries are capped at 3 because of the provider's rate limit. Say which file this applies to.
+```
+
+A note saved with `remember` arrives as a suggestion. In a team workspace someone keeps it before it publishes, as described on [Memory](/platform/memory#suggestions-and-kept-memories).
+
+Pull requests from either agent get the same review in Graphify. Ask either one for the result with `review_status` and the pull request number. See [Pull request reviews](/platform/reviews).
+
+## Step 6: Retire the old agent
+
+When you're ready, remove the `graphify` server from the old agent's MCP settings. The graph, Memory and wiki stay in Graphify, so you can reconnect that agent, or any other, later from its setup page.
+
+## When it goes wrong
+
+**The new agent lists no repositories.** It's in another workspace, or the repository isn't indexed. Call `list_workspaces`, then `set_workspace`, and check **Repositories** in the app.
+
+**The new agent has the tools but doesn't use them.** Step 4 is missing. Add the instruction block to the file that agent reads.
+
+**Tools show up twice.** A plugin and a manual server are both configured. Keep one.
+
+**The agent says the wiki isn't available over MCP.** That's right. Open the wiki in the [Graphify app](/platform/wiki).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do I need to reindex when I switch agents?" icon="refresh-ccw">
+    No. Graphify indexes the repository, not the agent. A new agent reads the graph that's already there.
+  </Accordion>
+  <Accordion title="Will the new agent remember my old chats?" icon="messages-square">
+    No. Chat history and an agent's own memory files stay with that agent. What your team recorded in Graphify Memory is available to any connected agent.
+  </Accordion>
+  <Accordion title="Can I use the wiki from my agent?" icon="book-open-text">
+    An agent can save a question as a wiki page with `save_wiki_page`. Graphify writes the page from the code at the next wiki build. You read the wiki in the app, not over MCP.
+  </Accordion>
+  <Accordion title="I use Graphify CLI. Does this still apply?" icon="terminal">
+    Graphify CLI builds the graph on your machine, so setup is per agent. See [Use Graphify with any agent](/open-source/vibe-coding).
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Agent team on one graph" icon="workflow" href="/cookbooks/agent-team-one-graph">
+    Run several agents on the same workspace and Memory.
+  </Card>
+  <Card title="Make agents use the graph" icon="crosshair" href="/cookbooks/make-agents-use-the-graph">
+    Rules that make the agent query before it greps.
+  </Card>
+  <TryCloudCard />
+</CardGroup>
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>

@@ -39,6 +39,10 @@ flowchart LR
 | Pull request review results | `review_status`. Reviews run on the pull request, whichever agent opened it. |
 | Wiki | Read it in the [Graphify app](/platform/wiki). Over MCP, an agent can save a question as a wiki page with `save_wiki_page`, but it can't read the wiki. |
 
+<Frame caption="The wiki for the graphify repository, in the Graphify app.">
+  <img src="/images/cookbooks/switch-coding-agents/wiki-light.webp" alt="Wiki in the Graphify app for the graphify repository, with the page list, the Overview article, and controls for Ask, Reading mode, and Steer this wiki" width="1418" height="1102" />
+</Frame>
+
 Two things don't move. The old agent's own chat history and its own memory files stay with that agent, and Graphify doesn't sync with another memory store. Its rules files, such as `CLAUDE.md` and `AGENTS.md`, live in your repository, so you carry those over yourself in step 4.
 
 ## What you'll build
@@ -100,6 +104,10 @@ Agents follow the instruction file they read at the start of each session, and a
 
 Keep both agents connected for a while. Give them the same small task, such as finding the callers of a function you know, and compare the answers.
 
+<Frame caption="These are memories the repository keeps in Graphify, so any connected agent can recall them.">
+  <img src="/images/cookbooks/switch-coding-agents/memory-light.webp" alt="Recent memories in Graphify for the graphify repository, showing Verification entries from pull requests" width="1419" height="1180" />
+</Frame>
+
 When one agent records a decision, the other can recall it:
 
 ```text
@@ -129,6 +137,11 @@ When you're ready, remove the `graphify` server from the old agent's MCP setting
 <AccordionGroup>
   <Accordion title="Do I need to reindex when I switch agents?" icon="refresh-ccw">
     No. Graphify indexes the repository, not the agent. A new agent reads the graph that's already there.
+
+    <Frame caption="The graphify repository in Graphify, already Indexed.">
+      <img src="/images/cookbooks/switch-coding-agents/indexed-light.webp" alt="Repositories list in Graphify showing the graphify repository from Graphify-Labs with an Indexed status" width="1372" height="101" />
+    </Frame>
+
   </Accordion>
   <Accordion title="Will the new agent remember my old chats?" icon="messages-square">
     No. Chat history and an agent's own memory files stay with that agent. What your team recorded in Graphify Memory is available to any connected agent.

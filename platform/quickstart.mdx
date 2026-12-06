@@ -138,6 +138,7 @@ One index of a repository runs at a time. A later push waits, or joins the build
 | The agent asks for an API key | The server uses OAuth. Check the URL is `https://api.graphify.com/mcp`. |
 | You only see the local tools | That connection reads a local graph file. Add the hosted URL above instead. The hosted list is whatever your client shows from `tools/list`. |
 | The agent says there are no repositories | Wait for **Indexed** on **Repositories**, or set a default repository in **Connectors → Agents (MCP)**. |
+| The **Connect GitHub** row says **No repositories** | The Graphify GitHub App is installed, but no repositories are shared with it. Select **Choose repositories on GitHub**, or **Install on another account**, then **Check again**. |
 | Setup says **This repository has no commits yet, so there is nothing to index.** | Push a commit to the default branch, then select **Re-sync repositories**, or choose another repository. |
 | The repository is not in the list | Grant the Graphify app access to it on GitHub or GitLab, then return to **Repositories**. |
 | You can't switch on indexing | On Free, check that fewer than 3 repositories are indexed. |

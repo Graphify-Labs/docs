@@ -147,6 +147,12 @@ Per-workspace limits: Ask 30, query 120, and test impact 60 requests a minute. T
 
 On the **Repositories** page, select **Add GitHub repositories**. It opens GitHub, where you choose which repositories the Graphify app can access. A repository you didn't grant there won't appear. See [GitHub](/integrations/github).
 
+### The Connect GitHub row says No repositories
+
+When you set Graphify up from your agent, the **Connect GitHub** row says **No repositories** if the Graphify GitHub App is installed on an account that shares no repositories with it. The row names that account and says: **Graphify is installed on @account, but no repositories are shared with it. Create a repository there, choose repositories on GitHub, or install Graphify on the account or organization that owns your code.**
+
+Select **Choose repositories on GitHub** to share repositories from that account (the link appears when GitHub gives Graphify the install settings URL), or **Install on another account** if your code lives on a different account or organization, then **Check again**. If the check can't reach GitHub, the row says **Couldn't reach GitHub. Try again in a moment.**
+
 ### "This repository has no commits on its default branch."
 
 During setup, Graphify shows this when the repository's default branch has no commits. The error is "This repository has no commits on its default branch. Push a commit, then retry, or select a different repository below." The page also says **This repository has no commits yet, so there is nothing to index.** and **Your choice is saved. Push a commit to its default branch, then re-sync, or choose another repository.** Push a commit, then select **Re-sync repositories**, or choose another repository. This applies to GitHub and GitLab.

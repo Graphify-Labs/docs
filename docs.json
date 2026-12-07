@@ -1038,6 +1038,18 @@
       "destination": "/open-source/configuration/cli"
     },
     {
+      "source": "/command-line",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/rate-limiting",
+      "destination": "/platform/support/rate-limits"
+    },
+    {
+      "source": "/export",
+      "destination": "/open-source/features/exports"
+    },
+    {
       "source": "/configuration",
       "destination": "/open-source/configuration/graphifyrc"
     },

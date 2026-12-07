@@ -18,6 +18,8 @@ The screens on this page are the public [graphify](https://github.com/Graphify-L
 
 **Overview** is the workspace home. **All repositories** sets the scope. **Sync** refreshes the workspace. **Connect agent** opens the path to a coding assistant.
 
+**Needs attention** lists bugs that still need a look. A finding leaves this card when its pull request is merged or closed, or when the team marks it **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking it **Open** again brings it back.
+
 **Latest pull request** shows the newest review from the last 14 days, with its verdict and attention items. When a formal verification run matches the same repository, pull request number, and head commit, the card also shows that result and links to **Open review** (`/reviews?run=…`) and **Open FV run** (`/verifications?run=…`). If there is no recent review, the card is hidden.
 
 **Code findings** lists **Checks incomplete**, **Duplicate code**, and **Dead code**. **Recent activity** includes pull requests reviewed. **Pick up where you left off** is where a recent review or finding returns. **Your indexed repositories** shows a graph card for each indexed repository, with **Combine graph** and **View all**. Further down, **Workspace stats** covers builds, code reviews, build outcomes, and graph density.
@@ -44,7 +46,9 @@ See [how Graphify works](/concepts/architecture) for graph structure and [edges 
 
 ## Pull request reviews
 
-**Reviews** lists pull requests for the workspace. **Search pull requests** filters the list. **All**, **Needs attention**, and **In progress** are the other filters, and **All repositories** narrows to one repository. The list is the **Latest review per PR**. A row shows a state such as **Review suggested**, **Action needed**, or **No blocking findings**, then **Reviewed** and the finding count. **Review** opens that run. Bug counts here count confirmed bugs only. Possible issues the review couldn't confirm have their own count, and a review with any of them stays under **Needs attention**. See [Merge confidence score](/platform/reviews#merge-confidence-score).
+**Reviews** lists pull requests for the workspace. **Search pull requests** filters the list. **All**, **Needs attention**, and **In progress** are the other filters, and **All repositories** narrows to one repository. The list is the **Latest review per PR**. A row shows a state such as **Review suggested**, **Action needed**, or **No blocking findings**, then **Reviewed** and the finding count. **Review** opens that run. Bug counts here count confirmed bugs only. Possible issues the review couldn't confirm have their own count.
+
+A review with unhandled possible issues stays under **Needs attention**, so someone can check them. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back. A failed or unfinished review of an open pull request stays under **Needs attention**. In the **All** view, the row chip reads **N bugs to review** (or **1 bug to review**) while findings still need a look, **N bugs handled** when the team has handled every finding on an open pull request, and **N bugs found** after the pull request is merged or closed. See [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 <img src="/images/console/reviews.webp" alt="Reviews list with pull requests, review state, and finding counts" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
@@ -112,7 +116,7 @@ Graphify gives your team and your coding agents the same context: a code graph, 
 
 <Steps>
   <Step title="Open the Wiki">
-    Open **Wiki** and choose the repository. Start with **Overview**, then read the **Subsystems**. Each article lists **Key components** and **Relevant source files**. If you don't see **Wiki**, it isn't turned on for your workspace.
+    Open **Wiki** and choose the repository. Start with **Overview**, then read the **Subsystems**. Each article lists **Key code** and **Relevant source files**. If you don't see **Wiki**, it isn't turned on for your workspace.
   </Step>
   <Step title="Look at the graph">
     Open **Graphs** to see the most connected areas. Select a node to read its **Incoming** and **Outgoing** connections, or use **Explain this code** for a plain explanation.

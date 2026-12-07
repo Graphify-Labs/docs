@@ -50,21 +50,37 @@ Use the wiki when you're onboarding to a repository, explaining it to someone ne
     Open **Wiki** in the Console and choose a **Repository**.
   </Step>
   <Step title="Pick an article">
-    The sidebar starts with **Overview**, then **Subsystems**, the main parts of the code, with each one's areas underneath. **Areas** that aren't part of a subsystem come next, production code first, then tests, vendored code, tooling, and docs. The **Glossary** comes last. Use **Search pages** to jump to a topic. Search covers subsystem pages and the glossary too.
+    The sidebar starts with **Overview**, then **Subsystems**, the main parts of the code, with each one's areas underneath. **Areas** that aren't part of a subsystem come next, grouped in ways that depend on the repository, such as Other, Configuration, Tests, Examples, and Tooling. The **Glossary** and **Area reference** come last. Use the **Search pages** box at the top of the sidebar to jump to a topic. Each result has a type tag: Area, Subsystem, Guide, Reference or Glossary. The list ends with an **Ask the wiki about** row that hands your query to **Ask the wiki**.
   </Step>
   <Step title="Read">
-    Each article has **Key components**, diagrams you can expand, and **Relevant source files**. **On this page** lists its sections, and **Previous page** and **Next page** move through the wiki in order.
+    Each article has a **Key code** table (columns Code, Defined in, and What it does), diagrams you can expand, and **Relevant source files**. **On this page** lists its sections, and **Previous page** and **Next page** move through the wiki in order.
   </Step>
   <Step title="Go to the code">
-    **Open the source** opens the file. **Show in the graph** opens the component in [Graph explorer](/platform/graphs).
+    **Open the source** opens the file. **Show in the graph** opens the component in [Graph explorer](/platform/graphs). A function or type name in the body, such as `extract()`, is a link that opens Graph explorer on that node.
   </Step>
 </Steps>
 
+<img src="/images/platform/wiki/search-results-light.webp" alt="Wiki Search pages results for graph, each with an Area type tag, and an Ask the wiki about graph row at the bottom" width="1472" height="755" className="block h-auto w-full rounded-lg" />
+
 Turn on **Reading mode** to hide the surrounding Console while you read.
+
+Under the page title, the wiki shows **Wiki updated** with a time, then **Your next push or re-index refreshes it.** In the sidebar, **Last indexed** with a time links to the commit on GitHub. At the bottom of the **Overview**, **Up to date with** shows a short commit SHA and a date.
+
+### Page sections
+
+Subsystem pages include **Relevant source files**, **Overview**, **Key code**, topic sections (including a **Call flow** diagram), **Working with this code**, **Configuration and registries**, and **Tests**.
+
+Area pages include **Relevant source files**, **Overview**, topic sections with a diagram, **Working with this code**, **Configuration and registries**, **Key code**, and an **Area map**.
 
 ### Diagrams
 
-The **Overview** page has an architecture diagram of the repository. Click a box to open its page. If a diagram is bigger than its frame, drag it to see the rest, or expand it. The zoom and expand buttons sit under the diagram. On a phone, swipe sideways to pan and up or down to scroll the page.
+The **Overview** page has an architecture diagram of the repository. Hover a box to fade the other boxes and edges and keep that box and its call path highlighted. Click a box to open its page. Call-flow diagrams work the same way.
+
+The caption under each diagram reads "Arrows point from caller to callee. Hover a box to trace its calls; click to open it." The legend marks **Core** and **Foundations**.
+
+**Ctrl + scroll** zooms the diagram. Plain scroll scrolls the page. If a diagram is bigger than its frame, drag it to see the rest, or expand it. The **Zoom in**, **Zoom out** and **Expand diagram** buttons sit under the diagram. On a phone, swipe sideways to pan and up or down to scroll the page.
+
+<img src="/images/platform/wiki/hover-trace-light.webp" alt="Wiki architecture diagram with one box hovered, its call path highlighted, other boxes faded, and a caption telling you to hover a box to trace its calls" width="1205" height="623" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
 
 A wiki built before subsystems were added keeps its older sidebar, grouped by folder.
 
@@ -78,7 +94,7 @@ A wiki built before subsystems were added keeps its older sidebar, grouped by fo
 
 ### Notes on general concepts
 
-Some pages include short notes that explain a general concept the page relies on, such as how a B-tree works. These notes are general knowledge, not statements about your repository, so they aren't checked against your code. Every claim about your code links to the lines it came from.
+Some pages include short notes that explain a general concept the page relies on, such as how a B-tree works. These notes are general knowledge, not statements about your repository, so they aren't checked against your code. Every claim about your code is followed by source chips, labeled like `serve.py 2016-2098`. Each chip opens that file on GitHub at the exact commit and line range, for example a URL that ends `#L2016-L2098`.
 
 ## How accurate is the wiki?
 
@@ -100,7 +116,19 @@ Of 116 general-concept notes in this benchmark, 114 were correct, 1 was partly w
 
 ## Ask the wiki
 
-Select **Ask the wiki** (or **Ask about this project**) and type what you'd like to understand. Answers draw on the same graph as the wiki. For questions about one function or call path, [Ask](/platform/ask) is more direct. Overview questions asked from Ask can also be answered from the wiki, and those answers are labeled **From the repo wiki**.
+Select **Ask the wiki**. The panel title is **Ask about** followed by the repository name. It says "No code terms needed. Ask what something does, then follow the sources to see how it works." It offers starter questions:
+
+- "What does this project do?"
+- "How do the main parts fit together?"
+- "Where does a user action start?"
+
+Type what you'd like to understand, or use the **Ask the wiki about** row at the bottom of **Search pages** results.
+
+The panel echoes your question as **You asked:**, shows **Graphifying...** while it works, then a prose answer. A **Traced through** section lists call chains, for example `main()` -> calls -> `_run_cli()`, with edge words such as calls and references. A **Sources** section follows. Each card shows the symbol, its file path, and a kind such as **function · extracted**, **class · extracted**, **test · extracted**, or **doc · extracted**. Each symbol in **Traced through** and each Sources card opens that node in [Graph explorer](/platform/graphs). **Save answer as page** sits at the end of the answer.
+
+<img src="/images/platform/wiki/ask-answer-light.webp" alt="Ask about graphify panel with a prose answer, a Traced through call chain, and Sources cards showing a function, its file path, and function extracted" width="706" height="965" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
+
+For questions about one function or call path, [Ask](/platform/ask) is more direct. Overview questions asked from Ask can also be answered from the wiki, and those answers are labeled **From the repo wiki**.
 
 ## Large repositories
 
@@ -115,17 +143,7 @@ For a very large graph, the wiki covers only its largest areas, and some cross-l
 | <kbd>]</kbd> or <kbd>J</kbd> | Next page |
 | <kbd>[</kbd> or <kbd>K</kbd> | Previous page |
 
-Each page lists its **Relevant source files** and **Key components**. Use **Open the source** to see the code, or **Show in graph** to find it in [Graph explorer](/platform/graphs). When the wiki is **Behind the latest commit**, it shows **Updating to the latest commit** while a new build runs.
-
-## Starter questions
-
-**Ask about this project** opens a panel with starter questions. You don't need code terms:
-
-- "What does this project do? Explain it in plain language."
-- "What are the main parts of this project, and how do they work together?"
-- "Where does a request or user action start in this project?"
-
-Answers use the indexed code and say when evidence is missing.
+Each page lists its **Relevant source files** and **Key code**. Use **Open the source** to see the code, or **Show in the graph** to find it in [Graph explorer](/platform/graphs). When the wiki is **Behind the latest commit**, it shows **Updating to the latest commit** while a new build runs.
 
 ## Wikis for Google Drive folders
 
@@ -137,6 +155,7 @@ A synced [Google Drive](/platform/connectors) folder gets a wiki too, built from
 | --- | --- |
 | **No repositories yet** | Connect and index a repository to generate its wiki. |
 | **No wiki for this build yet** | Wait for the build to finish. |
+| **No wiki for this repository on the Free plan** | The Free plan includes a wiki for one repository, usually the first one you index. Other repositories still get a graph, Ask, and agents. See [Plans and pricing](/platform/support/pricing). |
 | **Wiki temporarily unavailable** | Try again in a moment. |
 | **Wiki is locked** | Update your subscription to restore wiki access. |
 | **Wiki is too large to load** | Contact support to raise the size limit. |
@@ -147,7 +166,7 @@ A synced [Google Drive](/platform/connectors) folder gets a wiki too, built from
 
 <AccordionGroup>
   <Accordion title="How current is the wiki?">
-    It reflects the latest build of the repository. Check the build metadata on the page.
+    The wiki refreshes on your plan's cadence, not necessarily on every build. On the Free plan, the first index writes the wiki, then it refreshes at most once every 7 days. On Pro and Teams, it refreshes at most once per day, after 00:00 UTC. A reindex in between still refreshes the graph. When a refresh is held back, **Next refresh** appears under **Last indexed**. Check **Wiki updated** under the page title, **Last indexed** in the sidebar (it links to the commit on GitHub), or **Up to date with** at the bottom of the **Overview**. Plan limits are on [Plans and pricing](/platform/support/pricing).
   </Accordion>
   <Accordion title="Can I generate a wiki locally?">
     Yes. Open-source Graphify can export a Markdown wiki with `graphify export wiki`. See [Exports](/open-source/features/exports).

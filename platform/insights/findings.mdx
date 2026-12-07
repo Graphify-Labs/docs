@@ -21,6 +21,14 @@ If some repository scans didn't finish, a banner at the top reads **Some checks 
 
 Every card has **Copy fix prompt for my agent**. Paste it into your coding agent. The prompt tells the agent to investigate first and not to change code until you say so. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
+## Copy several findings at once
+
+A strip above the cards stays at the top as you scroll. It has **Select all on this page**, a findings count, and **Copy all**. Each card has **Select** and its own copy button.
+
+Tick the cards you want, or choose **Select all on this page**. The strip then shows how many you selected, plus **Clear** and **Copy selected**. After you copy, the button reads **Copied**. A message confirms the prompt was copied, for example "Fix prompt for 2 findings copied. Paste it into your coding agent; no code was changed."
+
+<img src="/images/platform/insights/findings-bulk-light.png" alt="Code Insights Findings tab with Select all on this page, two selected findings from Graphify-Labs/graphify, and Copy selected" width="1730" height="330" className="block h-auto w-full rounded-lg" />
+
 <Steps>
   <Step title="Choose a source">
     Pick **All findings**, **Repository scans**, or **Pull requests**.
@@ -58,6 +66,8 @@ To see what you hid, set **Show** to **Hidden by me**.
 ## If a check didn't finish
 
 When the banner says **Some checks incomplete**, findings may be missing. Open it for each check's reason, such as "the scan reached its time limit", or look again after the next index. If you see "PR findings are not available on this deployment yet," use **Repository scans**.
+
+When a finished unused-code or duplicate check couldn't read every language in the repository, the check reads **Partly checked** and names the languages it skipped. A line such as "12 symbols need more observation before a finding is confirmed." opens the list of symbols still being watched. See [What each check covers](/platform/insights#what-each-check-covers).
 
 Findings are advisory. They don't block a merge. To fail the Graphify check on a confirmed P0 or P1, see [Fail on confirmed P0/P1](/platform/reviews).
 

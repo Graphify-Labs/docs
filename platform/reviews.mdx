@@ -3,7 +3,7 @@ title: "AI pull request reviews with code graph context"
 sidebarTitle: "Pull request reviews"
 description: "How Graphify reviews pull requests: when a review runs, cross-repo impact in combined repos, @graphify review, and the 1 to 5 merge confidence score."
 surface: "cloud"
-keywords: ["AI code review", "pull request review", "@graphify review", "merge confidence score", "possible issues", "AI code review context", "cross-repo PR review", "code review benchmark", "AI code review accuracy"]
+keywords: ["AI code review", "pull request review", "@graphify review", "merge confidence score", "possible issues", "AI code review context", "cross-repo PR review", "code review benchmark", "AI code review accuracy", "copy fix prompt"]
 icon: "git-pull-request"
 ---
 
@@ -142,7 +142,7 @@ A possible issue is a lead the review found but couldn't confirm. The review com
 - Possible issues never change the score.
 - A 4/5 or 5/5 review with possible issues never says **Looks safe to merge**. It says **Nothing blocking · N possible issues to check**, for example "5/5 · Nothing blocking · 2 possible issues to check".
 - Bug counts mean confirmed bugs only: in the review header, the **Reviews** list, the pull request's activity timeline, **Overview**, and `review_status`. Possible issues have their own count.
-- A review with possible issues stays under **Needs attention**, so someone checks them.
+- A review with unhandled possible issues stays under **Needs attention**, so someone can check them. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back.
 
 ### Reviews that stopped early
 
@@ -178,6 +178,8 @@ On **Repositories**, open **Options** for the repository and switch **PR reviews
 4. Compare advisory findings with the run's verification evidence, where present.
 
 <img src="https://graphify.com/assets/shots/reviews.webp" alt="Graphify Reviews with pull request runs, findings, and affected code" width="1704" height="910" className="block h-auto w-full" />
+
+The review header has **Copy fix prompt** next to **Open PR** and **Ask about this PR**. The button includes a count, for example **Copy fix prompt 5**. It copies one fix prompt covering the review's confirmed bugs, for your coding agent. After you copy, the button reads **Copied**. A review that only has code impact notes doesn't show the button.
 
 Graph context helps you look beyond the diff: callers, dependencies, and relationships can explain why a small edit has wider effects.
 

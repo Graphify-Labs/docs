@@ -24,6 +24,8 @@ Two sub-tabs sit under the filters: **All dependencies** and **Version drift**. 
 
 When you pick a repository, the list says "Dependencies declared in this repository." Each row shows the package and version, then the ecosystem, kind and group, then the manifest or lockfile and line where it's declared, for example `pyproject.toml:145` or `uv.lock:26`. Some rows carry a badge such as "2 versions across 2 repositories."
 
+When some manifests aren't read yet, a note names them, for example "Gradle (3 files) and Swift Package Manager (1 file) aren't read yet, so their dependencies aren't listed." See [What each check covers](/platform/insights#what-each-check-covers).
+
 ## Version drift
 
 **Version drift** is version skew: the same library can behave differently from one service to the next.

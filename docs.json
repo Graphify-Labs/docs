@@ -248,6 +248,7 @@
               "cookbooks/claude-code-monorepo",
               "cookbooks/opencode",
               "cookbooks/cloud-coding-agents",
+              "cookbooks/switch-coding-agents",
               "cookbooks/make-agents-use-the-graph",
               "cookbooks/fix-review-findings",
               {
@@ -1127,6 +1128,50 @@
     {
       "source": "/reference/cli-reference",
       "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/reference/installation",
+      "destination": "/open-source/installation"
+    },
+    {
+      "source": "/agents/memory",
+      "destination": "/platform/memory"
+    },
+    {
+      "source": "/integrations/model-backends",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/integrations/gemini",
+      "destination": "/integrations/gemini-cli"
+    },
+    {
+      "source": "/open-source/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/concepts/how-graphify-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/platform/app-tour",
+      "destination": "/platform/console"
+    },
+    {
+      "source": "/open-source/configuration/ignoring-files-and-limits",
+      "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/integrations/antigravity",
+      "destination": "/integrations/other-agents#how-do-i-use-graphify-with-antigravity"
+    },
+    {
+      "source": "/reference/environment-variables",
+      "destination": "/open-source/configuration/environment-variables"
+    },
+    {
+      "source": "/open-source/features/supported-inputs",
+      "destination": "/open-source/features/languages"
     }
   ]
 }

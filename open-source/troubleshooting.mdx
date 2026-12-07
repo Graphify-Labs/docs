@@ -2,7 +2,7 @@
 title: "Troubleshoot Graphify CLI"
 sidebarTitle: "Troubleshooting"
 description: "Fix common Graphify problems: install errors, an empty or stale graph, and MCP server connection issues in Claude Code, Cursor, and other clients."
-keywords: ["graphify install error", "command not found", "uv is not recognized", "uv command not found", "microsoft visual c++ 14.0 is required", "unrecognized command /graphify", "empty graph", "mcp connection issues", "first build cost", "what does the first graphify cli build cost", "cost.json", "uninstall graphify"]
+keywords: ["graphify install error", "command not found", "uv is not recognized", "uv command not found", "microsoft visual c++ 14.0 is required", "unrecognized command /graphify", "empty graph", "mcp connection issues", "first build cost", "what does the first graphify cli build cost", "cost.json", "uninstall graphify", "symlink", "symlinks", "symbolic link", "files missing from the graph"]
 surface: "both"
 hideFooterPagination: true
 icon: "life-buoy"
@@ -127,6 +127,9 @@ Run its configured command manually and inspect stderr. Check the MCP extra, exe
 </Accordion>
 <Accordion title="PR commands fail">
 Confirm `gh` is installed and authenticated for the repository. Check the repo and base-branch options. CLI `--triage` additionally needs a configured model backend.
+</Accordion>
+<Accordion title="Does Graphify CLI follow symlinks?">
+Not for directories, and there is no flag to change that. A symlinked directory is not walked, so run `graphify extract` from the folder that holds the real files, for example `graphify extract path/to/real-folder --code-only`. A symlinked file is indexed when its target is inside the project folder. A symlink whose target is outside the project folder is skipped, so move or copy that code into the project, or build its graph from its own folder.
 </Accordion>
 <Accordion title="Do I need to rebuild after git pull?">
 Not if you've run `graphify hook install`. A pull that merges fires the `post-merge` hook, and `git pull --rebase` fires `post-rewrite`. Both rebuild the code graph in the background. Docs, PDFs and images still need `/graphify . --update`. See [Keep your code graph up to date](/open-source/features/keep-the-graph-fresh).

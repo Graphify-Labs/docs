@@ -1172,6 +1172,30 @@
     {
       "source": "/open-source/features/supported-inputs",
       "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/open-source/reference/cli",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/reference/supported-inputs",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/cookbooks/vibe-coding",
+      "destination": "/open-source/vibe-coding"
+    },
+    {
+      "source": "/open-source/llm-providers",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/open-source/configuration/providers",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/open-source/configuration/environment",
+      "destination": "/open-source/configuration/environment-variables"
     }
   ]
 }

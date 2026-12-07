@@ -2,7 +2,7 @@
 title: "Repository indexing and sync: builds and reindex"
 sidebarTitle: "Repositories and builds"
 description: "How Graphify indexes and syncs GitHub and GitLab repositories: build states, reindex rules, the push allowance, and indexing error codes."
-keywords: ["codebase indexing", "repository sync", "reindex repository", "code graph indexing", "indexing failed"]
+keywords: ["codebase indexing", "repository sync", "reindex repository", "code graph indexing", "indexing failed", "remove repository", "disconnect repository", "delete repository", "stop indexing a repository", "pause indexing", "uninstall graphify github app"]
 surface: "cloud"
 hideFooterPagination: true
 icon: "folder-git"
@@ -50,6 +50,24 @@ Do not use the indexing toggle as a substitute for review configuration.
 To change indexing for several repositories at once, check them in the list, or use **Select all** to pick every repository the current filters show. Then select **Turn on selected** or **Turn off selected**. **Clear** drops the selection. Google Drive folders are not included.
 
 A notice then says how many repositories changed. If you turn on more than can index at once, the rest are queued and start on their own. Any repository that couldn't be changed is listed with the reason and stays selected, so you can try it again.
+
+## Remove or disconnect a repository
+
+Remove a repository to disconnect it from Graphify and delete its graph and history. Only owners and admins can do this.
+
+<Steps>
+  <Step title="Open the options menu">
+    Open **Repositories**, then open the **…** options menu on the repository's row.
+  </Step>
+  <Step title="Select Remove repository">
+    The dialog, named for the repository, lists what will be deleted: graph nodes, index builds, pull request reviews, verifications and group memberships. If a build, review or verification is still running, wait for it to finish, then check again.
+  </Step>
+  <Step title="Confirm">
+    Type the repository's full name, such as `owner/name`, then select **Remove repository**. This cannot be undone.
+  </Step>
+</Steps>
+
+To keep the data and only stop Graphify working on the repository, turn off **Indexing** and **PR reviews** in the same menu instead. If Graphify still has access to the repository on its code host, a later sync adds it back as a new, unindexed repository. To remove that access, see [Disconnect or uninstall the GitHub App](/integrations/github#disconnect-or-uninstall-the-github-app).
 
 ## No longer on GitHub
 

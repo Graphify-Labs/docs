@@ -1,38 +1,36 @@
 ---
 title: "Repository health in Code Insights"
 sidebarTitle: "Repository health"
-description: "See code that lost its last caller, copies that drifted apart, and how architecture changes after each index."
-keywords: ["repository health", "no longer used", "retired code", "dead code", "copies out of sync", "divergent copies", "architecture drift", "change reach", "files in cycles", "cross-module"]
+description: "See unused code, copies that drifted apart, and how architecture changes after each index."
+keywords: ["repository health", "unused code", "dead code", "copies out of sync", "divergent copies", "architecture drift", "change reach", "files in cycles", "cross-module"]
 surface: "cloud"
 icon: "heart-pulse"
 ---
 
-**Repository health** in [Code Insights](/platform/insights) shows one repository at a time, in three sections: **No longer used**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current. It may read **Updated 2 hours ago**, or **Didn't finish** with a sentence such as "No longer used, Copies out of sync, Architecture and Trends didn't finish for the latest index. They run again after the next index. Earlier results are still shown." That line can name **Trends** even though Trends has its own tab. Earlier results stay on screen.
+**Repository health** in [Code Insights](/platform/insights) shows one repository at a time, in three sections: **Unused code**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current. It may read **Updated 2 hours ago**, or **Didn't finish** with a sentence such as "Copies out of sync, Architecture and Trends didn't finish for the latest index. They run again after the next index. Earlier results are still shown." That line can name **Trends** even though Trends has its own tab. Earlier results stay on screen. **Unused code** shows its own status instead, so the line never names it.
 
-When a section has nothing to show yet, **No longer used** and **Copies out of sync** read "Not checked yet. This runs a few minutes after the repository is indexed." **Architecture** reads "No architecture snapshot yet. One is taken a few minutes after each index."
+When a section has nothing to show yet, **Unused code** and **Copies out of sync** read "Not checked yet. This runs a few minutes after the repository is indexed." **Architecture** reads "No architecture snapshot yet. One is taken a few minutes after each index."
 
-<img src="/images/platform/insights/repository-health-light.png" alt="Code Insights Repository health tab with No longer used, Copies out of sync, and Architecture numbers for Files in cycles, Cross-module, Change reach, and Modules" width="1672" height="780" className="block h-auto w-full rounded-lg" />
+<img src="/images/platform/insights/repository-health-light.png" alt="Code Insights Repository health tab with its sections and Architecture numbers for Files in cycles, Cross-module, Change reach, and Modules" width="1672" height="780" className="block h-auto w-full rounded-lg" />
 
 Each listed item has **Copy fix prompt for my agent**. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
-## No longer used
+## Unused code
 
-**What it means.** A symbol that had a real caller, lost it in a specific commit, and has stayed unused since. The card says it in one line, for example: "`_legacy_tax()` lost its last caller in commit a1b2c3d on Oct 3, 2026."
+**What it means.** Code with no recorded callers in the completed usage checks. This is the same list and the same check as **Unused code** in [Findings](/platform/insights/findings), filtered to the repository you picked, so the two pages agree.
 
-**How it's worked out.**
+**What you see.** Cards look as they do in Findings, newest first, each with **Copy fix prompt for my agent**. If the check is still watching some symbols, a line such as "12 symbols need more observation before a finding is confirmed." opens the list. When there are more findings than the section lists, **All unused code in Findings** opens the rest.
 
-1. Graphify compares each indexed build with the one before it and records the commit where a private symbol's last real use was removed.
-2. The symbol must then stay unused for at least 45 days and at least two more indexed builds. Until then it counts as waiting, and the section says how many are waiting.
-3. Before a symbol is listed, Graphify rules out common hidden uses: the name appearing elsewhere in the code as text, names built at runtime, decorators, framework and test hooks, route handlers, overrides of outside classes, and dynamic attribute access.
-4. Code that never had a caller is not listed here. It shows as **Unused code** in [Findings](/platform/insights/findings).
+**Empty states.** An empty list says what the check did:
 
-**Evidence you see.** The symbol, its file and lines, the commit where it lost its last caller, and the date.
+- "No unused code found." The check finished and found nothing.
+- "Nothing found in the parts that were checked." The check covered only part of the repository.
+- "No supported files to check." The repository has no files in the languages this check reads. The text can name those languages.
+- "Not checked yet." No check has run on the latest index.
 
-**What to do.** Open the commit to see which use was removed and confirm nothing replaced it. Check for dynamic or outside use, such as another service or a plugin, before you remove it. Then hand it to your agent with **Copy fix prompt for my agent**.
+**Status.** When the check didn't cover everything, the section shows a status such as **Partly checked** with the reason, for example "Couldn't confirm every file was checked." These are the same words Findings uses.
 
-<Note>
-If part of a repository's graph is incomplete, this section shows **Not checked** with "Part of this repository's code graph was incomplete, so unused code couldn't be confirmed." Graphify does not report unused code from a partial graph. It checks again after the next index.
-</Note>
+**What to do.** Check for dynamic or outside use, such as another service or a plugin, before you remove anything. Then hand it to your agent with **Copy fix prompt for my agent**.
 
 ## Copies out of sync
 

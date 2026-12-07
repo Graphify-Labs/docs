@@ -10,7 +10,7 @@ icon: "chart-line"
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 
-**Code Insights** shows what needs attention across your repositories and why: code that lost its last caller, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt for my agent**.
+**Code Insights** shows what needs attention across your repositories and why: unused code, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt for my agent**.
 
 <Note>
 **Use Code Insights when** you want one place to see unused code, risky copies, architecture changes, and dependency drift across repositories, before you or your agent start a cleanup.
@@ -32,7 +32,7 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
     Unused code, matching function bodies, and pull request findings, with a fix prompt for your agent.
   </Card>
   <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
-    Code that lost its last caller, copies that drifted apart, and architecture changes after each index.
+    Unused code, copies that drifted apart, and architecture changes after each index.
   </Card>
   <Card title="Trends" icon="trending-up" href="/platform/insights/trends">
     Chart measurements over time and export them as CSV or JSON.
@@ -97,16 +97,16 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
 
 <AccordionGroup>
   <Accordion title="Is Code Insights the same as a linter or static analysis?">
-    No. A linter checks rules inside one file. Code Insights reads the code graph across files and repositories, and compares builds over time, so it can say when code lost its last caller, or that one copy of a function changed and another didn't.
+    No. A linter checks rules inside one file. Code Insights reads the code graph across files and repositories, and compares builds over time, so it can say which code has no recorded callers, or that one copy of a function changed and another didn't.
   </Accordion>
   <Accordion title="Does an AI model read my code to produce these insights?">
     Not for [Repository health](/platform/insights/repository-health), [Trends](/platform/insights/trends) or [Dependencies](/platform/insights/dependencies). They come from the code graph and Git history, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews).
   </Accordion>
   <Accordion title="How does Graphify find dead code?">
-    Graphify calls it **No longer used**. It records the commit where a private symbol lost its last real caller, waits at least 45 days and two more indexed builds, and rules out hidden uses such as decorators, route handlers and names built at runtime. Code that never had a caller shows as **Unused code** in [Findings](/platform/insights/findings).
+    Graphify lists code with no recorded callers in its completed usage checks as **Unused code**. You see it in [Findings](/platform/insights/findings) and, for one repository at a time, in [Repository health](/platform/insights/repository-health). Both read the same list, so they match.
   </Accordion>
-  <Accordion title="Is it safe to delete code listed under No longer used?">
-    Check first. Graphify rules out common hidden uses, but it can't see code outside your indexed repositories, such as a plugin or another team's service. Open the commit, search for dynamic use, and run the tests. **Copy fix prompt for my agent** asks your agent to investigate before it changes anything. See [Repository health](/platform/insights/repository-health).
+  <Accordion title="Is it safe to delete code listed under Unused code?">
+    Check first. Graphify can't see code outside your indexed repositories, such as a plugin or another team's service. Search for dynamic use and run the tests. **Copy fix prompt for my agent** asks your agent to investigate before it changes anything. See [Repository health](/platform/insights/repository-health).
   </Accordion>
   <Accordion title="What is the difference between duplicate code and copies out of sync?">
     **Duplicate code** means function bodies match today. **Copies out of sync** means they used to match and one changed while the others didn't, which is often a fix that reached only one copy.

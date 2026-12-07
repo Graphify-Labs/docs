@@ -248,6 +248,7 @@
               "cookbooks/claude-code-monorepo",
               "cookbooks/opencode",
               "cookbooks/cloud-coding-agents",
+              "cookbooks/switch-coding-agents",
               "cookbooks/make-agents-use-the-graph",
               "cookbooks/fix-review-findings",
               {
@@ -1159,6 +1160,18 @@
     {
       "source": "/open-source/configuration/ignoring-files-and-limits",
       "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/integrations/antigravity",
+      "destination": "/integrations/other-agents#how-do-i-use-graphify-with-antigravity"
+    },
+    {
+      "source": "/reference/environment-variables",
+      "destination": "/open-source/configuration/environment-variables"
+    },
+    {
+      "source": "/open-source/features/supported-inputs",
+      "destination": "/open-source/features/languages"
     }
   ]
 }

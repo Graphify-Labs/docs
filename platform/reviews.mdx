@@ -142,7 +142,7 @@ A possible issue is a lead the review found but couldn't confirm. The review com
 - Possible issues never change the score.
 - A 4/5 or 5/5 review with possible issues never says **Looks safe to merge**. It says **Nothing blocking · N possible issues to check**, for example "5/5 · Nothing blocking · 2 possible issues to check".
 - Bug counts mean confirmed bugs only: in the review header, the **Reviews** list, the pull request's activity timeline, **Overview**, and `review_status`. Possible issues have their own count.
-- A review with possible issues stays under **Needs attention**, so someone checks them.
+- A review with unhandled possible issues stays under **Needs attention**, so someone can check them. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back.
 
 ### Reviews that stopped early
 

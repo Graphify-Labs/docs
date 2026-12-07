@@ -2,7 +2,7 @@
 title: "Code Insights: codebase health from your code graph"
 sidebarTitle: "Code Insights"
 description: "Find unused code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one."
-keywords: ["code insights", "graphify code insights", "codebase health", "code health metrics", "engineering health", "insights", "insight"]
+keywords: ["code insights", "graphify code insights", "codebase health", "code health metrics", "engineering health", "insights", "insight", "partly checked", "supported languages", "code insights coverage"]
 surface: "cloud"
 icon: "chart-line"
 ---
@@ -46,6 +46,18 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
 </CardGroup>
 
 **How the numbers are made.** [Repository health](/platform/insights/repository-health), [Trends](/platform/insights/trends) and [Dependencies](/platform/insights/dependencies) come from the code graph and Git history. No model reads your code to produce them, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews) and carry the review's evidence level.
+
+## What each check covers
+
+Unused-code and duplicate checks on [Findings](/platform/insights/findings) read Python, JavaScript and TypeScript. When a finished check couldn't read every language in the repository, its status reads **Partly checked**, with a note such as "Swift (485 files) and Kotlin (2 files) aren't checked yet: this check reads Python, JavaScript and TypeScript only." A status strip can also read **Some languages not checked**. If the repository has no Python, JavaScript or TypeScript files, the check reads **Unsupported source**, with "No Python, JavaScript or TypeScript files to check."
+
+When an unused-code or duplicate scan hits its time limit after checking some files, the status also reads **Partly checked**, with "The scan hit its time limit before every file was checked. Findings from the checked files are shown."
+
+For unused code, a line such as "12 symbols need more observation before a finding is confirmed." opens a list of those symbols, each with its file and when it could become a finding: "3 days left", **Next index**, or **After the next index**. If the latest index couldn't run the check, the list stays visible and adds "From the last index that could run this check."
+
+**Architecture** on [Repository health](/platform/insights/repository-health) names languages whose file dependencies aren't counted yet. If other file dependencies were measured, it says, for example, "File dependencies in Go (120 files) aren't counted yet, so these numbers may be low." If none could be measured, it says "File dependencies in Go aren't counted yet, so cycles, cross-module dependencies and change reach can't be measured for this repository."
+
+**Dependencies** lists packages from **npm**, **PyPI**, **crates**, **Go** and **Maven**. When it finds manifests it doesn't read yet, it names them and says they aren't listed, for example "Gradle (3 files) and Swift Package Manager (1 file) aren't read yet, so their dependencies aren't listed." The names it uses are **Gradle**, **NuGet**, **Composer**, **pub (Dart)**, **Hex (Elixir)**, **Swift Package Manager** and **sbt (Scala)**.
 
 ## Hand an insight to your agent
 

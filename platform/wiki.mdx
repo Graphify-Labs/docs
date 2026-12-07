@@ -155,6 +155,7 @@ A synced [Google Drive](/platform/connectors) folder gets a wiki too, built from
 | --- | --- |
 | **No repositories yet** | Connect and index a repository to generate its wiki. |
 | **No wiki for this build yet** | Wait for the build to finish. |
+| **No wiki for this repository on the Free plan** | The Free plan includes a wiki for one repository, usually the first one you index. Other repositories still get a graph, Ask, and agents. See [Plans and pricing](/platform/support/pricing). |
 | **Wiki temporarily unavailable** | Try again in a moment. |
 | **Wiki is locked** | Update your subscription to restore wiki access. |
 | **Wiki is too large to load** | Contact support to raise the size limit. |
@@ -165,7 +166,7 @@ A synced [Google Drive](/platform/connectors) folder gets a wiki too, built from
 
 <AccordionGroup>
   <Accordion title="How current is the wiki?">
-    It reflects the latest build of the repository. Check **Wiki updated** under the page title, **Last indexed** in the sidebar (it links to the commit on GitHub), or **Up to date with** at the bottom of the **Overview**.
+    The wiki refreshes on your plan's cadence, not necessarily on every build. On the Free plan, the first index writes the wiki, then it refreshes at most once every 7 days. On Pro and Teams, it refreshes at most once per day, after 00:00 UTC. A reindex in between still refreshes the graph. When a refresh is held back, **Next refresh** appears under **Last indexed**. Check **Wiki updated** under the page title, **Last indexed** in the sidebar (it links to the commit on GitHub), or **Up to date with** at the bottom of the **Overview**. Plan limits are on [Plans and pricing](/platform/support/pricing).
   </Accordion>
   <Accordion title="Can I generate a wiki locally?">
     Yes. Open-source Graphify can export a Markdown wiki with `graphify export wiki`. See [Exports](/open-source/features/exports).

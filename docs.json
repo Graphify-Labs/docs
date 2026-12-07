@@ -1160,6 +1160,18 @@
     {
       "source": "/open-source/configuration/ignoring-files-and-limits",
       "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/integrations/antigravity",
+      "destination": "/integrations/other-agents#how-do-i-use-graphify-with-antigravity"
+    },
+    {
+      "source": "/reference/environment-variables",
+      "destination": "/open-source/configuration/environment-variables"
+    },
+    {
+      "source": "/open-source/features/supported-inputs",
+      "destination": "/open-source/features/languages"
     }
   ]
 }

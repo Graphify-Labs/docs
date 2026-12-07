@@ -108,7 +108,7 @@ Use when connecting a coding agent to hosted Graphify. Graphify CLI setup is und
 
 - [Connect Graphify to your coding agent](https://docs.graphify.com/integrations/overview.md): Connect Claude Code, Cursor, Codex, Antigravity, Grok Bot, and other agents to the repositories you have indexed in Graphify, with OAuth, no API key.
 - [Graphify for Claude](https://docs.graphify.com/integrations/claude-ai.md): Connect Graphify from the Claude connectors directory. Create your Graphify account for free while connecting, then enable the connector per chat.
-- [Graphify for Claude Code](https://docs.graphify.com/integrations/claude-code.md): Connect Claude Code to Graphify with your Claude account or claude mcp add. Create your Graphify account for free while connecting.
+- [Graphify for Claude Code](https://docs.graphify.com/integrations/claude-code.md): Graphify is a code knowledge graph MCP server for Claude Code. Connect with the Claude directory or claude mcp add, then sign in.
 - [Graphify for Cursor](https://docs.graphify.com/integrations/cursor.md): Install the Graphify plugin in Cursor, then sign in. Cursor can search the repositories you have indexed.
 - [Graphify for Codex](https://docs.graphify.com/integrations/codex.md): Install the Graphify plugin for Codex, or add the MCP server, then sign in. No API key.
 - [Connect Graphify to VS Code and GitHub Copilot](https://docs.graphify.com/integrations/vscode.md): Install the Graphify extension in VS Code, then sign in. Copilot can search the repositories you have indexed.

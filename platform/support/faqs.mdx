@@ -2,7 +2,7 @@
 title: "FAQs"
 sidebarTitle: "FAQs"
 description: "Answers to common Graphify questions: getting started, indexing, failed builds, plan limits, reviews, assistants, data, and where to get help."
-keywords: ["graphify faq", "does graphify support kotlin", "kotlin", ".kt", ".kts", "failed builds", "plan limits", "getting started", "delete account", "close account", "delete my data", "is graphify safe", "graphify safe", "graphify security", "graphipy", "graphity", "grapify", "change email", "change account email", "update email", "account email", "azure devops", "azure repos", "ado", "devops", "does graphify support azure devops", "azure devops repository", "bitbucket", "disconnect repository", "remove repository", "uninstall graphify github app"]
+keywords: ["graphify faq", "does graphify support kotlin", "kotlin", ".kt", ".kts", "failed builds", "plan limits", "getting started", "delete account", "close account", "delete my data", "is graphify safe", "graphify safe", "graphify security", "graphipy", "graphity", "grapify", "change email", "change account email", "update email", "account email", "azure devops", "azure repos", "ado", "devops", "does graphify support azure devops", "azure devops repository", "bitbucket", "disconnect repository", "remove repository", "uninstall graphify github app", "github marketplace"]
 surface: "cloud"
 hideFooterPagination: true
 icon: "circle-question-mark"
@@ -20,6 +20,9 @@ The name is Graphify; graphipy, graphity and grapify are common misspellings. Th
 </Accordion>
 <Accordion title="What is the difference between Graphify and Graphify CLI?">
 Graphify is hosted: it indexes your GitHub or GitLab repositories, rebuilds on each push to the default branch, reviews pull requests, and serves every repository through one MCP connection. Open-source Graphify is the free `graphifyy` package. It builds a graph on your machine, with no account. See [Move from Graphify CLI](/platform/support/move-from-local) to switch.
+</Accordion>
+<Accordion title="How do I install Graphify from GitHub Marketplace?">
+Open the [Graphify Labs listing on GitHub Marketplace](https://github.com/marketplace/graphify-labs), click **Install it for free**, confirm the account, then click **Complete order** and **Install & Authorize**. Choose all repositories or only the ones you want. GitHub sends you back to Graphify, and if you are signed in, the repositories are listed on **Repositories** with no extra step. If one does not appear, click **Claim** on **Repositories**. See [GitHub integration](/integrations/github).
 </Accordion>
 <Accordion title="Which code hosts does Graphify support?">
 GitHub and GitLab. Connect them from **Repositories**. GitHub Enterprise is part of [Enterprise](/platform/support/pricing#enterprise). A project that is only on your machine needs open-source Graphify. Bitbucket repositories can't be connected. Clone one with `git clone` and run open-source Graphify on the checkout, as in the Azure DevOps answer below.

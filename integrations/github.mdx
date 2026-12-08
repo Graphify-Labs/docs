@@ -3,7 +3,7 @@ title: "GitHub integration: index repos and review PRs"
 sidebarTitle: "GitHub"
 icon: "/images/logos/github-light.svg"
 description: "Install the Graphify GitHub App to index your default branch on every push, sync repositories, and review pull requests. Edge cases and errors."
-keywords: ["graphify github app", "index on every push", "pull request reviews", "github install", "uninstall graphify github app", "disconnect github", "github marketplace", "graphify github marketplace", "install graphify from github marketplace"]
+keywords: ["graphify github app", "index on every push", "pull request reviews", "github install", "uninstall graphify github app", "disconnect github", "add repositories github", "connect another github org", "github marketplace", "graphify github marketplace", "install graphify from github marketplace"]
 surface: "cloud"
 hideFooterPagination: true
 ---
@@ -43,7 +43,7 @@ If a repository does not appear, see [Claim an install from github.com](#claim-a
 
 ## Install from Graphify
 
-Sign in to Graphify, open **Repositories**, and click **Add GitHub repositories** to install the Graphify GitHub App on the repositories you choose. Each one is indexed from its default branch.
+Sign in to Graphify, open **Repositories**, and click **Add GitHub repositories** to install the Graphify GitHub App on the repositories you choose. Each one is indexed from its default branch. Once the app is installed, the same button adds more repositories. See [Add more repositories](#add-more-repositories).
 
 <Steps>
   <Step title="Open Repositories">
@@ -58,6 +58,20 @@ Sign in to Graphify, open **Repositories**, and click **Add GitHub repositories*
 </Steps>
 
 To add or remove repositories later, change the app's repository access on GitHub, or click **Add GitHub repositories** again.
+
+## Add more repositories
+
+After the app is installed, add repositories from any of these places:
+
+- **Add GitHub repositories** on **Repositories**.
+- The **Add repositories** tile at the end of the repository strip on **Overview**. It also appears when you have no graphs yet.
+- The **+** on the **Repositories** row in the sidebar. It shows when you hover the sidebar, and is always visible on touch screens.
+
+Each one opens GitHub in a new tab. With one installation, GitHub opens that installation's repository access page, where you choose the repositories. With several, a menu titled **Add repositories from** lists each account, such as `@acme`. Pick the account to open its repository access.
+
+When you return to Graphify, the repository list syncs with GitHub. Repositories you added appear as GitHub reports them, and any that show as **Paused** need indexing turned on.
+
+Owners and admins also see **Connect another GitHub org**. It opens GitHub's install page so you can install the app on a different account or organization.
 
 ## Claim an install from github.com
 
@@ -81,7 +95,25 @@ If you uninstall and reinstall the Graphify GitHub App on the same GitHub accoun
 
 ## Disconnect or uninstall the GitHub App
 
-To stop Graphify reaching one repository, remove it from the app's repository access on GitHub. To stop it reaching all of them, uninstall the Graphify GitHub App from that GitHub account or organization. Graphify then shows the affected repositories as **No longer on GitHub**, and owners and admins can **Remove** them right away. See [No longer on GitHub](/platform/repositories#no-longer-on-github).
+Owners and admins can disconnect a GitHub installation from Graphify. Every repository connected through that installation is removed from Graphify, with its graph, index builds and review history. This cannot be undone.
+
+<Steps>
+  <Step title="Open Permissions">
+    Open **Settings**, then the **Permissions** tab. Each installation is listed under **GitHub permissions** by account or organization.
+  </Step>
+  <Step title="Click Disconnect">
+    Click **Disconnect** on the installation. The dialog repeats that every repository connected through it is removed and that this cannot be undone.
+  </Step>
+  <Step title="Confirm">
+    Click **Disconnect GitHub**. A message reads "GitHub disconnected." and says how many repositories were removed.
+  </Step>
+</Steps>
+
+Graphify also asks GitHub to uninstall the app from that account. If that fails, uninstall it in your GitHub settings. If you connect again later, the repositories come back as new, unindexed repositories.
+
+If a build, review or verification is still running on one of the repositories, Graphify refuses with **Repository busy**. Wait for the work to finish, then disconnect.
+
+To uninstall on GitHub instead, remove one repository from the app's repository access, or uninstall the Graphify GitHub App from that account or organization. Graphify then shows the affected repositories as **No longer on GitHub**, and owners and admins can **Remove** them right away. See [No longer on GitHub](/platform/repositories#no-longer-on-github).
 
 To delete one repository's graph and history while the app stays installed, see [Remove or disconnect a repository](/platform/repositories#remove-or-disconnect-a-repository).
 

@@ -3,14 +3,45 @@ title: "GitHub integration: index repos and review PRs"
 sidebarTitle: "GitHub"
 icon: "/images/logos/github-light.svg"
 description: "Install the Graphify GitHub App to index your default branch on every push, sync repositories, and review pull requests. Edge cases and errors."
-keywords: ["graphify github app", "index on every push", "pull request reviews", "github install", "uninstall graphify github app", "disconnect github"]
+keywords: ["graphify github app", "index on every push", "pull request reviews", "github install", "uninstall graphify github app", "disconnect github", "github marketplace", "graphify github marketplace", "install graphify from github marketplace"]
 surface: "cloud"
 hideFooterPagination: true
 ---
 
+import { AddPill } from '/snippets/add-pill.jsx';
+
 Graphify connects to GitHub through the Graphify GitHub App. You choose which repositories the app can see. Graphify indexes each one from its default branch, keeps the graph current on every push, and reviews pull requests against it.
 
-## Connect repositories
+## Install from GitHub Marketplace
+
+<AddPill href="https://github.com/marketplace/graphify-labs" label="Install from GitHub Marketplace" logo="/images/logos/github-light.svg" logoDark="/images/logos/github-dark.svg" />
+
+Graphify is listed on GitHub Marketplace as the Graphify Labs GitHub App, on the Free plan. GitHub shows the permissions the app asks for before you approve. They are listed in [GitHub App permissions](/platform/support/security#github-app-permissions).
+
+<img src="/images/integrations/github/marketplace-listing-light.webp" alt="The Graphify Labs listing on GitHub Marketplace, with the Add button, the Free plan and the Install it for free button" width="1920" height="814" className="block h-auto w-full rounded-lg dark:hidden" />
+<img src="/images/integrations/github/marketplace-listing-dark.webp" alt="The Graphify Labs listing on GitHub Marketplace, with the Add button, the Free plan and the Install it for free button" width="1920" height="814" className="hidden h-auto w-full rounded-lg dark:block" />
+
+<Steps>
+  <Step title="Open the listing">
+    Open the [Graphify Labs listing](https://github.com/marketplace/graphify-labs) on GitHub Marketplace. You need permission to install apps on the account or organization. An organization may need an owner to approve the install first.
+  </Step>
+  <Step title="Install it for free">
+    Click **Install it for free**, then confirm the account or organization to install on.
+  </Step>
+  <Step title="Complete order">
+    Click **Complete order**.
+  </Step>
+  <Step title="Install & Authorize">
+    Choose **All repositories** or **Only select repositories**, then click **Install & Authorize**.
+  </Step>
+  <Step title="Return to Graphify">
+    GitHub sends you back to Graphify. If you are signed in, the repositories you chose are listed on **Repositories** and connect to your workspace on their own. There is no Claim step. Each one builds its first graph. When its status is **Indexed**, your agents can query it.
+  </Step>
+</Steps>
+
+If a repository does not appear, see [Claim an install from github.com](#claim-an-install-from-github-com).
+
+## Install from Graphify
 
 Sign in to Graphify, open **Repositories**, and click **Add GitHub repositories** to install the Graphify GitHub App on the repositories you choose. Each one is indexed from its default branch.
 
@@ -30,7 +61,7 @@ To add or remove repositories later, change the app's repository access on GitHu
 
 ## Claim an install from github.com
 
-If you installed the Graphify GitHub App from github.com instead of from Graphify, the install is not connected to a workspace yet. Graphify shows it on **Repositories** (and during onboarding) with a **Claim** button.
+A Marketplace install connects to your workspace on its own when you are signed in to Graphify. A repository may still not appear if you never finished signing up, an organization admin installed the app for someone else, or you closed the tab before GitHub sent you back. The install is then not connected to a workspace yet. Graphify shows it on **Repositories** (and during onboarding) with a **Claim** button.
 
 <Steps>
   <Step title="Find the pending install">

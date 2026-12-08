@@ -31,6 +31,12 @@ Graphify parses framework code as the language it's written in. A Django or Fast
 
 Files with an extension that isn't in the [file extensions](#file-extensions) list, such as Redscript `.reds` files, aren't parsed; Graphify skips them. If an unlisted extension holds code in a supported language, map it to that language in [`.graphifyrc`](/open-source/configuration/graphifyrc).
 
+## Python
+
+Graphify parses `.py` files with the tree-sitter Python grammar. It extracts classes, functions (including `async def` and nested functions), and methods. Each base class in a `class` statement is linked with an `inherits` edge, `import` and `from ... import` statements become import edges, and a decorator such as `@login_required` is linked to the class or function it decorates, except built-in decorators like `property` and `staticmethod`. A function with `@overload` stubs points at its implementation, the `def` that follows them.
+
+Calls to functions, to methods on the same class (`self.method()`), and to methods reached through `super()` or a module (`b.other()`) are linked. A call through an attribute, such as `self.manager.create()`, is linked when Graphify can tell the attribute's class from a typed assignment in a method, such as `self.manager = Manager()` or `self.manager: Manager = m`, or when the receiver is a typed parameter (`m: Manager`). When the attribute's class isn't known, as with an untyped constructor argument, the call isn't linked; add a type annotation. `.pyi` stub files and `.pyw` files are skipped because they have no supported extension; map them to Python in [`.graphifyrc`](/open-source/configuration/graphifyrc) to include them. A module loaded with `importlib.import_module()` doesn't get an import edge.
+
 ## Ruby
 
 Graphify parses `.rb` and `.rake` files with the tree-sitter Ruby grammar. It extracts classes, modules, methods, and singleton methods such as `def self.active`. Inheritance (`class User < ApplicationRecord`) and mixins (`include`, `extend`, or `prepend` of a constant) are linked when the parent or module is in the repository.
@@ -102,6 +108,8 @@ python -c "import graphify.detect as d; print(sorted(d.CODE_EXTENSIONS))"
 **Does Graphify support Kotlin?** Yes. Graphify parses `.kt` and `.kts` files and extracts classes, objects, functions, imports, and calls.
 
 **Does Graphify support Node.js?** Yes. Node.js code is JavaScript or TypeScript, and Graphify parses `.js`, `.mjs`, `.cjs`, `.ts`, `.mts` and `.cts` files. It also reads `package.json`, so each dependency becomes an `imports` edge from the manifest, and it resolves `tsconfig.json` path aliases, `package.json` subpath imports, and workspace packages from `pnpm-workspace.yaml` or the `workspaces` field when it links imports across files.
+
+**Does Graphify support Python?** Yes. Graphify parses `.py` files and extracts classes, functions, methods, inheritance, imports, and decorators. See [Python](#python) for attribute calls, `@overload`, and `.pyi` files.
 
 **Does Graphify support FastAPI and Django?** Yes. Both are Python, so routes, dependencies, models, views and admin classes become nodes you can query. See [Map a FastAPI or Django app](/cookbooks/fastapi-and-django) for real output and the framework wiring that is linked through files instead of direct edges.
 

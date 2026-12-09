@@ -14,7 +14,7 @@
   inset: -7px 0;
 }
 
-/* Sidebar anchors (Try Graphify, Blog, Community, Changelog): the icons
+/* Sidebar anchors (Playground, Blog, Community, Changelog): the icons
    are hosted SVG masks, which Mintlify paints in the link colour. Paint them
    the same quiet gray as page icons, darker on hover. */
 #navigation-items a.nav-anchor svg {

@@ -38,45 +38,14 @@ Other agents are on [Integrations](/integrations/overview).
 <Visibility for="humans">
 <div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
 
-<style>
-  {
-      /* Start free and Quickstart in this hero are Tailwind classes in index.mdx: filled bg-[#0e7a43], and an outline button, in the row mt-7 flex flex-wrap gap-3. This circle is CSS too. */
-      `
-      .gfy-hero-playground {
-        box-sizing: border-box;
-        display: inline-flex;
-        flex: 0 0 46px;
-        align-items: center;
-        justify-content: center;
-        align-self: center;
-        width: 46px;
-        height: 46px;
-        padding: 0;
-        color: #666666;
-        text-decoration: none !important;
-        border: 1.5px solid transparent !important;
-        border-radius: 999px;
-        background:
-          linear-gradient(#0c0c0c, #0c0c0c) padding-box,
-          conic-gradient(from 210deg, #9a9a9a, #f4efe6 40deg, #7ecfff 100deg, #e6c56a 160deg, #ffffff 210deg, #8a8a8a 270deg, #d0d4dc 320deg, #9a9a9a 360deg) border-box;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        transition: transform 150ms ease;
-      }
-      .gfy-hero-playground:hover { color: #7a7a7a; }
-      .gfy-hero-playground:active { transform: scale(0.96); }
-      .gfy-hero-playground:focus-visible {
-        outline: 2px solid #737373;
-        outline-offset: 4px;
-      }
-    `}
-</style>
-
 <section aria-labelledby="hero-title" className="not-prose mx-auto grid w-full max-w-6xl items-center gap-10 px-5 text-left text-[#171717] dark:text-[#ededed] md:px-8 gfy-hero-grid" style={{ paddingTop: "clamp(32px, 5vw, 64px)", paddingBottom: 32 }}>
   <div>
     <h1 id="hero-title" className="m-0 text-3xl font-semibold leading-[1.1] tracking-[-0.04em] md:text-5xl">Build with <span className="text-[#171717] dark:text-[#fafafa]">Graphify</span></h1>
     <p className="max-w-xl text-base leading-7 text-[#5c5c5c] dark:text-[#a3a3a3]" style={{ marginTop: 16, marginBottom: 0 }}>Graphify is shared codebase context for teams and coding agents. It maps your repositories into a knowledge graph your agents query, and reviews your pull requests with the same graph. Memory and the Wiki keep what your team knows next to the code.</p>
 
     <div className="mt-7 flex flex-wrap gap-3">
+      {/* Start free and Quickstart are Tailwind classes in this file: filled bg-[#0e7a43], and an outline button. The circle is CSS in components.css. */}
+
       <a href="https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=index&utm_content=hero-start-free" className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] bg-[#0e7a43] text-white hover:bg-[#0b6337] !border-b-0">Start free</a>
       <a href="/platform/quickstart" className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] text-[#262626] dark:text-[#d4d4d4] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d]">Quickstart</a>
 

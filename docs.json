@@ -1208,6 +1208,110 @@
     {
       "source": "/open-source/configuration/environment",
       "destination": "/open-source/configuration/environment-variables"
+    },
+    {
+      "source": "/open-source/platforms",
+      "destination": "/open-source/agents/overview"
+    },
+    {
+      "source": "/open-source/platforms/codebuddy",
+      "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/getting-started/install",
+      "destination": "/open-source/installation"
+    },
+    {
+      "source": "/open-source/reference/mcp",
+      "destination": "/open-source/features/mcp-tools"
+    },
+    {
+      "source": "/open-source/backends/ollama",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/open-source/features/backends",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/docs/providers",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/open-source/reference/configuration",
+      "destination": "/open-source/configuration/graphifyrc"
+    },
+    {
+      "source": "/open-source/reference/overview",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/open-source/features/benchmark",
+      "destination": "/open-source/features/token-benchmark"
+    },
+    {
+      "source": "/open-source/benchmarks",
+      "destination": "/open-source/features/token-benchmark"
+    },
+    {
+      "source": "/open-source/features/visualization",
+      "destination": "/open-source/features/exports"
+    },
+    {
+      "source": "/core-concepts/how-graphify-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/platform/support/faqs#still-stuck"
+    },
+    {
+      "source": "/always-on",
+      "destination": "/open-source/vibe-coding"
+    },
+    {
+      "source": "/docs/documents",
+      "destination": "/open-source/features/documents-and-media"
+    },
+    {
+      "source": "/open-source/inputs",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/open-source/features/inputs",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/reference/graph-json",
+      "destination": "/concepts/outputs"
+    },
+    {
+      "source": "/open-source/features/graph-json",
+      "destination": "/concepts/outputs"
+    },
+    {
+      "source": "/cli/mcp",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/platform/hermes",
+      "destination": "/integrations/hermes"
+    },
+    {
+      "source": "/open-source/integrations/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/open-source/features/graphifyignore",
+      "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/open-source/mcp-server-quickstart",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/your-first-knowledge-graph",
+      "destination": "/open-source/quickstart"
     }
   ]
 }

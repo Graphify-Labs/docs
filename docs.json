@@ -432,8 +432,8 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Try Graphify",
-          "href": "https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=sidebar",
+          "anchor": "Playground",
+          "href": "https://graphify.com/playground?utm_source=docs&utm_medium=link&utm_campaign=sidebar",
           "icon": "https://d3gk2c5xim1je2.cloudfront.net/fontawesome/v7.2.0/solid/play.svg"
         },
         {

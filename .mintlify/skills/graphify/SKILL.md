@@ -80,7 +80,7 @@ For offline or on-machine use only:
 - Build a graph: type `/graphify .` in the agent chat, not in a shell.
 - Docs: [Graphify CLI quickstart](https://docs.graphify.com/open-source/quickstart.md).
 
-The open-source Graphify CLI supports 40 languages. Hosted Graphify lists 63 grammars.
+The open-source Graphify CLI supports 40 languages. Hosted Graphify lists 68 grammars.
 
 ## Rules
 

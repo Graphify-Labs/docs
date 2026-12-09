@@ -24,7 +24,7 @@ export const graphifyAgents = () => [
     setup: {
       sub: "Run in terminal",
       line: "Install the Graphify plugin, or run the command below for a direct MCP connection.",
-      button: { label: "Add to Claude", href: "https://claude.ai/plugins/id/34a40756-92fa-476b-bab7-82463c88c010%40anthropic-plugin-directory", icon: "/images/logos/claude-code.svg" },
+      button: { label: "Add to Claude", href: "https://claude.ai/customize/plugins/id/34a40756-92fa-476b-bab7-82463c88c010%40anthropic-plugin-directory", icon: "/images/logos/claude-code.svg" },
       shell: true,
       hint: "Then enter `/mcp` in Claude Code, select **graphify** and choose **Authenticate**.",
     },

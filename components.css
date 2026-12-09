@@ -96,12 +96,12 @@
 .gfy-hero-playground {
   box-sizing: border-box;
   display: inline-flex;
-  flex: 0 0 46px;
+  flex: 0 0 40px;
   align-items: center;
   justify-content: center;
   align-self: center;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   color: #666666;
   cursor: pointer;
@@ -111,7 +111,7 @@
   background:
     linear-gradient(#0c0c0c, #0c0c0c) padding-box,
     conic-gradient(from 210deg, #9a9a9a, #f4efe6 40deg, #7ecfff 100deg, #e6c56a 160deg, #ffffff 210deg, #8a8a8a 270deg, #d0d4dc 320deg, #9a9a9a 360deg) border-box;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition: transform 150ms ease;
 }
 .gfy-hero-playground:hover { color: #7a7a7a; }
@@ -120,7 +120,15 @@
   outline: 2px solid #737373;
   outline-offset: 4px;
 }
-:is(.dark) .gfy-hero-playground:focus-visible { outline-color: #a3a3a3; }
+html.dark .gfy-hero-playground {
+  color: #3f3f3f;
+  background:
+    linear-gradient(#f4f4f5, #f4f4f5) padding-box,
+    conic-gradient(from 210deg, #c8c8c8, #ffffff 40deg, #7ecfff 100deg, #e6c56a 160deg, #f7f7f7 210deg, #b0b0b0 270deg, #e8e8e8 320deg, #c8c8c8 360deg) border-box;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+html.dark .gfy-hero-playground:hover { color: #171717; }
+html.dark .gfy-hero-playground:focus-visible { outline-color: #a3a3a3; }
 
 /* Home hero snippet: custom tablist, wrapped code, copy button */
 .gfy-snippet { border: 1px solid #e5e5e5; border-radius: 12px; background: #ffffff; overflow: hidden; }

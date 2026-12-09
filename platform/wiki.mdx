@@ -168,6 +168,10 @@ A synced [Google Drive](/platform/connectors) folder gets a wiki too, built from
 | **Google Drive needs reconnecting** | Select **Reconnect Google Drive**, then sync the folder. |
 | **This is a large graph. The wiki only covers its largest areas.** | Expected for very large repositories. Some cross-links may not resolve. |
 
+<Note>
+  If you see **Repository indexing failed**, see [Indexing failed or stuck](/platform/support/troubleshooting#indexing-failed-or-stuck). If the graph is empty, see [No graph built](/platform/support/build-errors#no-graph-built) or [Nothing to index](/platform/support/build-errors#nothing-to-index).
+</Note>
+
 <AccordionGroup>
   <Accordion title="How current is the wiki?">
     The wiki refreshes on your plan's cadence, not necessarily on every build. On the Free plan, the first index writes the wiki, then it refreshes at most once every 7 days. On Pro and Teams, it refreshes at most once per day, after 00:00 UTC. A reindex in between still refreshes the graph. When a refresh is held back, **Next refresh** appears under **Last indexed**. Check **Wiki updated** under the page title, **Last indexed** in the sidebar (it links to the commit on GitHub), or **Up to date with** at the bottom of the **Overview**. Plan limits are on [Plans and pricing](/platform/support/pricing).

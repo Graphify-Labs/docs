@@ -55,6 +55,15 @@ Pull request reviews are on for a connected repository until someone turns them 
   What each screen in the app is for.
 </Card>
 
+## What each path covers
+
+| Where | Account | What you can do | What it does not do |
+| --- | --- | --- | --- |
+| [Playground](https://graphify.com/playground?utm_source=docs&utm_medium=link&utm_campaign=platform-overview) | No account | **Wiki**, **Graph**, and **How it ships** for a repository in the list | The impact of a change, a combined graph, **Explain this code**, **Reviews**, **Memory**, or **Ask the wiki** |
+| [Console](/platform/console) | A Graphify account | Your own repositories in the Graphify app: graphs, the Wiki, reviews, and Memory | The public Playground. It is not a screen in the sidebar |
+| [Hosted MCP](/platform/graphify-mcp) | A Graphify account. OAuth in the browser, no API key | Find symbols, follow callers, check impact, recall team Memory, and read review status at `https://api.graphify.com/mcp` | An on-machine graph. Nothing runs on your machine |
+| [Graphify CLI](/open-source/quickstart) | No account | Run `graphify` on your machine, from the `graphifyy` package. The graph stays in the project | The hosted Wiki, shared Memory, and automatic pull request reviews |
+
 ## Common tasks
 
 - [Trace who calls this](/open-source/features/trace): callers of a symbol, and what a change can reach.

@@ -83,11 +83,44 @@
   color: #ededed;
 }
 
-/* Home hero: two columns on wide screens */
+/* Home hero: two columns on wide screens.
+   Start free and Quickstart are Tailwind classes in index.mdx
+   (filled bg-[#0e7a43], and an outline button) in the row
+   `mt-7 flex flex-wrap gap-3`. They are CSS, not a shader.
+   The circle is the third control in that row. */
 @media (min-width: 1024px) {
   .gfy-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .gfy-agent-grid { grid-template-columns: minmax(220px, 0.62fr) minmax(0, 1.38fr); align-items: center; }
 }
+
+.gfy-hero-playground {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: #666666;
+  cursor: pointer;
+  text-decoration: none !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 999px;
+  background:
+    linear-gradient(#0c0c0c, #0c0c0c) padding-box,
+    conic-gradient(from 210deg, #9a9a9a, #f4efe6 40deg, #7ecfff 100deg, #e6c56a 160deg, #ffffff 210deg, #8a8a8a 270deg, #d0d4dc 320deg, #9a9a9a 360deg) border-box;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 150ms ease;
+}
+.gfy-hero-playground:hover { color: #7a7a7a; }
+.gfy-hero-playground:active { transform: scale(0.96); }
+.gfy-hero-playground:focus-visible {
+  outline: 2px solid #737373;
+  outline-offset: 4px;
+}
+:is(.dark) .gfy-hero-playground:focus-visible { outline-color: #a3a3a3; }
 
 /* Home hero snippet: custom tablist, wrapped code, copy button */
 .gfy-snippet { border: 1px solid #e5e5e5; border-radius: 12px; background: #ffffff; overflow: hidden; }

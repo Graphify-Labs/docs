@@ -20,16 +20,16 @@ Follow `CONTRIBUTING.md` at the repository root. It is the source of truth; this
 
 - **Graphify** is the hosted product. Never write "Graphify Cloud" or "Graphify Console". Say "hosted Graphify" only where you contrast it with Graphify CLI.
 - **Graphify CLI** is the open-source `graphifyy` package (two y's). Use "Graphify CLI" in headings, nav, tab labels, setup steps and comparison tables, and "open-source Graphify" in running text. The command is `graphify`.
-- **Console** is the web UI at app.graphify.com. Don't call it the dashboard, Graphify app, or Platform.
+- **Graphify** is also what we call the web app at app.graphify.com. Say "the Graphify app" when you need to point at the UI. Don't call it the console, dashboard, or Platform. The open-source repo is Graphify CLI.
 - **Workspace** is personal or team.
 - **Graphify GitHub App** is the GitHub integration.
 
 ## Style
 
 - Active voice, second person, one idea per sentence, sentence-case headings.
-- Bold UI labels exactly as the console shows them. Code-format commands, paths, and file names.
+- Bold UI labels exactly as the app shows them. Code-format commands, paths, and file names.
 
 ## Accuracy and screenshots
 
-- Verify product behaviour against source (the graphify repo for Graphify CLI, the console source for Graphify, graphify.com/pricing for plans). Don't invent commands, flags, or limits.
+- Verify product behaviour against source (the graphify repo for Graphify CLI, the Graphify app source, graphify.com/pricing for plans). Don't invent commands, flags, or limits.
 - Screenshots: use the open-source Graphify-Labs/graphify repo, never personal repo names. Reuse `images/console/` first. No inline base64 images.

@@ -7,6 +7,7 @@ These instructions apply to every docs update the agent drafts for Graphify. Eve
 - **Graphify** is the hosted product (graphify.com, app.graphify.com). Write "hosted Graphify" only where you contrast it with Graphify CLI.
 - **Graphify CLI** is the open-source `graphifyy` package (two y's). The command is `graphify`. Use "Graphify CLI" in headings, nav, tab labels and setup steps, and "open-source Graphify" in running text.
 - Hosted setup uses the MCP server at `https://api.graphify.com/mcp` (OAuth, no API key). Recommend it by default. Recommend Graphify CLI only for offline or on-machine setups.
+- The web app at app.graphify.com is Graphify ("the Graphify app" when pointing at the UI), never "console" or "dashboard". The open-source repo is Graphify CLI.
 - Keep existing page titles as they are, including "Console tour".
 - Never link graphify.net. The real sites are graphify.com, app.graphify.com and docs.graphify.com.
 

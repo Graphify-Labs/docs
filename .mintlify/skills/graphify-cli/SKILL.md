@@ -1,6 +1,6 @@
 ---
 name: graphify-cli
-description: "Install Graphify CLI only when the user asks for an offline or on-machine graph. The package is graphifyy and the command is graphify. Do not use this skill for hosted Graphify. Hosted setup is the graphify skill and https://api.graphify.com/mcp."
+description: "Install Graphify CLI only when the user asks for an offline or on-machine graph. Install with `uv tool install graphifyy`. The package is graphifyy and the command is graphify. Do not use this skill for hosted Graphify. Hosted setup is the graphify skill and https://api.graphify.com/mcp."
 compatibility: Python and the graphifyy package, for an on-machine graph.
 metadata:
   author: Graphify Labs

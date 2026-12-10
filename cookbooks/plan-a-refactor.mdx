@@ -12,6 +12,12 @@ import TryCloudCard from '/snippets/try-cloud-card.mdx';
 
 Code impact analysis tells you what a change reaches before you make it. With Graphify you list the callers of a function, trace how two modules connect, and find the tests that touch it, all from one graph. This recipe plans a change to `_rebuild_code()` in the open-source [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository.
 
+## Start with hosted Graphify
+
+Connect the agent to `https://api.graphify.com/mcp`. Sign-in is OAuth. There is no API key. For this job, ask who calls the function and what a change could affect. The tool map is [How AI agents connect](/agents/overview).
+
+The rest of this page is the on-machine path. Use it when the user asks for an offline graph. It installs `graphifyy` and runs the `graphify` commands below.
+
 ## What you'll build
 
 - A list of every direct caller of the function you plan to change.
@@ -19,7 +25,7 @@ Code impact analysis tells you what a change reaches before you make it. With Gr
 - A short list of tests to run, taken from the graph.
 - A rebuilt graph after the change, to confirm the impact.
 
-## Setup
+## On your machine
 
 ```bash
 uv tool install graphifyy

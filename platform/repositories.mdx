@@ -2,7 +2,7 @@
 title: "Repository indexing and sync: builds and reindex"
 sidebarTitle: "Repositories and builds"
 description: "How Graphify indexes and syncs GitHub and GitLab repositories: build states, reindex rules, the push allowance, and indexing error codes."
-keywords: ["codebase indexing", "repository sync", "reindex repository", "code graph indexing", "indexing failed", "remove repository", "disconnect repository", "delete repository", "stop indexing a repository", "pause indexing", "uninstall graphify github app"]
+keywords: ["codebase indexing", "repository sync", "reindex repository", "code graph indexing", "indexing failed", "remove repository", "disconnect repository", "delete repository", "stop indexing a repository", "pause indexing", "uninstall graphify github app", "indexing branch", "choose branch to index", "index staging branch"]
 surface: "cloud"
 hideFooterPagination: true
 icon: "folder-git"
@@ -42,6 +42,7 @@ Open a repository's **…** options menu. Controls depend on the provider and yo
 | **Stale docs** | On | Lists docs that mention code a PR changed (advisory, never blocks). |
 | **Fail on confirmed P0/P1** | Off | Fails the **Graphify** check on GitHub when a review confirms a P0 or P1 bug the pull request introduced. See [Repository review settings](/platform/reviews#repository-review-settings). |
 | **Indexing** | — | Pauses or enables indexing. Separate from review and verification toggles. |
+| **Branch: `<name>`** | Default branch | Opens a picker to choose which branch Graphify indexes. GitHub repositories only. Available on Pro, Teams, and Enterprise. See [Choose which branch to index](#choose-which-branch-to-index). |
 
 Do not use the indexing toggle as a substitute for review configuration.
 
@@ -81,13 +82,39 @@ If you transfer a repository to a new owner and Graphify remains installed on th
 
 ## When a repository is indexed
 
-A push to the repository's default branch starts an index of that commit. On GitHub and GitLab, the default branch is the branch the provider marks as default, often `main`.
+A push to the branch a repository indexes starts an index of that commit. By default, that is the repository's default branch. On GitHub and GitLab, the default branch is the branch the provider marks as default, often `main`. On Pro, Teams, and Enterprise, you can choose a different branch for a GitHub repository. See [Choose which branch to index](#choose-which-branch-to-index).
 
-A push to any other branch does not update the graph. Branches named `dev` or `uat` are not indexed unless one of them is the default branch. Nothing from a pull request's branch is saved as an index. Graphify keeps one graph per repository, and that graph is the default branch. A review analyzes the full pull request, from where it branched to its latest commit. It uses that graph to understand how the changes affect the surrounding code. See [Pull request reviews](/platform/reviews).
+A push to any other branch does not update the graph. Branches named `dev` or `uat` are not indexed unless one of them is the default branch or the branch you chose. Nothing from a pull request's branch is saved as an index. Graphify keeps one graph per repository, built from the one branch it indexes. A review analyzes the full pull request, from where it branched to its latest commit. It uses that graph to understand how the changes affect the surrounding code. See [Pull request reviews](/platform/reviews).
 
-There is no setting to index every branch, or to index on every pull request. To index a different line of development, make that branch the default branch on GitHub or GitLab. **Retry** on a failed build indexes the current head of the default branch.
+There is no setting to index every branch at once, or to index on every pull request. On the Free plan and on GitLab, make that branch the default branch on your code host to index a different line of development. **Retry** on a failed build indexes the current head of the branch the repository indexes.
 
-One index of a repository runs at a time. A later push to the default branch waits, or joins the build already queued. Hosted plans can also limit how many push-triggered indexes a repository finishes in a UTC day. A manual reindex does not use that allowance. The allowances are on [plans and pricing](/platform/support/pricing). The repository row can show **Out of date** when the newest default-branch commit is not the commit the graph is serving, and no build for that commit is running.
+One index of a repository runs at a time. A later push to the branch the repository indexes waits, or joins the build already queued. Hosted plans can also limit how many push-triggered indexes a repository finishes in a UTC day. A manual reindex does not use that allowance. The allowances are on [plans and pricing](/platform/support/pricing). The repository row can show **Out of date** when the newest commit on the branch the repository indexes is not the commit the graph is serving, and no build for that commit is running.
+
+## Choose which branch to index
+
+Graphify indexes one branch per repository. By default, that is the repository's default branch. On Pro, Teams, and Enterprise, you can pick another branch for a GitHub repository, such as `staging`. Graphify then builds the graph from that branch, and every push to it rebuilds the graph. Pushes to other branches, including the default branch, don't change the graph. The current graph stays available until the new branch's first build is ready.
+
+<Steps>
+  <Step title="Open Repositories in Graphify">
+    Go to [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-repositories) and open **Repositories**.
+  </Step>
+  <Step title="Open the repository menu">
+    Open the **…** options menu on the repository you want, and choose **Branch: `main`**. The item shows the branch the repository indexes now.
+  </Step>
+  <Step title="Pick a branch">
+    In the **Indexed branch** dialog, pick **staging**, or any other branch, from the list. Use **Find a branch** to search.
+  </Step>
+  <Step title="Index the branch">
+    Click **Index staging**. Graphify saves the choice and starts a build of that branch.
+  </Step>
+</Steps>
+
+- **Plans.** Pro, Teams, and Enterprise can choose a branch. On Free, **Branch: `main`** is shown but disabled, with a hint to upgrade.
+- **GitHub only.** GitLab projects and Google Drive folders don't offer the choice.
+- **Roles.** Owners, admins, and members can change the branch. Members with the Billing role don't see the item.
+- **One branch per repository.** Choosing a branch replaces the indexed branch. It doesn't add a second graph. [Enterprise can index more than one branch](/enterprise/repositories#index-more-than-one-branch), each with its own graph.
+- **Back to the default.** Pick the default branch in the list to follow it again, including later renames.
+- **Where it shows.** A chosen branch appears next to the owner in the repository row.
 
 ## Follow a build
 
@@ -105,7 +132,7 @@ The first completed index makes code context available in [Graphs](/platform/gra
 | --- | --- |
 | `queued` | Waiting for a worker. A later push joins this build. |
 | `provisioning` | Graphify is preparing the indexing environment. |
-| `indexing` | The default-branch commit is being parsed into the graph. |
+| `indexing` | The commit from the branch the repository indexes is being parsed into the graph. |
 | `promoting` | The new graph is replacing the one being served. |
 | `ready` | The graph for this commit is live. |
 | `failed` | The build stopped. The previous graph keeps serving. Use **Retry**. |
@@ -113,21 +140,21 @@ The first completed index makes code context available in [Graphs](/platform/gra
 
 ## Sync and reindex
 
-**Sync with GitHub** refreshes the list of repositories your GitHub connection can see. It is in the **…** menu next to **Add GitHub repositories** on **Repositories**. **Reindex** rebuilds one repository's graph from its default-branch head. You need permission to manage repositories in the workspace.
+**Sync with GitHub** refreshes the list of repositories your GitHub connection can see. It is in the **…** menu next to **Add GitHub repositories** on **Repositories**. **Reindex** rebuilds one repository's graph from the latest commit on the branch it indexes. You need permission to manage repositories in the workspace.
 
 On **Repositories**, open the repository's **Options**. An indexed, enabled repository that is not **No longer on GitHub** has **Reindex now**. A failed repository has **Retry indexing**. Neither item appears while the repository is paused, queued, or building, or when it is too large for the plan. Both are disabled while the workspace is paused.
 
-**Reindex now** asks you to confirm first, in a dialog named for the repository, such as **Reindex graphify now?** Graphify rebuilds the graph from the latest commit on the default branch, even if nothing changed, and keeps serving the current graph until the new build is ready. A rebuild counts toward your plan's build limits. Select **Reindex now** to start it, or **Cancel**.
+**Reindex now** asks you to confirm first, in a dialog named for the repository, such as **Reindex graphify now?** Graphify rebuilds the graph from the latest commit on the branch the repository indexes, even if nothing changed, and keeps serving the current graph until the new build is ready. A rebuild counts toward your plan's build limits. Select **Reindex now** to start it, or **Cancel**.
 
 A repository rebuilt very recently can't be rebuilt again right away. Its graph already covers the latest commit, so **Reindex now** is greyed out and shows **Available again in** with the wait time.
 
 On **Indexing**, filter to one indexed repository to get the same **Reindex now** button, with the same confirmation and wait. Members with the Billing role don't see **Reindex now**.
 
-These events never start an index: a push to a non-default branch, a branch deletion, and any push to a repository whose indexing is off.
+These events never start an index: a push to a branch other than the one the repository indexes, a branch deletion, and any push to a repository whose indexing is off.
 
 ### When a rebuild is skipped
 
-If the graph already covers the latest default-branch commit, Graphify tells you the rebuild was skipped instead of quietly returning the previous build. Typical messages:
+If the graph already covers the latest commit on the branch the repository indexes, Graphify tells you the rebuild was skipped instead of quietly returning the previous build. Typical messages:
 
 - Enabling indexing when the graph is already current: the repository is on, and nothing was re-indexed.
 - **Reindex** soon after a successful rebuild of the same commit: `index_rebuild_debounced` (409), with when you can try again. The graph already reflects that commit.

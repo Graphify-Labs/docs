@@ -119,7 +119,7 @@ To delete one repository's graph and history while the app stays installed, see 
 
 ## What the app does
 
-- **Indexing.** A push to the default branch starts an index of that commit. Other branches do not change the graph. See [Repositories and builds](/platform/repositories).
+- **Indexing.** A push to the default branch starts an index of that commit. Other branches do not change the graph, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, or Enterprise. See [Repositories and builds](/platform/repositories).
 - **Pull request reviews.** A review runs when a pull request is opened, reopened, or marked ready for review. New commits do not start a new review on their own. A repository owner, member, or collaborator comments `@graphify review` to run one. Each review analyzes the full pull request, from where it branched to its latest commit. See [Pull request reviews](/platform/reviews).
 - **Formal verification.** Runs on each push to a pull request, separately from reviews. See [Formal verification](/platform/verification).
 - **Feedback.** Reply `@graphify wrong <finding>`, `@graphify good <finding>`, or `@graphify suppress <rule>` to tune later reviews. See [Learning](/platform/learning).
@@ -132,7 +132,7 @@ Graphify caught 71% of real bugs on 50 real pull requests, against 56% for the t
 
 ## Edge cases
 
-- Pushes to other branches and branch deletions are ignored.
+- Pushes to branches other than the one the repository indexes, and branch deletions, are ignored.
 - A repository with indexing turned off ignores pushes.
 - If you uninstall the app or remove a repository from it, reindex returns `409 provider_disconnected`. Reinstall the app, or remove the repository from Graphify.
 

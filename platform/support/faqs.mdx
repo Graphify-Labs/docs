@@ -37,7 +37,7 @@ Yes. Graphify indexes `.kt` and `.kts` files and extracts classes, objects, func
 No. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing) for trials and what each plan includes.
 </Accordion>
 <Accordion title="Which branch does Graphify index?">
-On hosted Graphify, the default branch. A push to another branch, or a pull request, does not change the repository graph. Pull requests get their own review against that graph. [Enterprise can index multiple branches](/enterprise/repositories#index-more-than-one-branch), each with its own graph.
+On hosted Graphify, the default branch, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) for a GitHub repository on Pro, Teams, or Enterprise. A push to any other branch, or a pull request, does not change the repository graph. Pull requests get their own review against that graph. [Enterprise can index multiple branches](/enterprise/repositories#index-more-than-one-branch), each with its own graph.
 </Accordion>
 <Accordion title="How does Graphify compare to codebase-memory-mcp?">
 A comparison of Graphify and codebase-memory-mcp is on the [Graphify vs codebase-memory-mcp](https://graphify.com/vs/codebase-memory-mcp?utm_source=docs&utm_medium=link&utm_campaign=platform-support-faqs) page.
@@ -64,10 +64,10 @@ See [Repositories and builds](/platform/repositories).
 Open **Repositories**, open the repository's **…** options menu, and select **Remove repository**. Owners and admins can do this, and you confirm by typing the repository's full name. It permanently deletes the repository's graph and history. To keep them and only stop Graphify working on it, turn off **Indexing** and **PR reviews** instead. To remove every repository connected through a GitHub installation or GitLab in one step, see [Disconnect or uninstall the GitHub App](/integrations/github#disconnect-or-uninstall-the-github-app) and [Disconnect GitLab](/integrations/gitlab#disconnect-gitlab).
 </Accordion>
 <Accordion title="A build failed. How do I retry it?">
-Open **Indexing**, filter to the repository, and choose **Retry** on the latest failed build. On **Repositories**, a failed repository's **Options** also offer **Retry indexing**. Both index the current head of the default branch, not the commit that failed. An indexed, enabled repository that is still on GitHub offers **Reindex now** in the same menu, which rebuilds the graph from that current head.
+Open **Indexing**, filter to the repository, and choose **Retry** on the latest failed build. On **Repositories**, a failed repository's **Options** also offer **Retry indexing**. Both index the current head of the branch the repository indexes, not the commit that failed. An indexed, enabled repository that is still on GitHub offers **Reindex now** in the same menu, which rebuilds the graph from that current head.
 </Accordion>
 <Accordion title="An answer misses code I can see locally">
-Hosted Graphify indexes the default branch. Push the code there and wait for **Indexed**. Uncommitted work and other branches are not in the graph. On Enterprise, other work branches can be indexed too. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
+Hosted Graphify indexes the default branch, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index). Push the code to the indexed branch and wait for **Indexed**. Uncommitted work and other branches are not in the graph. On Enterprise, other work branches can be indexed too. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
 </Accordion>
 </AccordionGroup>
 

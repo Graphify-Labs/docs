@@ -32,7 +32,7 @@ You'll need a Graphify account, a repository on GitHub or GitLab that you can co
     Open [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-migrate-from-cody) and sign in with Google, GitHub, GitLab, or email.
   </Step>
   <Step title="Connect and index repositories">
-    Add the repositories you want Graphify to read, switch on **Indexing**, and wait until the status is **Indexed**. Graphify indexes the latest commit on the default branch. After that, a push to the default branch updates the graph. Pushes to other branches don't.
+    Add the repositories you want Graphify to read, switch on **Indexing**, and wait until the status is **Indexed**. Graphify indexes the latest commit on the default branch. After that, a push to the default branch updates the graph. Pushes to other branches don't, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, or Enterprise.
 
     The full walkthrough is in the [Quickstart](/platform/quickstart). For GitHub and GitLab details, build states, and retries, see [What updates the graph](/platform/quickstart#what-updates-the-graph) and [Repositories and builds](/platform/repositories).
   </Step>
@@ -95,7 +95,7 @@ If you want more context before you move, read [Sourcegraph Cody alternatives fo
     Run the test prompts and fix a missing workspace or repository.
   </Card>
   <Card title="Keep the graph fresh" icon="refresh-cw" href="/concepts/keep-the-graph-fresh">
-    A push to the default branch updates the graph. Pushes to other branches don't.
+    A push to the default branch updates the graph. Pushes to other branches don't, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, or Enterprise.
   </Card>
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
     Get reviews that read the graph, not only the diff.

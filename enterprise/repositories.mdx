@@ -64,13 +64,13 @@ Agents can query the graph for a specific branch over MCP, so the context they r
 - **Reviews and impact analysis use the branch's actual code.** Callers, routes, and contracts are traced on the branch the pull request targets.
 - **Onboarding is faster on long-lived branches.** New engineers can ask how a service works on `dev` or `release`, not only on `main`.
 
-Hosted Graphify indexes the default branch only.
+Hosted Graphify keeps one graph per repository, built from the default branch or from a branch you [choose to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, and Enterprise.
 
 ## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="Can Graphify index more than the default branch?">
-    Yes, on Enterprise. Work branches such as `dev`, `staging`, `release`, and QA or hotfix branches are each indexed with their own graph. Agents can query the graph for a specific branch over MCP. Hosted Graphify indexes the default branch only.
+    Yes, on Enterprise. Work branches such as `dev`, `staging`, `release`, and QA or hotfix branches are each indexed with their own graph. Agents can query the graph for a specific branch over MCP. Hosted Graphify keeps one graph per repository, built from the default branch or from a branch you [choose to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, and Enterprise.
   </Accordion>
   <Accordion title="Which branch does a pull request review use?">
     A pull request is reviewed against a graph of the pull request head, seeded from its base branch. On Enterprise, a new commit on the pull request starts another review.

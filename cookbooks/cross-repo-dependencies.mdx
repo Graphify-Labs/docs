@@ -201,7 +201,7 @@ Now a teammate who asks "rename `total_cents`" gets the cross-repo list first, w
 
 **No cross-repo connections appear.** A node only shows a **Cross-repo** list when it has edges to another repository. The repositories may only talk over the network, for example through HTTP calls built from strings or a message queue, with no shared import. Graphify reads structure from code. A URL assembled at runtime isn't a static link. Add the shared client or schema package to the combined graph, since that's where the link usually lives.
 
-**Recent changes are missing.** A member repository's newest default-branch commit isn't indexed yet, and its row in **Repositories** shows **Out of date**. Pushes to other branches don't update the graph. Wait for the index to finish, or select **Reindex** on that repository.
+**Recent changes are missing.** A member repository's newest default-branch commit isn't indexed yet, and its row in **Repositories** shows **Out of date**. Pushes to other branches don't update the graph, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, or Enterprise. Wait for the index to finish, or select **Reindex** on that repository.
 
 **The build failed.** Select **Retry build**. If the Console shows a limit message, check **Billing**.
 

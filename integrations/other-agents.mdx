@@ -3,7 +3,7 @@ title: "Graphify for other MCP clients"
 sidebarTitle: "Other MCP clients"
 icon: "/images/logos/mcp-light.svg"
 description: "Connect any MCP client to Graphify over Streamable HTTP, then sign in. No API key."
-keywords: ["other mcp clients", "windsurf cline zed", "streamable http mcp", "graphify install platform", "pi coding agent", "pi guard", "oh my pi", "omp", "antigravity", "google antigravity", "opencode", "open code", "open cod", "openc", "opencode mcp", "how to use graphify with opencode", "anti", "antigr", "antigra", "antigrav", "anty", "antigravity install", "opencod", "graphify install opencode", "cline", "cline mcp", "zed", "zed mcp", "kilo", "kilo code", "kilo code mcp", "kimi", "kimi code", "windsurf", "windsurf mcp", "how to use graphify with windsurf", "winds", "windsur", "devin desktop", "devin local", "cascade mcp", "mcp_config.json"]
+keywords: ["other mcp clients", "windsurf cline zed", "streamable http mcp", "graphify install platform", "pi coding agent", "pi guard", "oh my pi", "omp", "antigravity", "google antigravity", "opencode", "open code", "open cod", "openc", "opencode mcp", "how to use graphify with opencode", "anti", "antigr", "antigra", "antigrav", "anty", "antigravity install", "opencod", "graphify install opencode", "cline", "cline mcp", "zed", "zed mcp", "kilo", "kilo code", "kilo code mcp", "kimi", "kimi code", "windsurf", "windsurf mcp", "how to use graphify with windsurf", "winds", "windsur", "devin desktop", "devin local", "devin cloud", "devin mcp marketplace", "cascade mcp", "mcp_config.json"]
 surface: "cloud"
 hideFooterPagination: true
 ---
@@ -89,6 +89,21 @@ In Zed, open Settings, then AI, then MCP Servers, and choose Add Remote Server. 
 ```
 
 With no `Authorization` header set, Zed prompts you to sign in with the standard MCP OAuth flow. For a local graph, run the [Graphify CLI MCP server](/open-source/mcp-server).
+
+## How do I use Graphify with Devin (cloud)?
+
+Devin in the browser adds Graphify as a custom MCP server. The Graphify app also has a **Devin** card under **Connectors**, then **Agents (MCP)**.
+
+1. In Devin, open **Customize**, then **MCPs**.
+2. Select **+**, then **New MCP**.
+3. Name it `Graphify` and choose the **HTTP** transport.
+4. Paste `https://api.graphify.com/mcp` as the server URL.
+5. For authentication, choose **OAuth** (or leave it on **Automatic**, which detects OAuth), then select **Add**.
+6. Select **Connect** and finish the Graphify sign-in that Devin opens.
+
+There is nothing else to paste. Graphify supports dynamic client registration, so Devin registers itself and you don't need a client ID or secret. If you set **Access** to **Personal**, each member of your Devin organization signs in with their own Graphify account.
+
+Devin Desktop, Devin Local and Devin CLI are covered in the next section.
 
 ## How do I use Graphify with Windsurf?
 

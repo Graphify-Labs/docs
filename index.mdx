@@ -27,9 +27,9 @@ import { HeroInstall } from '/snippets/hero-install.jsx';
 
 Connect a coding agent to the hosted MCP server at `https://api.graphify.com/mcp`. Sign-in is OAuth. There is no API key.
 
-- Claude Code: `claude mcp add --transport http graphify https://api.graphify.com/mcp`
+- Claude Code: `claude mcp add --transport http --scope user graphify https://api.graphify.com/mcp`
 - Cursor: `/add-plugin graphify`
-- Codex: `codex mcp add graphify --url https://api.graphify.com/mcp && codex mcp login graphify`
+- Codex: `codex plugin marketplace add Graphify-Labs/graphify-codex-plugin`, then `codex plugin add graphify@graphify`, then `codex mcp login graphify`. Use `codex mcp add` only when the user wants the server in their own config, or uses the Codex IDE extension.
 
 Other agents are on [Integrations](/integrations/overview).
 

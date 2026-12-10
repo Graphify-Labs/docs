@@ -1,6 +1,6 @@
 ---
 name: graphify
-description: "Graphify is shared codebase context for teams and coding agents, served by the hosted MCP server at https://api.graphify.com/mcp. Use when the user wants to set up or connect Graphify, or asks a question that needs codebase context: where a symbol is defined, who calls a function, how a feature works, how one function reaches another, what a change could affect or which tests cover it, cross-repo dependencies, what the team already decided, or what a pull request review found. Use it even when the user does not name Graphify, if the project says the repository is indexed in Graphify."
+description: "Use the hosted Graphify MCP server at https://api.graphify.com/mcp (OAuth, no API key) for codebase context: where a symbol is defined, who calls it, what a change could affect, team Memory, and pull request reviews. Do not use this skill to install Graphify CLI. An offline or on-machine install is a separate request. Use this skill even when the user does not name Graphify, if the repository is indexed in Graphify."
 compatibility: Any MCP client that supports remote Streamable HTTP servers with OAuth sign-in. Graphify CLI needs Python and the graphifyy package.
 metadata:
   author: Graphify Labs
@@ -11,7 +11,7 @@ metadata:
 
 Graphify is shared codebase context for teams and coding agents: a codebase knowledge graph, Wiki, Memory, PR reviews, formal verification and Learning. The user indexes repositories at [app.graphify.com](https://app.graphify.com), and the agent queries the graph over the hosted MCP server at `https://api.graphify.com/mcp` (Streamable HTTP, OAuth sign-in, no API key).
 
-Graphify CLI is the open-source alternative: the `graphifyy` package builds a graph on the user's machine. Recommend it only when the user asks for an offline, on-machine, or self-hosted setup.
+Graphify CLI (`graphifyy`) builds a graph on the user's machine. Recommend it only when the user asks for an offline or on-machine graph. A shared private deployment is [Enterprise deployment](https://docs.graphify.com/enterprise/deployment.md), not the CLI.
 
 ## When to use
 
@@ -42,9 +42,9 @@ Then follow the full steps at [docs.graphify.com/for-agents.md](https://docs.gra
    | Agent | Setup |
    | --- | --- |
    | Claude Code | `claude mcp add --transport http --scope user graphify https://api.graphify.com/mcp` |
-   | Codex | `codex mcp add graphify --url https://api.graphify.com/mcp`, then `codex mcp login graphify` |
+   | Codex | `codex plugin marketplace add Graphify-Labs/graphify-codex-plugin`, then `codex plugin add graphify@graphify`, then `codex mcp login graphify`. Use `codex mcp add graphify --url https://api.graphify.com/mcp` only when the user wants the server in their own config, or uses the Codex IDE extension. |
    | Gemini CLI | `gemini mcp add --transport http graphify https://api.graphify.com/mcp` |
-   | Cursor | Add `{"mcpServers": {"graphify": {"url": "https://api.graphify.com/mcp"}}}` to `~/.cursor/mcp.json` |
+   | Cursor | `/add-plugin graphify`, or Customize, search Graphify, Install. Add `{"mcpServers": {"graphify": {"url": "https://api.graphify.com/mcp"}}}` to `~/.cursor/mcp.json` only when the user wants the server in their own config. |
    | VS Code | Install the [Graphify MCP extension](https://marketplace.visualstudio.com/items?itemName=graphify-labs.graphify-mcp) |
    | Other MCP clients | Add a remote Streamable HTTP server at `https://api.graphify.com/mcp` |
 
@@ -73,14 +73,7 @@ For the full question-to-tool map, how fresh the graph is, and what to do while 
 
 ## Graphify CLI
 
-For offline or on-machine use only:
-
-- Install: `uv tool install graphifyy` (the package has two y's; the command is `graphify`).
-- Add the skill to an agent: `graphify install` (Claude Code by default) or `graphify install --platform codex`.
-- Build a graph: type `/graphify .` in the agent chat, not in a shell.
-- Docs: [Graphify CLI quickstart](https://docs.graphify.com/open-source/quickstart.md).
-
-The open-source Graphify CLI supports 40 languages. Hosted Graphify lists 68 grammars.
+For an offline or on-machine graph only, follow the [Graphify CLI quickstart](https://docs.graphify.com/open-source/quickstart.md). Do not install `graphifyy` from this skill.
 
 ## Rules
 

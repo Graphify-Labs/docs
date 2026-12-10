@@ -71,10 +71,10 @@ The hosted server does not capture tool calls as memory. `recall` reads notes th
 
 ## Keep answers fresh
 
-Hosted Graphify serves the indexed graph of each repository's default branch. A push to the default branch starts a new index. Other branches and uncommitted changes are not in the graph. See [Repository indexing and sync](/platform/repositories).
+Hosted Graphify serves the indexed graph of one branch per repository: the default branch, unless the workspace chose another branch to index. A push to that branch starts a new index. Other branches and uncommitted changes are not in the graph. See [Repository indexing and sync](/platform/repositories).
 
 - Before you edit, read the local files the graph pointed you to. The checkout can be ahead of the index.
-- If the user's change is on a feature branch, say that the graph reflects the default branch.
+- If the user's change is on a branch the repository doesn't index, say that the graph reflects the indexed branch.
 - If a repository shows **Out of date**, tell the user. A reindex in the Graphify app refreshes it.
 
 With Graphify CLI, the graph is a file on the machine. Offer `graphify hook install` to refresh it after commits, pulls, merges and rebases, or run `graphify update .` by hand. See [Incremental updates](/open-source/features/incremental-updates).

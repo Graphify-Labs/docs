@@ -16,8 +16,8 @@ icon: "refresh-cw"
   <Card title="Only what changed" icon="file-diff">
     Graphify re-processes the changed files and keeps the code around them in context.
   </Card>
-  <Card title="Default branch only" icon="git-branch">
-    Pushes to other branches don't change the graph.
+  <Card title="One branch per repository" icon="git-branch">
+    Pushes to other branches don't change the graph. On Pro, Teams, and Enterprise, you can [choose which branch to index](/platform/repositories#choose-which-branch-to-index) for a GitHub repository.
   </Card>
 </Columns>
 
@@ -28,7 +28,7 @@ icon: "refresh-cw"
     GitHub sends the push to Graphify through the GitHub App you installed when you connected the repository.
   </Step>
   <Step title="Graphify works out what changed">
-    It checks the push is for the default branch of a connected, enabled repository, then starts a build for the new head commit.
+    It checks the push is for the branch that a connected, enabled repository indexes, then starts a build for the new head commit.
   </Step>
   <Step title="Only the changed files are rebuilt">
     The changed files are re-processed, while related code nearby stays in context, so calls and dependencies across files stay accurate.
@@ -39,7 +39,7 @@ icon: "refresh-cw"
 
 <AccordionGroup>
   <Accordion title="Pushes to other branches" icon="git-branch">
-    Feature branches are ignored. The graph reflects your default branch, so work on a branch shows up once it's merged.
+    Pushes to branches other than the one the repository indexes are ignored, so work on a feature branch shows up once it's merged into it. On Pro, Teams, and Enterprise, you can [choose which branch to index](/platform/repositories#choose-which-branch-to-index) for a GitHub repository.
   </Accordion>
   <Accordion title="Deleting a branch" icon="trash-2">
     A push that deletes a branch is ignored.
@@ -59,7 +59,7 @@ icon: "refresh-cw"
     **Sync with GitHub** on Repositories (in the **…** menu) and **Sync** on Overview re-read which repositories your GitHub connection can see. It doesn't rebuild a graph.
   </Card>
   <Card title="Reindex" icon="rotate-cw" href="/platform/repositories#sync-and-reindex">
-    **Reindex** rebuilds one repository's graph from its default-branch head, if you ever need a fresh start.
+    **Reindex** rebuilds one repository's graph from the latest commit on the branch it indexes, if you ever need a fresh start.
   </Card>
 </Columns>
 

@@ -55,9 +55,9 @@ The steps below are the same setup in the Graphify app, if you would rather clic
 
     Hosted Graphify lists 68 grammars. Graphify CLI supports about 40 languages, mostly parsed with tree-sitter. See [Bring your stack to Graphify](/concepts/bring-your-stack).
 
-    Follow the run on **Builds**. When it finishes, the repository's status changes to **Indexed**. To try it on a public codebase, index a fork of [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify).
+    Follow the run on **Indexing**. When it finishes, the repository's status changes to **Indexed**. To try it on a public codebase, index a fork of [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify).
 
-    <img src="/images/console/builds.webp" alt="Builds with indexing totals and a list of recent indexing runs" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
+    <img src="/images/console/builds.webp" alt="Indexing page with totals and a list of recent indexing runs" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
   </Step>
   <Step title="Look at the graph and wiki" titleSize="h2">
     Open **Graphs** to explore the repository's nodes and their most connected areas. Then open **Wiki**, which writes an article for each area of the repository automatically. **Memory** lets you ask or search across what Graphify knows. For a guided tour of the graph, see [Read your code graph and clean up your repos](/cookbooks/read-your-graph).
@@ -144,7 +144,7 @@ One index of a repository runs at a time. A later push waits, or joins the build
 | Setup says **This repository has no commits yet, so there is nothing to index.** | Push a commit to the default branch, then select **Re-sync repositories**, or choose another repository. |
 | The repository is not in the list | Grant the Graphify app access to it on GitHub or GitLab, then return to **Repositories**. |
 | You can't switch on indexing | On Free, check that fewer than 3 repositories are indexed. |
-| The status is **Failed** | Open **Builds**, read the failed run, then choose **Retry**. |
+| The status is **Failed** | Open **Indexing**, read the failed run, then choose **Retry**. |
 | The status is **Out of date** | The newest default-branch commit is not the one the graph serves, and no build is running. Start a reindex. |
 
 To confirm your agent is connected and picks Graphify over grep, see [Check your agent is using Graphify](/platform/verify-connection). [Repositories and builds](/platform/repositories) covers every status and control, and more fixes are in [When you're stuck](/platform/support/faqs).

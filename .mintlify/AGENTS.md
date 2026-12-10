@@ -15,7 +15,7 @@ These instructions apply to every docs update the agent drafts for Graphify. Eve
 - Active voice, second person, one idea per sentence, sentence-case headings.
 - No em dashes or en dashes. A plain hyphen is fine in compound words, flags and URLs.
 - Bold only real UI labels, exactly as the app shows them. Code-format commands, paths and file names.
-- Do not write "Optional" on cards, steps or buttons. Do not write "unfortunately".
+- Do not mark cards, steps or buttons as skippable. Do not write "unfortunately".
 - State a limitation as the exact fact plus the fix. Keep limitations out of intros and hero copy.
 - Do not name competitors anywhere, including pull request text.
 

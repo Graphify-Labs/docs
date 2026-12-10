@@ -10,7 +10,7 @@ icon: "layout-dashboard"
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Builds**, **Repositories**, **Memory**, **Learn**, and **Connectors**.
+Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Indexing**, **Repositories**, **Memory**, **Learn**, and **Connectors**.
 
 The screens on this page are the public [graphify](https://github.com/Graphify-Labs/graphify) repository. **Search** is in the sidebar. The field along the bottom is **Deep research your codebase**.
 
@@ -74,19 +74,19 @@ For the meaning and limits of verification verdicts, see [formal verification](/
 
 <img src="/images/console/contributors.webp" alt="Contributors for one repository, with commits, signed commits, AI-assisted commits, and reach" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
-## Builds
+## Indexing
 
-**Builds** is the indexing history. The heading under the title is **Repository indexing**. Filter by repository and by status. The summary is **Total builds**, **Succeeded**, **Failed**, and **Nodes produced**. A failed build leaves the previous graph in place. **Recent builds** lists each run. See [Repositories and builds](/platform/repositories).
+**Indexing** is the history of indexing runs. The heading under the title is **Repository indexing**. Filter by repository and by status. The summary is **Total runs**, **Succeeded**, **Failed**, and **Nodes produced**. A failed run leaves the previous graph in place. **Recent runs** lists each run. See [Repositories and builds](/platform/repositories).
 
 <Note>
   If a build failed, see [Indexing failed or stuck](/platform/support/troubleshooting#indexing-failed-or-stuck). If the graph is empty, see [No graph built](/platform/support/build-errors#no-graph-built) or [Nothing to index](/platform/support/build-errors#nothing-to-index).
 </Note>
 
-<img src="/images/console/builds.webp" alt="Builds with indexing totals and a list of recent indexing runs" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
+<img src="/images/console/builds.webp" alt="Indexing page with totals and a list of recent indexing runs" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
 ## Repositories
 
-**Repositories** lists code repositories and Google Drive folders. **All**, **Code**, and **Drive** filter that list. **Search repositories and folders** is on the same page, with **Sync** and **Add GitHub repositories**. A row shows a status such as **Indexed** or **Paused**. See [Repositories and builds](/platform/repositories) and [Connect Google Drive](/integrations/google-drive). **Builds**, above, is that history for the repository you select.
+**Repositories** lists code repositories and Google Drive folders. **All**, **Code**, and **Drive** filter that list. **Search repositories and folders** is on the same page, with **Add GitHub repositories** as the main button. **Select** turns into **Done** and shows **Turn on selected** and **Turn off selected**. The **…** menu has **Sync with GitHub** and **Supported grammars**. A row shows a status such as **Indexed** or **Paused**. See [Repositories and builds](/platform/repositories) and [Connect Google Drive](/integrations/google-drive). **Indexing**, above, is that history for the repository you select.
 
 ## Memory
 

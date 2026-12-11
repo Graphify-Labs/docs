@@ -60,7 +60,7 @@ Each completed review has a merge confidence score and a label. The score comes 
 | 4/5 | **Review before merging** or **Looks safe to merge** | One P2 bug with limited reach, or only P3 bugs and cleanup. |
 | 5/5 | **Looks safe to merge** | Nothing confirmed. |
 
-Leads the review couldn't confirm are listed apart as possible issues. They never change the score, and a review with possible issues says **Nothing blocking · N possible issues to check** instead of **Looks safe to merge**. The full rules are in [Merge confidence score](/platform/reviews#merge-confidence-score).
+The review shows confirmed findings only: leads it couldn't confirm are never shown or counted. The full rules are in [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 Graphify caught 71% of real bugs on 50 real pull requests, against 56% for the top published reviewer scored by the same rule: the mean of 3 runs in November 2026, on pull requests from 5 production repositories. Results vary by codebase. See the [code review benchmark](https://graphify.com/benchmarks?utm_source=docs&utm_medium=link&utm_campaign=cookbooks-automated-pr-review) for the method.
 
@@ -107,7 +107,7 @@ The [Learn](/platform/learning) view shows what Graphify has learned. Feedback c
 Your coding agents can read review results over MCP with `review_status`. It doesn't start or re-run a review.
 
 ```text
-Use Graphify's review_status for Graphify-Labs/graphify PR 5426. Summarize the gate, confirmed bugs and possible issues.
+Use Graphify's review_status for Graphify-Labs/graphify PR 5426. Summarize the gate and confirmed bugs.
 ```
 
 Real output from the open-source [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository, trimmed:
@@ -124,7 +124,6 @@ Real output from the open-source [Graphify-Labs/graphify](https://github.com/Gra
   "investigation": {
     "complete": true,
     "bug_count": 1,
-    "possible_issue_count": 4,
     "findings": [
       {
         "category": "bug",
@@ -138,7 +137,7 @@ Real output from the open-source [Graphify-Labs/graphify](https://github.com/Gra
 }
 ```
 
-`bug_count` counts confirmed bugs only. `evidence: "needs_checking"` marks a possible issue. While a review is still queued or running, the response says how long it has been in flight and suggests checking again in about 20 to 30 minutes. See [what review_status returns](/platform/graphify-mcp#what-review_status-returns). To have the agent fix findings too, see [Fix code review findings with a coding agent](/cookbooks/fix-review-findings).
+`bug_count` counts confirmed bugs only. While a review is still queued or running, the response says how long it has been in flight and suggests checking again in about 20 to 30 minutes. See [what review_status returns](/platform/graphify-mcp#what-review_status-returns). To have the agent fix findings too, see [Fix code review findings with a coding agent](/cookbooks/fix-review-findings).
 
 ## Troubleshooting
 

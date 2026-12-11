@@ -193,10 +193,11 @@ For one PR, the tool returns a `review` object (or `null` with a message if Grap
 
 Each review includes the repository, PR number and title, status (`queued`, `running`, `completed`, `failed`, or `cancelled`), and whether a newer push superseded it. A completed review also includes:
 
-- `gate`: `pass` or `advisory` (not a `passed` field)
-- Finding counts: `blocking_count`, `advisory_count`, and `findings_total`
+- `gate`: `pass` or `advisory` (not a `passed` field). It reads `pass` only when the review passed and read every changed file it could review. A review that asks for fixes, ends without a verdict, or leaves changed files unread reads `advisory` instead.
+- `coverage_complete`: `true` when the review finished and read every changed file it could review. Files it doesn't review, such as docs, don't count against it. It matches `investigation.complete` when the bug investigation ran.
+- Finding counts: `blocking_count`, `advisory_count`, and `findings_total`. `findings_total` counts the review's confirmed bugs and cleanup suggestions plus the static checks' findings.
 - `top_findings`: the top findings, worst severity first
-- `investigation`: the review's bug investigation, when it ran. `bug_count` counts confirmed bugs only, and `cleanup_count` counts cleanup suggestions. `findings` lists bugs first, and each one's `evidence` says how it was checked. Leads the review couldn't confirm are never listed or counted. `complete` is `false` when the investigation didn't finish. See [Merge confidence score](/platform/reviews#merge-confidence-score).
+- `investigation`: the review's bug investigation, when it ran. `bug_count` counts confirmed bugs only, and `cleanup_count` counts confirmed cleanup suggestions only. `findings` lists bugs first, and each one's `evidence` says how it was checked. Leads the review couldn't confirm are never listed or counted. `complete` is `false` when the investigation didn't finish or left changed files unread, and `note` then says why. For example: "The review read X of Y changed files it could review, so no findings in the rest is not a clean result." See [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 If the review is still queued or running, the response includes how many minutes it has been in flight and a hint to check again in about 20 to 30 minutes instead of polling continuously. See [Pull request reviews](/platform/reviews).
 

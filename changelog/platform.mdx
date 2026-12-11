@@ -9,6 +9,16 @@ rss: true
 icon: "cloud"
 ---
 
+<Update label="2026-12-11" description="Reviews show confirmed findings only">
+
+**Improved:**
+- **Reviews:** A review now shows only the findings it confirmed against the code. Leads it couldn't confirm no longer appear or count in the review comment, the **Graphify** check, the merge confidence score, **Reviews**, **Overview** or **Needs attention**. A review that confirmed nothing reads **Looks safe to merge** instead of "Nothing blocking · possible issues to check". Older reviews read the same way. See [Leads the review couldn't confirm](/platform/reviews#leads-the-review-couldnt-confirm).
+
+**Fixed:**
+- **MCP:** `review_status` now agrees with the posted review. `findings_total` counts the review's confirmed findings as well as the static checks, and `gate` no longer reads `pass` next to a confirmed bug. See [What review_status returns](/platform/graphify-mcp#what-review_status-returns).
+
+</Update>
+
 <Update label="2026-12-02" description="Fail the Graphify check on confirmed P0/P1 bugs">
 
 **New:**

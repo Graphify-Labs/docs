@@ -6,7 +6,7 @@ This repo is the source for [docs.graphify.com](https://docs.graphify.com), a [M
 
 ```bash
 npx mint@latest dev            # http://localhost:3000
-npx mint@latest broken-links   # same link check CI runs
+npx -y mint@4.2.1152 broken-links  # same link check CI runs
 ```
 
 Run both from the repo root, where `docs.json` lives. Each PR also gets a Mintlify preview deployment, linked from the PR checks.

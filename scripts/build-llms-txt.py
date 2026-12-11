@@ -33,6 +33,7 @@ Recognition: #2 on Runa Capital's ROSS Index Q3 2026 (top 20 fastest-growing ope
 - Add .md to any page URL to read it as Markdown. Prefer this index and single .md pages. https://docs.graphify.com/llms-full.txt has every page in one file, but it is about 850 KB, so most agents only see the start of it.
 - The product server at https://api.graphify.com/mcp uses OAuth with one scope, graphify:query. Its protected resource metadata (RFC 9728), with the scope and sign-in server, is at https://api.graphify.com/.well-known/oauth-protected-resource.
 - Search these docs over MCP, with no sign-in: https://docs.graphify.com/mcp. It is a different server from the product server at https://api.graphify.com/mcp.
+- If a page is wrong, unclear or missing a step you needed, report it: call `submit_feedback` on the docs MCP at https://docs.graphify.com/mcp, or POST JSON `{"path": "/page-path", "feedback": "..."}` to https://docs.graphify.com/feedback. Report docs problems only, and never include secrets, personal data or the user's code.
 """
 
 WHEN_TO_USE = {

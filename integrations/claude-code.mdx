@@ -2,10 +2,10 @@
 title: "Graphify for Claude Code"
 sidebarTitle: "Claude Code"
 icon: "/images/logos/claude-code.svg"
-description: "Graphify is a code knowledge graph MCP server for Claude Code. Connect with the Claude directory or claude mcp add, then sign in."
+description: "Install the Graphify plugin for Claude Code, or run claude mcp add, then sign in. Claude Code can search your indexed repositories."
 surface: "cloud"
 hideFooterPagination: true
-keywords: ["claude code mcp", "claude mcp", "claude code mcp server", "claude mcp server", "code knowledge graph MCP server", "code knowledge graph MCP server for Claude Code", "graphify claude", "mcp oauth"]
+keywords: ["claude code plugin", "graphify claude code plugin", "claude plugin install graphify", "claude code mcp", "claude mcp", "claude code mcp server", "claude mcp server", "code knowledge graph MCP server", "code knowledge graph MCP server for Claude Code", "graphify claude", "mcp oauth"]
 ---
 
 import { AddPill } from '/snippets/add-pill.jsx';
@@ -13,9 +13,9 @@ import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 import WhatYouCanDo from '/snippets/what-you-can-do.mdx';
 import ConnectInOneMinute from '/snippets/connect-in-one-minute.mdx';
 
-Graphify is a code knowledge graph MCP server for Claude Code. Add the official connector, or run the command below.
+Graphify is a code knowledge graph MCP server for Claude Code. Install the Graphify plugin, or run the command below.
 
-<AddPill href="https://claude.ai/directory/graphify" label="Add to Claude" logo="/images/logos/claude-code.svg" />
+<AddPill href="https://claude.ai/customize/plugins/id/34a40756-92fa-476b-bab7-82463c88c010%40anthropic-plugin-directory" label="Add to Claude" logo="/images/logos/claude-code.svg" />
 
 ```bash
 claude mcp add --transport http graphify https://api.graphify.com/mcp
@@ -23,13 +23,13 @@ claude mcp add --transport http graphify https://api.graphify.com/mcp
 
 <ConnectInOneMinute />
 
-The same Claude account then shows Graphify in Claude Code under `/mcp`. For Claude.ai, the desktop app, and mobile, use [Graphify for Claude](/integrations/claude-ai).
+For Claude.ai, the desktop app, and mobile, use [Graphify for Claude](/integrations/claude-ai).
 
 Building the graph on your machine instead? Use [Graphify CLI for Claude Code](/open-source/agents/claude-code).
 
 ## How do I connect Graphify to Claude Code?
 
-Turn on the Graphify connector in your Claude account, or add the server with `claude mcp add`, then sign in from `/mcp` in Claude Code. Claude Code can then query the repositories you indexed in Graphify.
+Install the Graphify plugin, or add the server with `claude mcp add`, then sign in from `/mcp` in Claude Code. Claude Code can then query the repositories you indexed in Graphify.
 
 ## Before you start
 
@@ -38,9 +38,29 @@ Turn on the Graphify connector in your Claude account, or add the server with `c
 
 ## 1. Attach Graphify
 
+### Install the plugin
+
+The Graphify plugin bundles a connection to the hosted server and one skill, `/graphify:graphify`, that tells Claude Code when to use Graphify's tools. It adds no hooks and no local server. Select **Add to Claude** above and add the plugin to your Claude account. Claude Code syncs the plugins on your account each time you start it signed in with that account, and lists them in `/plugin`. Run `/reload-plugins` if the skill doesn't appear yet.
+
+You can also install it from the plugin's GitHub repository. In Claude Code, run:
+
+```text
+/plugin marketplace add Graphify-Labs/graphify-claude-plugin
+/plugin install graphify@graphify
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add Graphify-Labs/graphify-claude-plugin
+claude plugin install graphify@graphify
+```
+
+Use one route, not both. Then follow [Sign in](#2-sign-in). The source is [Graphify-Labs/graphify-claude-plugin](https://github.com/Graphify-Labs/graphify-claude-plugin).
+
 ### Use your claude.ai connector
 
-If Claude Code is signed in with the same Claude account, open `/mcp`. Connectors from claude.ai appear in that list. Complete authentication if it still needs it, then ask Claude Code to list your Graphify repositories.
+If you use the Graphify connector instead of the plugin and Claude Code is signed in with the same Claude account, open `/mcp`. Connectors from claude.ai appear in that list. Complete authentication if it still needs it, then ask Claude Code to list your Graphify repositories.
 
 Those connectors load only for a Claude account login. They do not load when `ANTHROPIC_API_KEY`, Bedrock, or another provider is the active login. Run `/status` if `/mcp` does not list the connector, then `/login` with your Claude account, or add the server as below.
 
@@ -97,7 +117,7 @@ If a local entry and a claude.ai connector point at the same URL, Claude Code ke
 
 ## 2. Sign in
 
-Adding the server does not sign you in. Until you do, Claude Code lists `graphify` as needing authentication and no tool call reaches Graphify.
+Adding the plugin or the server does not sign you in. Until you do, Claude Code lists `graphify` as needing authentication and no tool call reaches Graphify.
 
 <Steps>
   <Step title="Open the MCP panel">
@@ -146,6 +166,7 @@ Answers are graph evidence from the files Graphify indexed, not a verified resul
 
 | What you see | What to do |
 | --- | --- |
+| The `/graphify:graphify` skill doesn't appear | Run `/reload-plugins`. Then type `/` and look for `graphify:graphify`. If it is still missing, run `/plugin` and check the Errors tab. |
 | `graphify` shows **Needs authentication** | Run `/mcp`, select **graphify**, and choose **Authenticate**. |
 | `command not found: claude` | You are in the desktop app or an IDE extension. Add the entry to `~/.claude.json` as in [No `claude` command?](#no-claude-command-edit-the-config-file), then start a new session. |
 | Graphify works in one project but not another | You added it at local scope. Run the add command again with `--scope user`. |
@@ -162,7 +183,11 @@ Answers are graph evidence from the files Graphify indexed, not a verified resul
 
 ### Do I need an API key to connect Claude to Graphify?
 
-No. The directory connector and `claude mcp add` both sign in with OAuth in your browser. There is no key to paste or store. An `ANTHROPIC_API_KEY` login is a Claude Code credential. It does not replace Graphify sign-in, and it does not load connectors from claude.ai.
+No. The plugin, the directory connector and `claude mcp add` all sign in with OAuth in your browser. There is no key to paste or store. An `ANTHROPIC_API_KEY` login is a Claude Code credential. It does not replace Graphify sign-in, and it does not load connectors from claude.ai.
+
+### What does the Graphify plugin add to Claude Code?
+
+One skill, `/graphify:graphify`, and the connection to Graphify's hosted server. The plugin has no hooks, no local server, and no stored credentials. You sign in in your browser.
 
 ### Does Graphify read my local files from Claude Code?
 

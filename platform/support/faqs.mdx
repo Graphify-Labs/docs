@@ -2,7 +2,7 @@
 title: "FAQs"
 sidebarTitle: "FAQs"
 description: "Answers to common Graphify questions: getting started, indexing, failed builds, plan limits, reviews, assistants, data, and where to get help."
-keywords: ["graphify faq", "does graphify support kotlin", "kotlin", ".kt", ".kts", "failed builds", "plan limits", "getting started", "delete account", "close account", "delete my data", "is graphify safe", "graphify safe", "graphify security", "graphipy", "graphity", "grapify", "change email", "change account email", "update email", "account email", "azure devops", "azure repos", "ado", "devops", "does graphify support azure devops", "azure devops repository"]
+keywords: ["graphify faq", "does graphify support kotlin", "kotlin", ".kt", ".kts", "failed builds", "plan limits", "getting started", "delete account", "close account", "delete my data", "is graphify safe", "graphify safe", "graphify security", "graphipy", "graphity", "grapify", "change email", "change account email", "update email", "account email", "azure devops", "azure repos", "ado", "devops", "does graphify support azure devops", "azure devops repository", "bitbucket", "disconnect repository", "remove repository", "uninstall graphify github app", "github marketplace"]
 surface: "cloud"
 hideFooterPagination: true
 icon: "circle-question-mark"
@@ -21,8 +21,11 @@ The name is Graphify; graphipy, graphity and grapify are common misspellings. Th
 <Accordion title="What is the difference between Graphify and Graphify CLI?">
 Graphify is hosted: it indexes your GitHub or GitLab repositories, rebuilds on each push to the default branch, reviews pull requests, and serves every repository through one MCP connection. Open-source Graphify is the free `graphifyy` package. It builds a graph on your machine, with no account. See [Move from Graphify CLI](/platform/support/move-from-local) to switch.
 </Accordion>
+<Accordion title="How do I install Graphify from GitHub Marketplace?">
+Open the [Graphify Labs listing on GitHub Marketplace](https://github.com/marketplace/graphify-labs), click **Install it for free**, confirm the account, then click **Complete order** and **Install & Authorize**. Choose all repositories or only the ones you want. GitHub sends you back to Graphify, and if you are signed in, the repositories are listed on **Repositories** with no extra step. If one does not appear, click **Claim** on **Repositories**. See [GitHub integration](/integrations/github).
+</Accordion>
 <Accordion title="Which code hosts does Graphify support?">
-GitHub and GitLab. Connect them from **Repositories**. GitHub Enterprise is part of [Enterprise](/platform/support/pricing#enterprise). A project that is only on your machine needs open-source Graphify.
+GitHub and GitLab. Connect them from **Repositories**. GitHub Enterprise is part of [Enterprise](/platform/support/pricing#enterprise). A project that is only on your machine needs open-source Graphify. Bitbucket repositories can't be connected. Clone one with `git clone` and run open-source Graphify on the checkout, as in the Azure DevOps answer below.
 </Accordion>
 <Accordion title="Does Graphify work with Azure DevOps (Azure Repos)?">
 Azure DevOps is a Git host on [Enterprise](/enterprise/deployment), for hosted Graphify and for private deployments. The connections you set up yourself in **Repositories** are GitHub and GitLab. Without Enterprise, clone the Azure DevOps repository with `git clone` and run open-source Graphify on the checkout, for example `graphify extract . --code-only`. It reads the files on your machine, so the host the repository came from doesn't matter. `graphify clone` takes GitHub URLs only, so use `git clone` for Azure Repos. See [Graphify CLI quickstart](/open-source/quickstart).
@@ -34,7 +37,7 @@ Yes. Graphify indexes `.kt` and `.kts` files and extracts classes, objects, func
 No. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing) for trials and what each plan includes.
 </Accordion>
 <Accordion title="Which branch does Graphify index?">
-On hosted Graphify, the default branch. A push to another branch, or a pull request, does not change the repository graph. Pull requests get their own review against that graph. [Enterprise can index multiple branches](/enterprise/repositories#index-more-than-one-branch), each with its own graph.
+On hosted Graphify, the default branch, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) for a GitHub repository on Pro, Teams, or Enterprise. A push to any other branch, or a pull request, does not change the repository graph. Pull requests get their own review against that graph. [Enterprise can index multiple branches](/enterprise/repositories#index-more-than-one-branch), each with its own graph.
 </Accordion>
 <Accordion title="How does Graphify compare to codebase-memory-mcp?">
 A comparison of Graphify and codebase-memory-mcp is on the [Graphify vs codebase-memory-mcp](https://graphify.com/vs/codebase-memory-mcp?utm_source=docs&utm_medium=link&utm_campaign=platform-support-faqs) page.
@@ -57,11 +60,14 @@ Open **Repositories** and read the status.
 
 See [Repositories and builds](/platform/repositories).
 </Accordion>
+<Accordion title="How do I disconnect or remove a repository?">
+Open **Repositories**, open the repository's **…** options menu, and select **Remove repository**. Owners and admins can do this, and you confirm by typing the repository's full name. It permanently deletes the repository's graph and history. To keep them and only stop Graphify working on it, turn off **Indexing** and **PR reviews** instead. To remove every repository connected through a GitHub installation or GitLab in one step, see [Disconnect or uninstall the GitHub App](/integrations/github#disconnect-or-uninstall-the-github-app) and [Disconnect GitLab](/integrations/gitlab#disconnect-gitlab).
+</Accordion>
 <Accordion title="A build failed. How do I retry it?">
-Open **Builds**, filter to the repository, and choose **Retry** on the latest failed build. On **Repositories**, a failed repository's **Options** also offer **Retry indexing**. Both index the current head of the default branch, not the commit that failed. An indexed, enabled repository that is still on GitHub offers **Reindex now** in the same menu, which rebuilds the graph from that current head.
+Open **Indexing**, filter to the repository, and choose **Retry** on the latest failed build. On **Repositories**, a failed repository's **Options** also offer **Retry indexing**. Both index the current head of the branch the repository indexes, not the commit that failed. An indexed, enabled repository that is still on GitHub offers **Reindex now** in the same menu, which rebuilds the graph from that current head.
 </Accordion>
 <Accordion title="An answer misses code I can see locally">
-Hosted Graphify indexes the default branch. Push the code there and wait for **Indexed**. Uncommitted work and other branches are not in the graph. On Enterprise, other work branches can be indexed too. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
+Hosted Graphify indexes the default branch, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index). Push the code to the indexed branch and wait for **Indexed**. Uncommitted work and other branches are not in the graph. On Enterprise, other work branches can be indexed too. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
 </Accordion>
 </AccordionGroup>
 
@@ -99,7 +105,7 @@ Yes. Code Insights is available on every plan, including Free. See [Code Insight
 On hosted Graphify, when it is opened, reopened, or marked ready for review. Pushing new commits does not start a review by itself. A repository owner, member, or collaborator comments `@graphify review` on the pull request to run one. Each review analyzes the full pull request, from where it branched to its latest commit. See [Pull request reviews](/platform/reviews). On Enterprise, a new commit on the pull request also starts another review. See [Review and verification policy](/enterprise/review-policy).
 </Accordion>
 <Accordion title="How is the merge confidence score worked out?">
-Each completed review scores the pull request from 1 to 5 using confirmed findings only. A P0 or P1 bug gives 1/5 or 2/5, **Fix before merging**. A P2 bug or a bug with no priority gives 3/5, **Review before merging**. A single P2 bug with limited reach gives 4/5 but still says **Review before merging**. Only P3 bugs or cleanup suggestions give 4/5, and nothing found gives 5/5, both **Looks safe to merge**. Possible issues the review couldn't confirm never change the score, but a review with any of them says **Nothing blocking · N possible issues to check** instead of **Looks safe to merge**. A review that stopped early is scored on what it found. See [Merge confidence score](/platform/reviews#merge-confidence-score).
+Each completed review scores the pull request from 1 to 5 using confirmed findings only. A P0 or P1 bug gives 1/5 or 2/5, **Fix before merging**. A P2 bug or a bug with no priority gives 3/5, **Review before merging**. A single P2 bug with limited reach gives 4/5 but still says **Review before merging**. Only P3 bugs or cleanup suggestions give 4/5, and nothing found gives 5/5, both **Looks safe to merge**. Leads the review couldn't confirm are never shown or counted. A review that stopped early is scored on what it found. See [Merge confidence score](/platform/reviews#merge-confidence-score).
 </Accordion>
 <Accordion title="How do I tell Graphify a finding is wrong?">
 Reply on the pull request with `@graphify wrong <finding>`, `@graphify good <finding>`, or `@graphify suppress <rule>`. That feedback tunes later reviews. See [Learning](/platform/learning).

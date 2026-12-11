@@ -33,16 +33,26 @@ An assistant you connect, such as Claude Code or Cursor, sends what it retrieves
 
 ## GitHub App permissions
 
-Graphify reads repositories through a GitHub App. You choose **All repositories** or **Only select repositories** when you install it, and you can change the selection in GitHub at any time.
+Graphify reads repositories through a GitHub App, listed on GitHub Marketplace as Graphify Labs. You choose **All repositories** or **Only select repositories** when you install it, and you can change the selection in GitHub at any time. GitHub shows these permissions before you approve the install.
 
-| Permission or event | Why Graphify needs it |
+| Permission | Access | Why Graphify needs it |
+| --- | --- | --- |
+| Metadata | Read | Required by GitHub for every app. Lists the repositories you chose. |
+| Contents (code) | Read and write | Read to index the repository and build its graph. Write to push a branch when you apply a suggested fix. |
+| Pull requests | Read and write | Read the pull request diff, post review comments, and open a pull request for a suggested fix. |
+| Checks | Read and write | Report the Graphify and Graphify Formal Verification checks on a pull request. |
+| Issues | Read | Read the comments and labels on a pull request's conversation. |
+| Organization members | Read | Confirm you are an active member of a GitHub organization before connecting its install to your workspace. |
+
+Graphify also receives these webhook events:
+
+| Event | Why Graphify needs it |
 | --- | --- |
-| Repository contents: read | Index the repository and build its graph. |
-| `push` events | Rebuild the graph when the default branch changes. |
-| `pull_request` events | Start a review when a pull request is opened, reopened, or marked ready. |
-| `installation` and `installation_repositories` events | Track which repositories the App can reach. |
+| `push` | Rebuild the graph when the default branch changes. |
+| `pull_request` | Start a review when a pull request is opened, reopened, or marked ready. |
+| `installation` and `installation_repositories` | Track which repositories the App can reach. |
 
-Read access lets Graphify index a repository, not change it. Applying a suggested fix needs contents write access. For each webhook, Graphify queues only a sanitized copy of the event, not the raw payload.
+Graphify changes code only when you apply a suggested fix. Reviews and checks are posted as pull request comments and check runs. For each webhook, Graphify queues only a sanitized copy of the event, not the raw payload.
 
 ## Google Drive
 

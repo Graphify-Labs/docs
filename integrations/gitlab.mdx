@@ -3,7 +3,7 @@ title: "GitLab integration: index GitLab.com projects"
 sidebarTitle: "GitLab"
 icon: "/images/logos/gitlab.svg"
 description: "Connect GitLab.com projects to Graphify with OAuth. Graphify indexes the default branch on each push and reviews merge requests."
-keywords: ["gitlab.com oauth", "index gitlab projects", "merge request review", "gitlab connect"]
+keywords: ["gitlab.com oauth", "index gitlab projects", "merge request review", "gitlab connect", "disconnect gitlab", "remove gitlab connection"]
 surface: "cloud"
 hideFooterPagination: true
 ---
@@ -32,6 +32,26 @@ In Graphify, open **Connectors**, then **Integrations**, click **Connect** on th
 - **Reviews.** Each review analyzes the full merge request, from where it branched to its latest commit. It uses the indexed graph to understand how the changes affect the surrounding code. Graphify posts an advisory commit status and one merge request note, which it updates rather than repeats. The status does not block merging. See [Pull request reviews](/platform/reviews).
 
 Indexing uses a token limited to `read_repository`.
+
+## Disconnect GitLab
+
+Owners and admins can disconnect GitLab from Graphify. Every repository connected through the GitLab connection is removed from Graphify, with its graph, index builds and review history. This cannot be undone.
+
+<Steps>
+  <Step title="Open Connectors">
+    Open **Connectors**, then the **Integrations** tab.
+  </Step>
+  <Step title="Click Disconnect">
+    On the GitLab card, click **Disconnect**, below **Manage**. It shows only while GitLab is connected. The dialog repeats that every repository is removed and that this cannot be undone.
+  </Step>
+  <Step title="Confirm">
+    Click **Disconnect GitLab**. A message reads "GitLab disconnected." and says how many repositories were removed.
+  </Step>
+</Steps>
+
+Graphify also deletes the webhooks and deploy tokens it created on GitLab and revokes its access. If you connect again later, the repositories come back as new, unindexed repositories.
+
+If a build, review or verification is still running on one of the repositories, Graphify refuses with **Repository busy**. Wait for the work to finish, then disconnect.
 
 ## If something fails
 

@@ -118,7 +118,7 @@ See [Sign in and SSO](/enterprise/sign-in) and [Members, roles, and teams](/ente
     On AWS, no internet gateway or NAT is required. Models are reached through a VPC endpoint, and each release is published to Amazon ECR in your account. See [Deployment options](/enterprise/deployment).
   </Accordion>
   <Accordion title="Can Graphify index staging and dev branches?">
-    Yes, on Enterprise. Work branches such as `dev`, `staging`, `release`, and QA or hotfix branches are each indexed with their own graph. Agents can query the graph for a specific branch over MCP. Hosted Graphify indexes the default branch only. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
+    Yes, on Enterprise. Work branches such as `dev`, `staging`, `release`, and QA or hotfix branches are each indexed with their own graph. Agents can query the graph for a specific branch over MCP. Hosted Graphify keeps one graph per repository, built from the default branch or from a branch you [choose to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, and Enterprise. See [Index more than one branch](/enterprise/repositories#index-more-than-one-branch).
   </Accordion>
   <Accordion title="Do reviews run again when an agent pushes a fix?">
     Yes, on Enterprise. A review runs when a pull request is opened, reopened, or marked ready, and again on every new commit. When an agent pushes a fix to the same pull request, Graphify reviews that fix automatically. Comment `@graphify review` to run a review without waiting for a push. See [Review and verification policy](/enterprise/review-policy).

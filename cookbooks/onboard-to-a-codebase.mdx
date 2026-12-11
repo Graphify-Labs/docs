@@ -10,7 +10,13 @@ icon: "compass"
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
 
-To understand a new codebase fast, build a graph of it first, then read the code in the order the graph suggests. Graphify turns a repository into a knowledge graph of files, functions, classes and the calls between them. In 30 minutes you go from `git clone` to a list of the code that matters most, a wiki you can browse, and answers that point at real lines.
+To understand a new codebase fast, build a graph of it first, then read the code in the order the graph suggests. Graphify turns a repository into a knowledge graph of files, functions, classes and the calls between them.
+
+## Start with hosted Graphify
+
+Connect the agent to `https://api.graphify.com/mcp`. Sign-in is OAuth. There is no API key. Sign in, index the repository, and ask the agent. The steps are [Graphify in 5 minutes](/platform/quickstart).
+
+The rest of this page is the on-machine path. Use it when the user asks for an offline graph. It installs `graphifyy` and writes `graphify-out/` in the project.
 
 ## What you'll build
 
@@ -21,7 +27,7 @@ To understand a new codebase fast, build a graph of it first, then read the code
 
 This recipe uses the open-source [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository as the "new" codebase. Swap in your own.
 
-## Setup
+## On your machine
 
 You need Python 3.11.5 to 3.14 and [uv](https://docs.astral.sh/uv/). uv fetches a compatible version if you need it.
 

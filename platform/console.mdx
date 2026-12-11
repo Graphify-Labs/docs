@@ -10,9 +10,17 @@ icon: "layout-dashboard"
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Builds**, **Repositories**, **Memory**, **Learn**, and **Connectors**.
+Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Indexing**, **Repositories**, **Memory**, **Learn**, and **Connectors**.
 
 The screens on this page are the public [graphify](https://github.com/Graphify-Labs/graphify) repository. **Search** is in the sidebar. The field along the bottom is **Deep research your codebase**.
+
+## Playground
+
+The [Playground](https://graphify.com/playground?utm_source=docs&utm_medium=link&utm_campaign=platform-console) is public. It is not a screen in the app sidebar. Open a repository's wiki and graph before you connect your own code. FastAPI is one example. Every repository in the list has the same three views.
+
+- [**Wiki**](https://graphify.com/playground/fastapi/fastapi?utm_source=docs&utm_medium=link&utm_campaign=platform-console): Read its pages and the lines they cite.
+- [**Graph**](https://graphify.com/playground/fastapi/fastapi/graph?utm_source=docs&utm_medium=link&utm_campaign=platform-console): See its code areas and how the code connects.
+- [**How it ships**](https://graphify.com/playground/fastapi/fastapi/ships?utm_source=docs&utm_medium=link&utm_campaign=platform-console): See how changes land, from issues, pull requests, and releases.
 
 ## Overview
 
@@ -40,15 +48,15 @@ See [how Graphify works](/concepts/architecture) for graph structure and [edges 
 
 ## Wiki
 
-**Wiki** turns an indexed repository into pages. Pick the repository, then browse **Areas** or use **Search pages**. **Reading mode** and **Ask** sit in the header. **On this page** follows the open article. See [Wiki](/platform/wiki) for indexing requirements and empty states.
+**Wiki** turns an indexed repository into pages. Pick the repository, then browse **Areas** or use **Search pages**. **Reading mode** and **Ask** sit in the header. **On this page** follows the open article. See [Wiki](/platform/wiki) for indexing requirements and empty states. To read one before you connect a repository, open the [Playground](#playground).
 
 <img src="/images/console/wiki.webp" alt="Wiki for one repository, with areas on the left and the overview article on the right" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
 ## Pull request reviews
 
-**Reviews** lists pull requests for the workspace. **Search pull requests** filters the list. **All**, **Needs attention**, and **In progress** are the other filters, and **All repositories** narrows to one repository. The list is the **Latest review per PR**. A row shows a state such as **Review suggested**, **Action needed**, or **No blocking findings**, then **Reviewed** and the finding count. **Review** opens that run. Bug counts here count confirmed bugs only. Possible issues the review couldn't confirm have their own count.
+**Reviews** lists pull requests for the workspace. **Search pull requests** filters the list. **All**, **Needs attention**, and **In progress** are the other filters, and **All repositories** narrows to one repository. The list is the **Latest review per PR**. A row shows a state such as **Review suggested**, **Action needed**, or **No blocking findings**, then **Reviewed** and the finding count. **Review** opens that run. Bug counts here count confirmed bugs only.
 
-A review with unhandled possible issues stays under **Needs attention**, so someone can check them. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back. A failed or unfinished review of an open pull request stays under **Needs attention**. In the **All** view, the row chip reads **N bugs to review** (or **1 bug to review**) while findings still need a look, **N bugs handled** when the team has handled every finding on an open pull request, and **N bugs found** after the pull request is merged or closed. See [Merge confidence score](/platform/reviews#merge-confidence-score).
+A review with an unhandled bug stays under **Needs attention**. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back. A failed or unfinished review of an open pull request stays under **Needs attention**. In the **All** view, the row chip reads **N bugs to review** (or **1 bug to review**) while findings still need a look, **N bugs handled** when the team has handled every finding on an open pull request, and **N bugs found** after the pull request is merged or closed. See [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 <img src="/images/console/reviews.webp" alt="Reviews list with pull requests, review state, and finding counts" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
@@ -66,15 +74,19 @@ For the meaning and limits of verification verdicts, see [formal verification](/
 
 <img src="/images/console/contributors.webp" alt="Contributors for one repository, with commits, signed commits, AI-assisted commits, and reach" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
-## Builds
+## Indexing
 
-**Builds** is the indexing history. The heading under the title is **Repository indexing**. Filter by repository and by status. The summary is **Total builds**, **Succeeded**, **Failed**, and **Nodes produced**. A failed build leaves the previous graph in place. **Recent builds** lists each run. See [Repositories and builds](/platform/repositories).
+**Indexing** is the history of indexing runs. The heading under the title is **Repository indexing**. Filter by repository and by status. The summary is **Total runs**, **Succeeded**, **Failed**, and **Nodes produced**. A failed run leaves the previous graph in place. **Recent runs** lists each run. See [Repositories and builds](/platform/repositories).
 
-<img src="/images/console/builds.webp" alt="Builds with indexing totals and a list of recent indexing runs" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
+<Note>
+  If a build failed, see [Indexing failed or stuck](/platform/support/troubleshooting#indexing-failed-or-stuck). If the graph is empty, see [No graph built](/platform/support/build-errors#no-graph-built) or [Nothing to index](/platform/support/build-errors#nothing-to-index).
+</Note>
+
+<img src="/images/console/builds.webp" alt="Indexing page with totals and a list of recent indexing runs" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
 ## Repositories
 
-**Repositories** lists code repositories and Google Drive folders. **All**, **Code**, and **Drive** filter that list. **Search repositories and folders** is on the same page, with **Sync** and **Add GitHub repositories**. A row shows a status such as **Indexed** or **Paused**. See [Repositories and builds](/platform/repositories) and [Connect Google Drive](/integrations/google-drive). **Builds**, above, is that history for the repository you select.
+**Repositories** lists code repositories and Google Drive folders. **All**, **Code**, and **Drive** filter that list. **Search repositories and folders** is on the same page, with **Add GitHub repositories** as the main button. **Select** turns into **Done** and shows **Turn on selected** and **Turn off selected**. The **…** menu has **Sync with GitHub** and **Supported grammars**. A row shows a status such as **Indexed** or **Paused**. See [Repositories and builds](/platform/repositories) and [Connect Google Drive](/integrations/google-drive). **Indexing**, above, is that history for the repository you select.
 
 ## Memory
 
@@ -188,11 +200,13 @@ Go deeper: [Memory](/platform/memory) and the cookbooks [Remember incident lesso
 
 ## Next steps
 
-<HostedMcpCard />
-
 <Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/platform/quickstart">
+    Sign in, connect a repository and build its first graph.
+  </Card>
+  <HostedMcpCard />
   <Card title="Repositories and builds" icon="git-commit-horizontal" href="/platform/repositories">
-    Add and index repositories.
+    Add repositories, follow builds and reindex.
   </Card>
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
     Turn on graph-aware reviews.

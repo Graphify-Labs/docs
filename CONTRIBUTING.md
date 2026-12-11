@@ -6,7 +6,7 @@ This repo is the source for [docs.graphify.com](https://docs.graphify.com), a [M
 
 ```bash
 npx mint@latest dev            # http://localhost:3000
-npx mint@latest broken-links   # same link check CI runs
+npx -y mint@4.2.1152 broken-links  # same link check CI runs
 ```
 
 Run both from the repo root, where `docs.json` lives. Each PR also gets a Mintlify preview deployment, linked from the PR checks.
@@ -110,10 +110,10 @@ icon: "flask-conical"
 
 - **Graphify**: the hosted product. Never write "Graphify Cloud" or "Graphify Console". Say "hosted Graphify" only where you contrast it with Graphify CLI.
 - **Graphify CLI**: the open-source package on your machine. Use "Graphify CLI" in headings, nav, tab labels, setup steps and comparison tables, and "open-source Graphify" in running text. The PyPI package is `graphifyy` (two y's); the command is `graphify`.
-- **Console**: the web UI at [app.graphify.com](https://app.graphify.com). Not "dashboard", "Graphify app", or "Platform".
-- **Workspace**: where work lives in the console, either personal or a team workspace.
+- **Graphify app**: the web app at [app.graphify.com](https://app.graphify.com). Call it Graphify, or "the Graphify app" when you point at the UI. Not "console", "dashboard", or "Platform".
+- **Workspace**: where work lives in the Graphify app, either personal or a team workspace.
 - **Graphify GitHub App**: the GitHub integration.
-- Bold UI labels exactly as the console shows them: click **Repositories**.
+- Bold UI labels exactly as the app shows them: click **Repositories**.
 
 ## Screenshots
 
@@ -126,7 +126,7 @@ icon: "flask-conical"
 Every claim about product behaviour (labels, menus, limits, plan caps, commands, flags, MCP setup) must match the source:
 
 - Graphify CLI: the [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repo and `graphify --help`.
-- Graphify: the console source. Quote UI text as written.
+- Graphify: the app source. Quote UI text as written.
 - Pricing: [graphify.com/pricing](https://graphify.com/pricing).
 
 If you can't verify something, leave it out or flag it in the PR.

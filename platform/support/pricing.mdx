@@ -60,6 +60,9 @@ Usage is counted at the scope shown in each row. Workspace allowances are shared
 | Concurrent formal verification runs | 1 | 2 | 2 |
 | Wiki repositories | 1 | One per repository | One per repository |
 | Wiki refresh | At most once every 7 days | At most once per day | At most once per day |
+| Choose which branch to index (GitHub repositories) | No | Yes | Yes |
+
+**Choose which branch to index** lets a repository follow a branch other than its default, such as `staging`, one branch per repository. See [Choose which branch to index](/platform/repositories#choose-which-branch-to-index).
 
 **Uncapped** applies to graph size on Pro and Teams. Build, review, verification, and operational limits still apply.
 
@@ -195,6 +198,8 @@ Below the tiles are two cards about your own agents:
 ### Usage
 
 **Usage** shows PR reviews, verification runs, index builds, and group builds, each with what's left and when it resets. It also shows your graph size against your plan's cap. Limits reset on their own. At a limit, new work waits for the reset. Reaching a limit never adds a charge.
+
+When your workspace has a PR review limit, the account menu also shows **PR reviews** with how many are left and when they reset. Select it to open **Usage**. On Teams, only owners and admins see it.
 
 On Teams, **Team** shows **Developers** (seats used out of seats bought), **Using agents** (teammates who have made at least one agent call), and **Active** (teammates who used Graphify in the last 30 days).
 

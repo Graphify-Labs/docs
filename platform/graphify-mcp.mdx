@@ -10,6 +10,7 @@ icon: "plug"
 import { AddPill } from '/snippets/add-pill.jsx';
 import OfficialMcpSource from '/snippets/official-mcp-source.mdx';
 import { StartFreeCta } from '/snippets/start-free-cta.mdx';
+import AgentFeedbackNote from '/snippets/agent-feedback-note.mdx';
 
 Graphify MCP is the hosted server for your indexed repositories. Your coding agent queries the same code graph you see in the Graphify app: find symbols, follow callers, check impact, recall team Memory, and read pull request review status. Nothing runs on your machine. You sign in in the browser. There is no API key.
 
@@ -40,7 +41,7 @@ https://api.graphify.com/mcp
 Main setup lives in the console on the **Agents (MCP)** tab of **Connectors**. That page fills in the endpoint, shows **Agent connection status**, and offers starter tasks under **Try it on your repository** once a repository is indexed.
 
 <Note>
-You need a Graphify account, at least one repository with the status **Indexed**, and an MCP client that supports remote HTTP servers. If you don't have an account yet, you can start from your coding agent: add the server, sign in when it asks, then call `setup_status` and open the links it returns to create a workspace, connect GitHub, enable a repository, and wait for indexing. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing). Hosted Graphify lists 63 grammars.
+You need a Graphify account, at least one repository with the status **Indexed**, and an MCP client that supports remote HTTP servers. If you don't have an account yet, you can start from your coding agent: add the server, sign in when it asks, then call `setup_status` and open the links it returns to create a workspace, connect GitHub, enable a repository, and wait for indexing. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing). Hosted Graphify lists 68 grammars.
 </Note>
 
 ## Connect your client
@@ -195,7 +196,7 @@ Each review includes the repository, PR number and title, status (`queued`, `run
 - `gate`: `pass` or `advisory` (not a `passed` field)
 - Finding counts: `blocking_count`, `advisory_count`, and `findings_total`
 - `top_findings`: the top findings, worst severity first
-- `investigation`: the review's bug investigation, when it ran. `bug_count` counts confirmed bugs only, and `cleanup_count` counts cleanup suggestions. `possible_issue_count` counts possible issues the review couldn't confirm, and `unconfirmed_bug_count` counts the possible issues that are bug leads. `findings` lists bugs first, and each one's `evidence` says how it was checked: `needs_checking` marks a possible issue. `complete` is `false` when the investigation didn't finish. Possible issues never change the merge confidence score. See [Merge confidence score](/platform/reviews#merge-confidence-score).
+- `investigation`: the review's bug investigation, when it ran. `bug_count` counts confirmed bugs only, and `cleanup_count` counts cleanup suggestions. `findings` lists bugs first, and each one's `evidence` says how it was checked. Leads the review couldn't confirm are never listed or counted. `complete` is `false` when the investigation didn't finish. See [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 If the review is still queued or running, the response includes how many minutes it has been in flight and a hint to check again in about 20 to 30 minutes instead of polling continuously. See [Pull request reviews](/platform/reviews).
 
@@ -365,3 +366,5 @@ Seeing the tools doesn't prove repository access. The last step does. For test p
 <Visibility for="humans">
 <div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
 </Visibility>
+
+<AgentFeedbackNote />

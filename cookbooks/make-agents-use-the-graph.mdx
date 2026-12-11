@@ -175,7 +175,7 @@ An agent that finds a stale answer once stops trusting the graph. Make updates a
 
 <Tabs>
   <Tab title="Graphify">
-    A push to a repository's default branch starts a new index of that commit. Pushes to other branches don't update the graph, and a pull request doesn't build a second graph. In practice:
+    A push to a repository's default branch starts a new index of that commit. Pushes to other branches don't update the graph, unless you [choose which branch to index](/platform/repositories#choose-which-branch-to-index) on Pro, Teams, or Enterprise, and a pull request doesn't build a second graph. In practice:
 
     - Merge to the default branch often. Long-lived branches drift from the graph.
     - If a repository's row in **Repositories** shows **Out of date**, select **Reindex**.

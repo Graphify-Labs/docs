@@ -12,6 +12,12 @@ import TryCloudCard from '/snippets/try-cloud-card.mdx';
 
 When several people open pull requests against the same code, review order matters. Graphify reads your open PRs, maps each diff onto the code graph, and shows how much each one touches and which PRs collide. Your team reviews the risky ones first and merges in an order that avoids surprise conflicts.
 
+## Start with hosted Graphify
+
+Connect the agent to `https://api.graphify.com/mcp`. Sign-in is OAuth. There is no API key. For this job, run a review. The steps are [Review a pull request](/platform/reviews/review-a-pull-request).
+
+The rest of this page is the on-machine path. Use it when the user asks for an offline graph. It installs `graphifyy` and ranks open pull requests from a local graph.
+
 ## What you'll build
 
 - A dashboard of open PRs with CI status and graph impact.
@@ -20,7 +26,7 @@ When several people open pull requests against the same code, review order matte
 
 This recipe runs against the open-source [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository, which had 48 open PRs when this was written.
 
-## Setup
+## On your machine
 
 You need the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, and a graph of the repository:
 

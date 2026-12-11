@@ -7,7 +7,7 @@ surface: "cloud"
 icon: "triangle-alert"
 ---
 
-When an index build fails, Graphify shows a one-line reason on **Builds**, in the repository's row on **Repositories** and **Overview**, and where the graph would appear. **Learn more** opens the section below for that reason. If you can't fix the cause yourself, the line also has a **Contact support** link that opens an email with the build ID filled in.
+When an index build fails, Graphify shows a one-line reason on **Indexing**, in the repository's row on **Repositories** and **Overview**, and where the graph would appear. **Learn more** opens the section below for that reason. If you can't fix the cause yourself, the line also has a **Contact support** link that opens an email with the build ID filled in.
 
 A failed build never removes your last good graph. Graphify keeps serving the previous graph until a new build succeeds.
 
@@ -46,7 +46,7 @@ Common causes:
 - The repository holds only housekeeping files, such as a fresh repository with just a `.gitignore`, `.gitattributes`, or `.editorconfig`.
 - The files are in a language or format Graphify doesn't support, such as a file with no extension that isn't a recognized script or build file. See [supported languages](/open-source/features/languages).
 - The code is inside an archive, such as a `.zip`, `.tar.gz` or `.jar`. Graphify doesn't unpack archives, so extract the files and commit them instead.
-- The code lives on a branch other than the default branch. Graphify indexes the default branch only.
+- The code lives on a branch other than the one the repository indexes. By default, Graphify indexes the default branch. On Pro, Teams, and Enterprise, you can [choose which branch to index](/platform/repositories#choose-which-branch-to-index) for a GitHub repository.
 - A `.graphifyignore` file excludes every code file. See [Ignoring files](/open-source/configuration/ignoring-files).
 - On the Free plan, the repository has only documents. Free indexes code plus the README, so a documents-only repository has nothing in scope. Pro indexes every document.
 
@@ -168,7 +168,7 @@ The budget depends on your plan. A workspace owner can upgrade the plan in **Bil
 
 A later push to the default branch started a newer build, and that build replaced this one. Only the newest commit needs a graph.
 
-There's nothing to do. Check the newer build on **Builds**.
+There's nothing to do. Check the newer build on **Indexing**.
 
 ## Indexing turned off
 

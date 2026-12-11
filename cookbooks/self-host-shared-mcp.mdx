@@ -10,6 +10,8 @@ icon: "server-cog"
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
 
+This page runs the open-source MCP server in Docker with an API key. It is not hosted Graphify (`https://api.graphify.com/mcp`), and it is not an [Enterprise deployment](/enterprise/deployment). Use it only when the user asks for this on-machine server.
+
 The open-source MCP server usually runs on your machine over stdio, one per developer. Run it over HTTP instead and one server can answer every teammate and agent. This recipe runs it in Docker with an API key, behind TLS, and refreshes the graph without a restart.
 
 ## What you'll build

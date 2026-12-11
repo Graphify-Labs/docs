@@ -51,7 +51,7 @@ Tick the cards you want, or choose **Select all on this page**. The strip then s
 
 On a pull request card, confirmed evidence reads **Checked against the code** or **Confirmed by a test**. The Filters popover uses **Supported by code** and **Confirmed by test** for the same levels. **Not yet verified** is a claim nobody has checked yet. **Checked against the code** means the review traced the problem in the source. **Confirmed by a test** means a test reproduced it.
 
-Code that never had a caller shows here as **Unused code**. Code that had a caller, lost it in a known commit, and has stayed unused is listed under **No longer used** in [Repository health](/platform/insights/repository-health). Matching function bodies show as **Duplicate code**. Copies that later drifted apart are in **Copies out of sync** on that same page.
+Code with no recorded callers shows here as **Unused code**, and the same list appears per repository in [Repository health](/platform/insights/repository-health). Matching function bodies show as **Duplicate code**. Copies that later drifted apart are in **Copies out of sync** on that same page.
 
 ## Decide as a team, or hide for yourself
 
@@ -67,6 +67,10 @@ To see what you hid, set **Show** to **Hidden by me**.
 
 When the banner says **Some checks incomplete**, findings may be missing. Open it for each check's reason, such as "the scan reached its time limit", or look again after the next index. If you see "PR findings are not available on this deployment yet," use **Repository scans**.
 
+Each check in the banner names its repository. If a repository isn't in your repository list, its row reads "This repository isn't in your repository list. It may have been removed or disconnected." with **Open Repositories**, and a row with no name reads "Unknown repository". Open **Repositories** to see whether the repository is still connected.
+
+Findings leave out repositories whose Graphify GitHub App installation was suspended or uninstalled, so neither their checks nor their findings appear. Reinstall the Graphify GitHub App and they come back.
+
 When a finished unused-code or duplicate check couldn't read every language in the repository, the check reads **Partly checked** and names the languages it skipped. A line such as "12 symbols need more observation before a finding is confirmed." opens the list of symbols still being watched. See [What each check covers](/platform/insights#what-each-check-covers).
 
 Findings are advisory. They don't block a merge. To fail the Graphify check on a confirmed P0 or P1, see [Fail on confirmed P0/P1](/platform/reviews).
@@ -75,7 +79,7 @@ Findings are advisory. They don't block a merge. To fail the Graphify check on a
 
 <Columns cols={2}>
   <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
-    Code that lost its last caller, and copies that drifted apart.
+    Unused code, and copies that drifted apart.
   </Card>
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
     Where pull request findings come from.

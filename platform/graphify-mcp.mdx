@@ -193,7 +193,7 @@ For one PR, the tool returns a `review` object (or `null` with a message if Grap
 
 Each review includes the repository, PR number and title, status (`queued`, `running`, `completed`, `failed`, or `cancelled`), and whether a newer push superseded it. A completed review also includes:
 
-- `gate`: `pass` or `advisory` (not a `passed` field). It reads `pass` only when the review passed and read every changed file it could review. A review that asks for fixes, ended without a verdict, or left changed files unread reads `advisory` instead.
+- `gate`: `pass` or `advisory` (not a `passed` field). It reads `pass` only when the review passed and read every changed file it could review. A review that asks for fixes, ends without a verdict, or leaves changed files unread reads `advisory` instead.
 - `coverage_complete`: `true` when the review finished and read every changed file it could review. Files it doesn't review, such as docs, don't count against it. It matches `investigation.complete` when the bug investigation ran.
 - Finding counts: `blocking_count`, `advisory_count`, and `findings_total`. `findings_total` counts the review's confirmed bugs and cleanup suggestions plus the static checks' findings.
 - `top_findings`: the top findings, worst severity first

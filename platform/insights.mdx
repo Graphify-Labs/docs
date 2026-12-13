@@ -10,7 +10,7 @@ icon: "chart-line"
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 
-**Code Insights** shows what needs attention across your repositories and why: unused code, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt for my agent**.
+**Code Insights** shows what needs attention across your repositories and why: unused code, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt**.
 
 <Note>
 **Use Code Insights when** you want one place to see unused code, risky copies, architecture changes, and dependency drift across repositories, before you or your agent start a cleanup.
@@ -61,15 +61,20 @@ For unused code, a line such as "12 symbols need more observation before a findi
 
 ## Hand an insight to your agent
 
-Every card in [Findings](/platform/insights/findings) and [Repository health](/platform/insights/repository-health), and each row in [Version drift](/platform/insights/dependencies), has **Copy fix prompt for my agent**. Paste it into Claude Code, Cursor, Codex or any coding agent. The prompt includes:
+Every card in [Findings](/platform/insights/findings) and [Repository health](/platform/insights/repository-health), and each row in [Version drift](/platform/insights/dependencies), has **Copy fix prompt**. Paste it into Claude Code, Cursor, Codex or any coding agent. A repository finding's prompt includes:
 
-- the repository, and the Git revision that was analyzed
-- the file, lines and commit behind the insight
-- what the insight can't tell you, such as dynamic use
-- numbered investigation steps, ending with running the existing tests
-- an instruction not to delete code, apply a change, or open a pull request until you say so
+- the repository, and the commit that was analyzed
+- **What Graphify verified**, such as "has 0 incoming references" for unused code
+- **Where**: the file, lines and symbol
+- **What Graphify did not check**, such as dynamic use or callers outside the repository
+- **Leave the code as it is if**, with the reasons to keep the code, such as a use found by a search, an export or generated code
+- numbered **Steps**: confirm the repository and commit, check the code, stop if a reason to leave it applies, otherwise make the change, then run the existing tests
+- **Rules**, including "Don't commit, push or open a pull request."
+- a **Report** whose first line is `DECISION:`, followed by the reason, the files changed, the commands run and what the agent couldn't check
 
-The prompt works without Graphify MCP. If your agent is connected to [Graphify MCP](/platform/graphify-mcp), it scopes its graph queries to that repository. Before removing or merging code, have it list the callers:
+The decision values depend on the insight: `REMOVED` or `KEPT` for unused code, `MERGED` or `LEFT AS IS` for duplicate code, `UPDATED` or `LEFT AS IS` for copies out of sync, `FIXED` or `LEFT AS IS` for new cross-module dependencies, and `PROPOSED` or `LEFT AS IS` for version drift. The version drift prompt asks the agent to propose a target version and an upgrade order, without editing manifests or lockfiles.
+
+The prompt has no Graphify MCP setup. It works from the code in your checkout. If your agent is connected to [Graphify MCP](/platform/graphify-mcp), you can also ask it to list the callers before you remove or merge code:
 
 ```text
 Use graphify_callers on parse_date in this repository. Then use graphify_impact on each copy and tell me which callers would change if I merge them into one function.
@@ -106,7 +111,7 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
     Graphify lists code with no recorded callers in its completed usage checks as **Unused code**. You see it in [Findings](/platform/insights/findings) and, for one repository at a time, in [Repository health](/platform/insights/repository-health). Both read the same list, so they match.
   </Accordion>
   <Accordion title="Is it safe to delete code listed under Unused code?">
-    Check first. Graphify can't see code outside your indexed repositories, such as a plugin or another team's service. Search for dynamic use and run the tests. **Copy fix prompt for my agent** asks your agent to investigate before it changes anything. See [Repository health](/platform/insights/repository-health).
+    Check first. Graphify can't see code outside your indexed repositories, such as a plugin or another team's service. Search for dynamic use and run the tests. **Copy fix prompt** gives your agent what Graphify verified, the reasons to leave the code as it is, and steps to check the code before it removes anything. See [Repository health](/platform/insights/repository-health).
   </Accordion>
   <Accordion title="What is the difference between duplicate code and copies out of sync?">
     **Duplicate code** means function bodies match today. **Copies out of sync** means they used to match and one changed while the others didn't, which is often a fix that reached only one copy.

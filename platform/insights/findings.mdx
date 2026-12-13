@@ -19,7 +19,7 @@ If some repository scans didn't finish, a banner at the top reads **Some checks 
 | **Duplicate code** | A type badge with a count such as "3 locations", a title, a description of the match, the repository and the file. | Compare their callers before you change one of them. |
 | Pull request findings | A severity word (**Critical**, **High**, **Medium**, or **Low**), **PR #n**, the evidence label when the finding was confirmed, a relative time, the path and line, and the title and description. | The evidence, then the code. |
 
-Every card has **Copy fix prompt for my agent**. Paste it into your coding agent. The prompt tells the agent to investigate first and not to change code until you say so. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
+Every card has **Copy fix prompt**. Paste it into your coding agent. For unused or duplicate code, the prompt lists what Graphify verified, what it didn't check, when to leave the code as it is, and numbered steps, and asks the agent to end with a `DECISION:` line. It tells the agent not to commit, push or open a pull request. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
 ## Copy several findings at once
 

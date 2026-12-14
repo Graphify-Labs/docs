@@ -21,15 +21,27 @@ Graphify supports a growing set of languages and input formats. Parser coverage 
 | Terraform / HCL | `.tf`, `.tfvars`, `.hcl` | Install `terraform`; the graph describes source configuration, not a Terraform plan. |
 | OCaml / Common Lisp | `.ml`, `.mli`, `.lisp`, `.cl` | Install `ocaml` or `commonlisp`. |
 | Robot Framework | `.robot`, `.resource` | Install `robot`; uses the official Robot parser. |
+| R | `.r` | Install `r`. |
+| Erlang | `.erl`, `.hrl`, `.escript` | Install `erlang`. |
+| Solidity | `.sol` | Install `solidity`. |
+| VB.NET | `.vb` | Install `vbnet`. |
+| Pascal / Delphi | `.pas`, `.dpr`, `.dpk` and other Pascal forms | Install `pascal` for AST extraction. Without it, Graphify uses a regex extractor. |
+| BYOND DreamMaker | `.dm`, `.dme` | Install `dm`. On Linux and macOS this may build from source, which needs a C compiler and `python3-dev`. |
 | Salesforce Apex | `.cls`, `.trigger` | Regex-based extraction. |
 | Shopify theme / Liquid | `.liquid` templates; theme JSON and CSS only inside a theme root | Built-in Liquid extractor. Theme JSON is linked only when the file sits under a folder that contains `layout/theme.liquid`, so ordinary `.css` and `.json` files are unchanged. |
 | Package and MCP manifests | `pyproject.toml`, `go.mod`, `pom.xml`, MCP JSON files | Packages, dependency edges, and server configuration context. |
+
+To install every extra at once, run `pip install "graphifyy[all]"`.
 
 Graphify indexes `.sql` files and works best with PostgreSQL and T-SQL style SQL. Oracle PL/SQL packages and Oracle file types such as `.pls`, `.pks`, `.pkb`, and `.pck` aren't supported yet. To read a live database schema, see [Databases](/open-source/features/databases), which supports Postgres.
 
 Graphify parses framework code as the language it's written in. A Django or FastAPI app is Python, a Spring or Micronaut app is Java or Kotlin, a Flutter app is Dart, and an egui app is Rust. How much framework-specific wiring shows up in the graph varies, as the table notes. For a worked run on real FastAPI and Django apps, with the commands and output, see [Map a FastAPI or Django app](/cookbooks/fastapi-and-django).
 
-Files with an extension that isn't in the [file extensions](#file-extensions) list, such as Redscript `.reds` files, aren't parsed; Graphify skips them. If an unlisted extension holds code in a supported language, map it to that language in [`.graphifyrc`](/open-source/configuration/graphifyrc).
+Files with an extension that isn't in the [file extensions](#file-extensions) list, such as Redscript `.reds` files, aren't parsed; Graphify skips them. If an unlisted extension holds code in a supported language, map it to that language in [`.graphifyrc`](/open-source/configuration/graphifyrc). The mapping only works for languages Graphify already supports.
+
+<Card title="Don't see your language?" icon="git-pull-request" href="https://github.com/Graphify-Labs/graphify/issues">
+  Open an issue to request it, or add support yourself with a pull request on the [Graphify CLI repo](https://github.com/Graphify-Labs/graphify). Language extractors live in `graphify/extractors/`, and [CONTRIBUTING.md](https://github.com/Graphify-Labs/graphify/blob/v8/CONTRIBUTING.md) explains how to contribute.
+</Card>
 
 ## Python
 
@@ -116,6 +128,8 @@ python -c "import graphify.detect as d; print(sorted(d.CODE_EXTENSIONS))"
 **Does Graphify support Ruby and Rails?** Yes. Graphify parses `.rb` and `.rake` files and extracts classes, modules, methods, singleton methods, inheritance, and mixins. A Rails app is Ruby, so those structures in models, controllers, and concerns become nodes you can query. See [Ruby](#ruby) for coverage of routes, associations, and metaprogramming.
 
 **Why did `pyproject.toml` yield no symbols?** It's classified as code but contributes package metadata rather than functions or classes.
+
+**What if my language isn't supported?** If your files use an unlisted extension but are written in a language Graphify supports, map that extension in [`.graphifyrc`](/open-source/configuration/graphifyrc). If Graphify doesn't support the language itself, open an issue or a pull request on the [Graphify CLI repo](https://github.com/Graphify-Labs/graphify).
 
 ## Next steps
 

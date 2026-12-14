@@ -109,9 +109,9 @@ If your workspace has **Wiki**, open it to read about each code area in plain la
 
 ## Step 7: Hand the findings to your agent
 
-Open a finding and select **Copy task for my agent**. Use **Preview or edit the task** first if you want to add context. After you copy it, the Console confirms that no code was changed.
+Open a finding and select **Copy fix prompt**. Use **Preview or edit the task** first if you want to add context.
 
-The copied task tells your agent not to delete code, apply a change, open a pull request, or merge anything without your separate instruction. It asks the agent to return its investigation and a proposed next step first. Paste it into your agent, read what it finds, and only then approve the change.
+The copied prompt lists what Graphify verified, what it didn't check, and when to leave the code as it is. It tells your agent not to commit, push or open a pull request, and to end with a report whose first line is `DECISION:`. Paste it into your agent, read the report, and review the change before you commit it.
 
 For your agent to check callers against the graph while it works, connect it to the [hosted MCP server](/platform/graphify-mcp) and follow [Make your agent use the graph](/cookbooks/make-agents-use-the-graph).
 
@@ -138,7 +138,7 @@ You read your graph from the top down: its code areas, its most connected code, 
     Python, JavaScript and TypeScript.
   </Accordion>
   <Accordion title="Is it safe to let an agent delete code?" icon="shield-check">
-    The copied task tells the agent not to delete or change anything without your separate instruction. Check dynamic lookups first.
+    The copied prompt lists the reasons to leave the code as it is and tells the agent not to commit, push or open a pull request. Check dynamic lookups first, and review the change before you commit it.
   </Accordion>
 </AccordionGroup>
 

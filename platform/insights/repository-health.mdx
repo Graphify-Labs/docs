@@ -13,13 +13,13 @@ When a section has nothing to show yet, **Unused code** and **Copies out of sync
 
 <img src="/images/platform/insights/repository-health-light.webp" alt="Code Insights Repository health tab showing Unused code for Graphify-Labs/graphify" width="1479" height="1053" className="block h-auto w-full rounded-lg" />
 
-Each listed item has **Copy fix prompt for my agent**. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
+Each listed item has **Copy fix prompt**. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
 ## Unused code
 
 **What it means.** Code with no recorded callers in the completed usage checks. This is the same list and the same check as **Unused code** in [Findings](/platform/insights/findings), filtered to the repository you picked, so the two pages agree.
 
-**What you see.** Cards look as they do in Findings, newest first, each with **Copy fix prompt for my agent**. If the check is still watching some symbols, a line such as "12 symbols need more observation before a finding is confirmed." opens the list. When there are more findings than the section lists, **All unused code in Findings** opens the rest.
+**What you see.** Cards look as they do in Findings, newest first, each with **Copy fix prompt**. If the check is still watching some symbols, a line such as "12 symbols need more observation before a finding is confirmed." opens the list. When there are more findings than the section lists, **All unused code in Findings** opens the rest.
 
 **Empty states.** An empty list says what the check did:
 
@@ -30,7 +30,7 @@ Each listed item has **Copy fix prompt for my agent**. See [Hand an insight to y
 
 **Status.** When the check didn't cover everything, the section shows a status such as **Partly checked** with the reason, for example "Couldn't confirm every file was checked." These are the same words Findings uses.
 
-**What to do.** Check for dynamic or outside use, such as another service or a plugin, before you remove anything. Then hand it to your agent with **Copy fix prompt for my agent**.
+**What to do.** Check for dynamic or outside use, such as another service or a plugin, before you remove anything. Then hand it to your agent with **Copy fix prompt**.
 
 ## Copies out of sync
 

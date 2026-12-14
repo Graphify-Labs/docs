@@ -33,9 +33,9 @@ When some manifests aren't read yet, a note names them, for example "Gradle (3 f
 - When one repository is selected, the list says "Packages in this repository that are pinned to a different version in another repository."
 - When **All repositories** is selected, it says "Packages pinned to different versions in different repositories."
 
-Each row lists every version, the repositories pinned to that version, and **Copy fix prompt for my agent**.
+Each row lists every version, the repositories pinned to that version, and **Copy fix prompt**.
 
-**What to do.** Start with **Version drift**. Agree on one version, then ask your agent to update each repository and run its tests. The fix prompt tells the agent to investigate first and not to change code until you say so. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
+**What to do.** Start with **Version drift**. Agree on one version, then ask your agent to update each repository and run its tests. The fix prompt asks the agent to check the versions, then propose a target version and an upgrade order, or leave them as they are. It tells the agent not to edit manifests or lockfiles, and to end with `DECISION: PROPOSED` or `DECISION: LEFT AS IS`. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
 If the tab says dependencies aren't available yet, wait for the next index, or check the build on [Repositories](/platform/repositories).
 

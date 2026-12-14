@@ -1,7 +1,7 @@
 ---
 title: "Plans and pricing"
 sidebarTitle: "Plans and pricing"
-description: "Free plan for up to 3 repositories, no card required. Compare Free, Pro, Teams, and Enterprise pricing, allowances, and billing."
+description: "Free, Pro, Teams, and Enterprise prices. The Free plan needs no card. Allowances and billing each have their own page."
 keywords: ["free pro teams enterprise", "plans and pricing", "14-day trial", "billing"]
 surface: "both"
 hideFooterPagination: true
@@ -11,231 +11,75 @@ icon: "credit-card"
 Free, Pro, and Teams are plans for Graphify, the hosted product at app.graphify.com. We run it for you, so there's nothing to deploy. Enterprise is a separately scoped offering for organizations that need their own deployment and commercial terms.
 
 <Note>
-  Prices and hosted allowances below match the current [pricing plans](https://graphify.com/pricing?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing), updated November 13, 2026. Check your workspace's **Billing** page and checkout for the plan and offer available to you. Enterprise pricing and capacity are agreed with your account team.
+  Prices below match the current [pricing plans](https://graphify.com/pricing?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing), updated November 13, 2026. What each plan includes is on [Plan allowances](/platform/support/allowances). How to change a plan you already have is on [Billing](/platform/support/billing). Check your workspace's **Billing** page and checkout for the plan and offer available to you.
 </Note>
 
 ## Choose a plan
 
-| Plan | Best fit | Where it runs |
-| --- | --- | --- |
-| **Free** | One developer getting started, with no card required. Up to 3 indexed repositories. | Graphify |
-| **Pro** | One developer who needs uncapped graphs and higher build, review, and verification limits. | Graphify |
-| **Teams** | A team sharing repository graphs, central billing, and a dedicated Slack support channel. Minimum 2 seats. | Graphify |
-| **Enterprise** | An organization requiring self-hosting, enterprise identity, GitHub Enterprise, and negotiated terms. | Your infrastructure; deployment scoped with Graphify |
+The price on each card is the yearly rate, shown per month. Monthly and quarterly prices are in [Every price](#every-price).
+
+<CardGroup cols={2}>
+  <Card title="Free · $0" icon="gift" href="https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing">
+    For one developer getting started. No card. Up to 3 repositories.
+  </Card>
+  <Card title="Pro · $10 a month" icon="star" href="https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing">
+    Billed yearly ($120 a year), for one developer. A 14-day trial needs a card.
+  </Card>
+  <Card title="Teams · $20 a seat" icon="users" href="https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing">
+    Each month, billed yearly, for the first 100 teams. For a team sharing one workspace. At least 2 seats.
+  </Card>
+  <Card title="Enterprise · Custom" icon="building" href="https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing">
+    For an organization that needs its own deployment, enterprise sign-in, and a negotiated agreement.
+  </Card>
+</CardGroup>
+
+Teams needs at least 2 seats. The $20 price is the first-100-teams yearly rate. The standard yearly rate is $28 a seat each month. A Teams total is the per-seat price times the number of seats. Checkout confirms which offer you get.
+
+<TeamsTotal />
 
 [Open-source Graphify](/open-source/quickstart), the `graphifyy` package on your machine, is a separate, free Apache 2.0 tool. It runs locally without a Graphify account. A hosted subscription is not required to use it.
 
-## Subscription prices
+## Every price
 
-All prices below are in USD. You can pay for Pro and Teams monthly, quarterly, or annually. Quarterly is charged once every 3 months, and annual once a year.
+All prices below are in USD. You can pay for Pro and Teams monthly, quarterly, or annually. Quarterly is charged once every 3 months, and annual once a year. The cards above use the annual rate.
 
-| Plan | Monthly billing | Quarterly billing | Annual billing |
-| --- | --- | --- | --- |
-| **Free** | $0 | $0 | $0 |
-| **Pro** | \$15/month | \$36/quarter (\$12/month equivalent) | \$10/month equivalent (\$120/year) |
-| **Teams (first 100 teams offer)** | \$29/seat/month | \$72/seat/quarter (\$24/seat/month equivalent) | \$20/seat/month equivalent (\$240/seat/year) |
-| **Teams (standard price)** | \$40/seat/month | \$96/seat/quarter (\$32/seat/month equivalent) | \$28/seat/month equivalent (\$336/seat/year) |
-| **Enterprise** | Custom quote | Custom quote | Custom quote |
+<Tabs>
+  <Tab title="Annual">
+    | Plan | Annual billing |
+    | --- | --- |
+    | **Free** | \$0 |
+    | **Pro** | \$10/month equivalent (\$120/year) |
+    | **Teams (first 100 teams offer)** | \$20/seat/month equivalent (\$240/seat/year) |
+    | **Teams (standard price)** | \$28/seat/month equivalent (\$336/seat/year) |
+    | **Enterprise** | Custom quote |
 
-Teams requires at least **2 seats**. At the introductory annual rate, that is \$480/year for two seats; at the standard annual rate, it is \$672/year. Availability of the first-100-teams offer is confirmed at checkout.
+    Teams requires at least **2 seats**. At the introductory annual rate, that is \$480/year for two seats; at the standard annual rate, it is \$672/year. Availability of the first-100-teams offer is confirmed at checkout.
+  </Tab>
+  <Tab title="Quarterly">
+    | Plan | Quarterly billing |
+    | --- | --- |
+    | **Free** | \$0 |
+    | **Pro** | \$36/quarter (\$12/month equivalent) |
+    | **Teams (first 100 teams offer)** | \$72/seat/quarter (\$24/seat/month equivalent) |
+    | **Teams (standard price)** | \$96/seat/quarter (\$32/seat/month equivalent) |
+    | **Enterprise** | Custom quote |
+  </Tab>
+  <Tab title="Monthly">
+    | Plan | Monthly billing |
+    | --- | --- |
+    | **Free** | \$0 |
+    | **Pro** | \$15/month |
+    | **Teams (first 100 teams offer)** | \$29/seat/month |
+    | **Teams (standard price)** | \$40/seat/month |
+    | **Enterprise** | Custom quote |
+  </Tab>
+</Tabs>
 
 ### Free trial
 
 Pro and Teams include a **14-day free trial** the first time your workspace subscribes. Each workspace gets one trial. Start it at [signup](https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing) or from **Billing** (a card is required for the trial). When the trial ends, the plan renews as a paid subscription unless you cancel before then; a cancelled trial returns the workspace to Free. Upgrading an existing Pro subscription to Teams doesn't start a new trial. At checkout, pick monthly, quarterly, or annual billing. The trial works the same way for each.
 
-The Free plan stays free with no card, within the allowances below.
-
-## Hosted plan allowances
-
-Usage is counted at the scope shown in each row. Workspace allowances are shared across the workspace; the pricing page does not describe them as a separate allowance for every purchased seat.
-
-| Allowance | Free | Pro | Teams |
-| --- | --- | --- | --- |
-| Indexed repositories | 3 | Unlimited | Unlimited shared |
-| Graph nodes per repository | 25,000 | Uncapped | Uncapped |
-| Push-triggered graph builds per repository | 10/day | 100/day | 100/day |
-| PR reviews per workspace | 15/month | 400/day | 700/day |
-| Concurrent PR reviews | 2 | 10 | 20 |
-| Formal verification runs per workspace | 1/day | 400/day | 800/day |
-| Concurrent formal verification runs | 1 | 2 | 2 |
-| Wiki repositories | 1 | One per repository | One per repository |
-| Wiki refresh | At most once every 7 days | At most once per day | At most once per day |
-| Choose which branch to index (GitHub repositories) | No | Yes | Yes |
-
-**Choose which branch to index** lets a repository follow a branch other than its default, such as `staging`, one branch per repository. See [Choose which branch to index](/platform/repositories#choose-which-branch-to-index).
-
-**Uncapped** applies to graph size on Pro and Teams. Build, review, verification, and operational limits still apply.
-
-On the Free plan, the first repository you index gets a wiki. Other indexed repositories still get a graph, Ask, and agents. The empty state on those repositories reads **No wiki for this repository on the Free plan**. After that first wiki is built, it refreshes at most once every 7 days. On Pro and Teams, each indexed repository gets a wiki, and it refreshes at most once per day after 00:00 UTC. A reindex in between still refreshes the graph. See [Wiki](/platform/wiki).
-
-Every hosted plan, including Free, includes [Code Insights](/platform/insights): unused code, copies out of sync, architecture changes, dependency versions, and the checks behind merged pull requests.
-
-On Free, if a repository's newest build goes over the graph-node allowance, Graphify keeps serving the last graph that fit and shows **Showing an older graph** on that repository's graph page until you upgrade. Agents connected over MCP, including Claude, read from that older graph, so their answers can miss your latest changes. To upgrade, open **Billing** in your Graphify workspace and choose Pro.
-
-Pro also reads your documents in depth and gets early access to the Jira, Confluence, Sentry AI SRE, Google Drive and Vercel connectors. Sentry AI SRE drafts fixes from Sentry issues. Each connector opens to paid workspaces as it becomes ready, and some aren't ready yet, so check [Connectors](/platform/connectors) for what you can use today. Teams has everything in Pro, plus shared graphs, one bill for the team and a **dedicated Slack support channel**. See the [Graphify introduction](/platform/overview) for graphs, Wiki, reviews, formal verification, Learning, and agent memory, and [Code Insights](/platform/insights) for codebase health.
-
-### Inactive Free workspaces
-
-A Free workspace that is more than 7 days old pauses after 7 days with no use. While it's paused, Graphify stops indexing, linked-graph builds, and PR reviews for that workspace.
-
-<Info icon="circle-pause">
-Pausing doesn't delete anything. Your existing graphs stay readable, and you can resume at any time.
-</Info>
-
-<AccordionGroup>
-  <Accordion title="What counts as use" icon="activity">
-    Any of these keeps a workspace active: a member signing in to the app, an agent calling the hosted MCP server, or someone asking a question in Ask.
-  </Accordion>
-  <Accordion title="How to resume" icon="play">
-    Open **Repositories** and click **Resume** on the **Workspace paused** banner. Owners, admins, and members can resume; billing-only members can't. A paused workspace doesn't resume by itself.
-  </Accordion>
-  <Accordion title="What happens after you resume" icon="refresh-cw">
-    Graphify queues a catch-up build for each repository that changed while the workspace was paused, so your graphs come back up to date.
-  </Accordion>
-</AccordionGroup>
-
-Pro and Teams workspaces don't pause for inactivity.
-
-### Build concurrency
-
-All hosted plans allow **1 index build at a time per repository** and **10 across a workspace**. PR reviews and formal verification runs have the plan-specific concurrency limits shown above.
-
-### Rate and memory limits
-
-Ask, query, and MCP requests have per-minute limits, and agent memory has daily and per-repository limits. They are the same on every hosted plan. See [Rate limits and plan limits](/platform/support/rate-limits) for the numbers, what a `429` looks like, and how to retry.
-
-## Enterprise
-
-Enterprise runs Graphify on your own infrastructure, with enterprise identity and negotiated terms. It is in **early access**. Deployment, capacity, and price are scoped with your account team, not bought at checkout. The setup guide is [Graphify Enterprise](/enterprise/overview).
-
-| Area | What Enterprise includes |
-| --- | --- |
-| Deployment | Self-hosted on your infrastructure. Bring BYOC, VPC, on-premises, or air-gapped requirements to the scoping call. |
-| Repositories | Unlimited. Capacity is sized for your deployment; the hosted allowances above are not Enterprise guarantees. |
-| Identity and code host | SSO/SAML and GitHub Enterprise support. |
-| Workflows | Repository graphs, graph-aware PR review, and formal verification. |
-| Support | A dedicated Slack support channel. Response times, coverage hours, and any SLA are agreed in the contract. |
-| Commercial | Per developer seat, custom quote. Custom invoicing, payment terms, DPA, and terms of service. |
-
-### Data and compliance
-
-In a self-hosted deployment, ingested code and graph data stay in your infrastructure, and retention follows your own policy. Plan the whole data path: code hosts, identity provider, model endpoints, connected assistants, and CI. An external coding assistant still follows its own provider's terms.
-
-Graphify does not train models on your code. Graphify's SOC 2 Type II engagement has started, and the audit is in progress. The [Trust Center](https://trust.graphify.com) lists the engagement letter, the October 2026 penetration test report, controls and subprocessors. See the [Security page](https://graphify.com/security?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing) and [Security and data handling](/platform/support/security) for the hosted service.
-
-### Prepare for the scoping call
-
-| Bring | Why it helps |
-| --- | --- |
-| Developer count and expected growth | Scopes seats and rollout phases. |
-| Code hosts, repository count, languages, and sizes | Sets integration and indexing requirements. |
-| PR volume and CI or verification workflows | Sizes workload and concurrency. |
-| Cloud or on-premises environment, regions, network limits | Defines deployment and data residency. |
-| Identity provider and access rules | Scopes SSO, administration, and offboarding. |
-| Security questionnaire, audit needs, retention policy, DPA | Gives your reviewers a concrete list of controls to check. |
-
-A typical evaluation runs in four steps: scope the deployment, agree success measures on representative repositories, pilot with one team, then complete security review and procurement before you add more teams.
-
-<Card title="Discuss Enterprise" icon="building-2" href="https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing">
-  Share your team size, infrastructure, and workflows with the enterprise team.
-</Card>
-
-## Dedicated Slack support
-
-Both **Teams** and **Enterprise** include a **dedicated Slack support channel**.
-
-| Plan | Included support |
-| --- | --- |
-| **Teams** | Dedicated Slack support channel. |
-| **Enterprise** | Dedicated Slack support channel; any additional support commitments are agreed with your account team. |
-
-## Billing and subscription management
-
-Open **Billing** in your [Graphify workspace](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing). It has four tabs:
-
-| Tab | What it shows |
-| --- | --- |
-| **Overview** | Your current plan, what you pay, and **What Graphify did** in this workspace. |
-| **Usage** | Your limits, how much of each you've used, and when each one resets. |
-| **Plans** | Free, Pro, Teams, and Enterprise side by side, with **Monthly**, **Quarterly**, and **Annual** prices. |
-| **Invoices & payment** | Your card and billing details, and past invoices. |
-
-A dot on **Usage** means a limit is near or reached.
-
-### Overview
-
-The current plan shows what you pay. For owners, admins, and billing members on a paid plan, this is the amount Stripe will charge, including any discount. A discount appears on its own **Discount** line with its name and terms, and the price before the discount is struck through. If Stripe can't be reached, the page shows the list price and says so, with **Retry amount**.
-
-The plan also shows a short renewal line when it applies:
-
-- **Trial ends:** and the date during a trial.
-- **Next charge** with the amount and date, or **Ends at the end of this period** if you've cancelled. Owners, admins, and billing members see this on a paid plan.
-- **Next renewal:** and the date, for other members on a paid plan that's still set to renew.
-- **Canceled. Does not renew** after the subscription has ended.
-
-A Free plan with no subscription omits this line.
-
-On Free, Overview lists your allowances with what you've used, such as **2 of 3** repositories, and marks any that are **Near limit** or **At limit**. Its **Graph size** row compares your largest repository with the per-repository cap and names that repository. It suggests Teams when more than one person is using the workspace. **Compare plans** opens **Plans**.
-
-### What Graphify did
-
-**What Graphify did** counts this workspace's activity over the last 7, 14, or 30 days. Pick the range in **Time range**.
-
-| Tile | Counts |
-| --- | --- |
-| **PR reviews** | Reviews Graphify completed in this workspace. |
-| **Agent queries** | Agent calls and graph queries from everyone in this workspace. |
-| **Repos kept current** | Repositories with a fresh index in this period. |
-| **Memories saved** | Shared memories saved for the team, and how often agents recalled them. |
-
-Each tile opens the page behind it. A new workspace sees three first steps instead: **Index a repository**, **Connect your agent**, and **Get your first PR review**.
-
-Below the tiles are two cards about your own agents:
-
-- **Your agents called Graphify.** How many times your agents called Graphify in the last 7 days, across all your workspaces. With no calls yet, it links to **Connect your agent**.
-- **Token savings.** How many tokens your agents' Graphify answers used in this workspace, compared with reading the same source files directly. It is not your model bill. It shows **Not measured yet** until your agents have queried Graphify here.
-
-### Usage
-
-**Usage** shows PR reviews, verification runs, index builds, and group builds, each with what's left and when it resets. On Free, **Graph size** compares your largest repository with the per-repository cap and names that repository. If that repository's newest build went over the cap, the tile says the newest graph wasn't published. On plans without a graph cap, it shows the workspace total. Limits reset on their own. At a limit, new work waits for the reset. Reaching a limit never adds a charge.
-
-When your workspace has a PR review limit, the account menu also shows **PR reviews** with how many are left and when they reset. Select it to open **Usage**. On Teams, only owners and admins see it.
-
-On Teams, **Team** shows **Developers** (seats used out of seats bought), **Using agents** (teammates who have made at least one agent call), and **Active** (teammates who used Graphify in the last 30 days).
-
-Owners and admins also see **Agents**: the agents with the most MCP calls in this workspace over the last 30 days, from all members and workspace API tokens. The full list is on [Connectors](/platform/connectors#see-which-agents-call-graphify).
-
-### Who can do what
-
-| Action | Owner | Billing | Admin | Member |
-| --- | --- | --- | --- | --- |
-| See the plan, usage, and activity | Yes | Yes | Yes | Yes |
-| See the amount Stripe will charge | Yes | Yes | Yes | No, sees the list price |
-| Open **Manage billing** (the Stripe billing portal) | Yes | Yes | No | No |
-| See invoices | Yes | Yes | No | No |
-| Change how often you pay | Yes | Yes | No | No |
-| Upgrade, buy seats, or **Manage teams** | Yes | Yes | No | No |
-
-If you don't have access, the button stays visible but greyed out, and hovering it shows **Only the owner or a billing member can change billing.** Invoices show **Only the owner or a billing member can see invoices.** When every Teams seat is in use, only the Owner can add a seat while inviting someone or approving an access request.
-
-Use the billing portal for payment details, invoices, and cancellation.
-
-### Change how often you pay
-
-Your current plan says how you're billed, such as **Billed monthly**. To change it, use **Switch to quarterly**, **Switch to annual**, or **Switch to monthly** on **Billing**.
-
-- **A longer period starts now.** Graphify shows the prorated amount due first. Choose **Confirm and pay** to switch, and the new period starts right away. Doing this during a trial ends the trial.
-- **A shorter period waits.** It takes effect at the end of the current period, with no refund. Until then, the plan shows **Switches to** and the date. **Cancel scheduled change** keeps your current period.
-
-Moving between Pro and Teams keeps how often you pay. If a plan downgrade is already scheduled, cancel it before you change your billing period.
-
-### Failed payment
-
-If a paid payment fails, the workspace stays open during a grace period. A banner explains what to do and, when the backend has a deadline, when to update the card. Owners and billing members can update payment; everyone else is asked to check with an owner.
-
-### Cancel a paid plan
-
-Paid subscriptions renew until cancelled. Under the standard [Terms of Service](https://graphify.com/terms?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing), cancellation takes effect at the end of the current billing period, and paid fees are non-refundable except where required by law. After that, the workspace stays usable on the Free plan (within Free allowances). If a Teams subscription has ended, **Billing** shows **Resubscribe to Teams**. The page says your members and shared graphs are still here. Choose how many developers to restart it with. Owners and billing members can resubscribe. Everyone else sees **Ask the workspace owner to resubscribe to Teams.** Review the confirmation shown when changing a plan or seat count. Enterprise invoicing and changes follow the agreement with your account team.
+The Free plan stays free with no card, within the [allowances](/platform/support/allowances).
 
 ## Open-source and startup programs
 
@@ -250,21 +94,34 @@ Paid subscriptions renew until cancelled. Under the standard [Terms of Service](
 
 ## Common questions
 
-### Do I need Enterprise for formal verification?
+<AccordionGroup>
+  <Accordion title="Do I need Enterprise for formal verification?">
+    No. Formal verification is also part of Graphify, with the hosted allowances on [Plan allowances](/platform/support/allowances). Enterprise adds the deployment, identity, support, and commercial arrangements on [Enterprise](/platform/support/enterprise-plans).
+  </Accordion>
+  <Accordion title="Should we choose Teams or Enterprise?">
+    Choose Teams for a hosted workspace with shared graphs, central billing, and a dedicated Slack support channel. Discuss Enterprise if you need your own infrastructure, SSO/SAML, GitHub Enterprise support, or negotiated procurement terms.
+  </Accordion>
+  <Accordion title="Does buying more seats increase every usage limit?">
+    The [allowances](/platform/support/allowances) have repository, workspace, and request scopes. Do not multiply workspace limits by seat count. Confirm any additional capacity with Graphify before planning a larger rollout.
+  </Accordion>
+  <Accordion title="Where do we start?">
+    Start on Free, or start a 14-day Pro or Teams trial, at [signup](https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing). Free needs no card. **Billing** is where you review a plan you already have. For self-hosting and enterprise requirements, see [Enterprise](/platform/support/enterprise-plans).
+  </Accordion>
+</AccordionGroup>
 
-No. Formal verification is also part of Graphify, with the hosted allowances listed above. Enterprise adds the deployment, identity, support, and commercial arrangements described in [Enterprise](#enterprise).
+## Keep reading
 
-### Should we choose Teams or Enterprise?
-
-Choose Teams for a hosted workspace with shared graphs, central billing, and a dedicated Slack support channel. Discuss Enterprise if you need your own infrastructure, SSO/SAML, GitHub Enterprise support, or negotiated procurement terms.
-
-### Does buying more seats increase every usage limit?
-
-The listed allowances have repository, workspace, and request scopes. Do not multiply workspace limits by seat count. Confirm any additional capacity with Graphify before planning a larger rollout.
-
-### Where do we start?
-
-Start on Free, or start a 14-day Pro or Teams trial, at [signup](https://app.graphify.com/signup?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing). Free needs no card. **Billing** is where you review a plan you already have. For self-hosting and enterprise requirements, [contact the enterprise team](https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing).
+<CardGroup cols={3}>
+  <Card title="Plan allowances" icon="list-checks" href="/platform/support/allowances">
+    Repositories, graph size, reviews, verification, and what happens on an inactive Free workspace.
+  </Card>
+  <Card title="Billing" icon="receipt" href="/platform/support/billing">
+    The Billing page: your plan, usage, invoices, and who can change the subscription.
+  </Card>
+  <Card title="Enterprise" icon="building" href="/platform/support/enterprise-plans">
+    Your own deployment, enterprise sign-in, and what to bring to a scoping call.
+  </Card>
+</CardGroup>
 
 <Visibility for="humans">
 <div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
@@ -272,7 +129,66 @@ Start on Free, or start a 14-day Pro or Teams trial, at [signup](https://app.gra
 
 <Visibility for="humans">
 <div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
-  <a href="/platform/support/troubleshooting" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Troubleshooting</span></a>
-  <a href="/platform/support/rate-limits" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Rate limits</span></a>
+  <a href="/platform/graphify-vs-local" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Graphify vs Graphify CLI</span></a>
+  <a href="/platform/support/allowances" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Plan allowances</span></a>
 </div>
 </Visibility>
+
+export const TeamsTotal = () => {
+  const periods = [
+    { id: "Annual", unit: "a year", intro: 240, standard: 336 },
+    { id: "Quarterly", unit: "a quarter", intro: 72, standard: 96 },
+    { id: "Monthly", unit: "a month", intro: 29, standard: 40 },
+  ];
+  const [periodId, setPeriodId] = useState("Annual");
+  const [seats, setSeats] = useState(2);
+  const period = periods.find((item) => item.id === periodId);
+  const count = Math.max(2, Math.floor(Number(seats) || 2));
+  const setCount = (next) => setSeats(Math.max(2, Math.floor(Number(next) || 2)));
+  const money = (amount) => "$" + amount.toLocaleString("en-US");
+  const quiet = {
+    border: "1px solid rgba(127,127,127,.35)",
+    background: "transparent",
+    color: "inherit",
+    font: "inherit",
+    borderRadius: 8,
+    padding: "6px 12px",
+    cursor: "pointer",
+  };
+  return (
+    <div className="not-prose" style={{ border: "1px solid rgba(127,127,127,.25)", borderRadius: 12, padding: 16, display: "grid", gap: 12 }}>
+      <div style={{ fontWeight: 600 }}>Teams total</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <span style={{ fontSize: 14 }}>Seats</span>
+        <button type="button" aria-label="Fewer seats" disabled={count === 2} onClick={() => setCount(count - 1)} style={quiet}>−</button>
+        <input
+          aria-label="Number of seats"
+          type="number"
+          min={2}
+          value={count}
+          onChange={(event) => setCount(event.target.value)}
+          style={{ width: 72, border: "1px solid rgba(127,127,127,.35)", borderRadius: 8, padding: "6px 8px", background: "transparent", color: "inherit", font: "inherit" }}
+        />
+        <button type="button" aria-label="More seats" onClick={() => setCount(count + 1)} style={quiet}>+</button>
+      </div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {periods.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={item.id === periodId}
+            onClick={() => setPeriodId(item.id)}
+            style={{ ...quiet, borderWidth: item.id === periodId ? 2 : 1 }}
+          >
+            {item.id}
+          </button>
+        ))}
+      </div>
+      <div style={{ display: "grid", gap: 4, fontSize: 14 }}>
+        <div>First 100 teams: {money(count * period.intro)} {period.unit}</div>
+        <div>Standard: {money(count * period.standard)} {period.unit}</div>
+      </div>
+      <div style={{ fontSize: 13, opacity: 0.7 }}>Checkout confirms which offer you get.</div>
+    </div>
+  );
+};

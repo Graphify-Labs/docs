@@ -26,7 +26,18 @@
               "platform/quickstart",
               "platform/graphify-mcp",
               "platform/verify-connection",
-              "platform/graphify-vs-local"
+              "platform/graphify-vs-local",
+              {
+                "group": "Plans and pricing",
+                "icon": "credit-card",
+                "root": "platform/support/pricing",
+                "pages": [
+                  "platform/support/allowances",
+                  "platform/support/billing",
+                  "platform/support/enterprise-plans",
+                  "platform/support/rate-limits"
+                ]
+              }
             ]
           },
           {
@@ -111,14 +122,6 @@
               "platform/support/faqs",
               "platform/support/troubleshooting",
               "platform/support/build-errors",
-              {
-                "group": "Plans and pricing",
-                "icon": "credit-card",
-                "root": "platform/support/pricing",
-                "pages": [
-                  "platform/support/rate-limits"
-                ]
-              },
               "platform/support/security",
               {
                 "group": "Migrate to Graphify",
@@ -783,7 +786,7 @@
     },
     {
       "source": "/pricing/enterprise",
-      "destination": "/platform/support/pricing#enterprise"
+      "destination": "/platform/support/enterprise-plans"
     },
     {
       "source": "/platform/when-stuck",

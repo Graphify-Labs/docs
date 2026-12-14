@@ -1,0 +1,67 @@
+---
+title: "Enterprise"
+sidebarTitle: "Enterprise"
+description: "What Enterprise includes: your own deployment, enterprise sign-in, support, and what to bring to a scoping call."
+keywords: ["enterprise", "self-hosted", "sso", "scoping call", "dedicated slack"]
+surface: "cloud"
+hideFooterPagination: true
+icon: "building"
+---
+
+Hosted Free, Pro, and Teams prices are on [Plans and pricing](/platform/support/pricing).
+
+## Enterprise
+
+Enterprise runs Graphify on your own infrastructure, with enterprise identity and negotiated terms. It is in **early access**. Deployment, capacity, and price are scoped with your account team, not bought at checkout. The setup guide is [Graphify Enterprise](/enterprise/overview).
+
+| Area | What Enterprise includes |
+| --- | --- |
+| Deployment | Self-hosted on your infrastructure. Bring BYOC, VPC, on-premises, or air-gapped requirements to the scoping call. |
+| Repositories | Unlimited. Capacity is sized for your deployment; the [hosted allowances](/platform/support/allowances) are not Enterprise guarantees. |
+| Identity and code host | SSO/SAML and GitHub Enterprise support. |
+| Workflows | Repository graphs, graph-aware PR review, and formal verification. |
+| Support | A dedicated Slack support channel. Response times, coverage hours, and any SLA are agreed in the contract. |
+| Commercial | Per developer seat, custom quote. Custom invoicing, payment terms, DPA, and terms of service. |
+
+### Data and compliance
+
+In a self-hosted deployment, ingested code and graph data stay in your infrastructure, and retention follows your own policy. Plan the whole data path: code hosts, identity provider, model endpoints, connected assistants, and CI. An external coding assistant still follows its own provider's terms.
+
+Graphify does not train models on your code. Graphify's SOC 2 Type II engagement has started, and the audit is in progress. The [Trust Center](https://trust.graphify.com) lists the engagement letter, the October 2026 penetration test report, controls and subprocessors. See the [Security page](https://graphify.com/security?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing) and [Security and data handling](/platform/support/security) for the hosted service.
+
+### Prepare for the scoping call
+
+| Bring | Why it helps |
+| --- | --- |
+| Developer count and expected growth | Scopes seats and rollout phases. |
+| Code hosts, repository count, languages, and sizes | Sets integration and indexing requirements. |
+| PR volume and CI or verification workflows | Sizes workload and concurrency. |
+| Cloud or on-premises environment, regions, network limits | Defines deployment and data residency. |
+| Identity provider and access rules | Scopes SSO, administration, and offboarding. |
+| Security questionnaire, audit needs, retention policy, DPA | Gives your reviewers a concrete list of controls to check. |
+
+A typical evaluation runs in four steps: scope the deployment, agree success measures on representative repositories, pilot with one team, then complete security review and procurement before you add more teams.
+
+<Card title="Discuss Enterprise" icon="building-2" href="https://graphify.com/enterprise?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing">
+  Share your team size, infrastructure, and workflows with the enterprise team.
+</Card>
+
+## Dedicated Slack support
+
+Both **Teams** and **Enterprise** include a **dedicated Slack support channel**.
+
+| Plan | Included support |
+| --- | --- |
+| **Teams** | Dedicated Slack support channel. |
+| **Enterprise** | Dedicated Slack support channel; any additional support commitments are agreed with your account team. |
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>
+
+<Visibility for="humans">
+<div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
+  <a href="/platform/support/billing" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Billing</span></a>
+  <a href="/platform/support/rate-limits" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Rate limits</span></a>
+</div>
+</Visibility>

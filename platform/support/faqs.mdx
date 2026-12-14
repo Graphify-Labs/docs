@@ -25,7 +25,7 @@ Graphify is hosted: it indexes your GitHub or GitLab repositories, rebuilds on e
 Open the [Graphify Labs listing on GitHub Marketplace](https://github.com/marketplace/graphify-labs), click **Install it for free**, confirm the account, then click **Complete order** and **Install & Authorize**. Choose all repositories or only the ones you want. GitHub sends you back to Graphify, and if you are signed in, the repositories are listed on **Repositories** with no extra step. If one does not appear, click **Claim** on **Repositories**. See [GitHub integration](/integrations/github).
 </Accordion>
 <Accordion title="Which code hosts does Graphify support?">
-GitHub and GitLab. Connect them from **Repositories**. GitHub Enterprise is part of [Enterprise](/platform/support/pricing#enterprise). A project that is only on your machine needs open-source Graphify. Bitbucket repositories can't be connected. Clone one with `git clone` and run open-source Graphify on the checkout, as in the Azure DevOps answer below.
+GitHub and GitLab. Connect them from **Repositories**. GitHub Enterprise is part of [Enterprise](/platform/support/enterprise-plans). A project that is only on your machine needs open-source Graphify. Bitbucket repositories can't be connected. Clone one with `git clone` and run open-source Graphify on the checkout, as in the Azure DevOps answer below.
 </Accordion>
 <Accordion title="Does Graphify work with Azure DevOps (Azure Repos)?">
 Azure DevOps is a Git host on [Enterprise](/enterprise/deployment), for hosted Graphify and for private deployments. The connections you set up yourself in **Repositories** are GitHub and GitLab. Without Enterprise, clone the Azure DevOps repository with `git clone` and run open-source Graphify on the checkout, for example `graphify extract . --code-only`. It reads the files on your machine, so the host the repository came from doesn't matter. `graphify clone` takes GitHub URLs only, so use `git clone` for Azure Repos. See [Graphify CLI quickstart](/open-source/quickstart).
@@ -159,7 +159,7 @@ No. The email on your Graphify account is the address you signed in with, and Gr
 Contact the [Graphify team](https://graphify.com/contact?utm_source=docs&utm_medium=link&utm_campaign=platform-support-faqs) to request deletion or export. Content is kept until you delete it or close your account. It is then deleted, usually within a few days and always within 30 days, and gone from backups within 7 days after that. See [Security](/platform/support/security).
 </Accordion>
 <Accordion title="Can I run Graphify on my own infrastructure?">
-Yes, with [Enterprise](/platform/support/pricing#enterprise), which is self-hosted and in early access. Open-source Graphify also runs entirely on your machine.
+Yes, with [Enterprise](/platform/support/enterprise-plans), which is self-hosted and in early access. Open-source Graphify also runs entirely on your machine.
 </Accordion>
 </AccordionGroup>
 

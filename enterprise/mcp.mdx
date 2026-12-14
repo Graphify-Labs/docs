@@ -36,7 +36,7 @@ Graphify adds no hidden instructions to tool results.
 ## Authentication
 
 - **A person.** OAuth in the browser. On a private deployment, the MCP client uses the OIDC application you created for MCP. See [Sign in and SSO](/enterprise/sign-in).
-- **A shared or headless agent.** An owner or admin mints a token on the **MCP** tab of **Connectors**. It starts with `gfy_mcp_`. Store it in a secret manager, not in the repository. On a private deployment, a token can be limited to repository teams.
+- **A shared or headless agent.** An owner or admin mints a token on the **Agents (MCP)** tab of **Connectors**. It starts with `gfy_mcp_`. Store it in a secret manager, not in the repository. On a private deployment, a token can be limited to repository teams.
 - **CI.** A different token, `gfy_ci_`, is only for test impact. See [API tokens](/enterprise/plans).
 
 Removing a member revokes the workspace API tokens that member created. Remint any token a pipeline still needs.

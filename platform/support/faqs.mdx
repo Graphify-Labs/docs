@@ -136,7 +136,7 @@ Add the hosted MCP server, `https://api.graphify.com/mcp`, and sign in with OAut
 A local `graphify` entry is still active and wins over the hosted one. Remove it, then restart the assistant. See [Move from Graphify CLI](/platform/support/move-from-local#if-something-fails).
 </Accordion>
 <Accordion title="How does a CI agent sign in without a browser?">
-Use an API token from the **MCP** tab of **Connectors**. Store it as a CI secret, never in the repository.
+Use an API token from the **Agents (MCP)** tab of **Connectors**. Store it as a CI secret, never in the repository.
 </Accordion>
 <Accordion title="A tool call fails and lists repositories">
 The workspace has more than one repository, so the call needs `repository_id`. Pass one of the names in the error, such as `your-org/your-repo`, or run `list_repositories`.

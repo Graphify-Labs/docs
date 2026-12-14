@@ -1,7 +1,7 @@
 ---
 title: "Connectors: agents, code hosts and tools"
 sidebarTitle: "Connectors"
-description: "Connect coding agents over MCP and connect source providers, docs, issue trackers, and CI to Graphify from the Connectors page in the Console."
+description: "Connect coding agents over MCP and connect source providers, docs, issue trackers, and CI to Graphify from the Connectors page in Graphify."
 keywords: ["graphify connectors", "graphify integrations", "connect github", "api token", "mcp calls per agent", "mcp usage"]
 surface: "cloud"
 icon: "plug"
@@ -22,42 +22,36 @@ import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
 ## The Agents (MCP) tab
 
-Pick your coding agent and follow its setup. The tab fills in your endpoint and shows the config file to edit. See [Graphify MCP](/platform/graphify-mcp) for each client.
+The **Agents (MCP)** tab is one page with three parts: **Your agents**, **Connect an agent**, and the defaults and API tokens below them. See [Graphify MCP](/platform/graphify-mcp) for each client.
 
 ### See which agents call Graphify
 
-Cards at the top of the tab count MCP calls per agent. Every MCP call counts, sign-in and setup checks included.
+**Your agents** lists the coding agents that called Graphify from your account in the last 7 days. Each row shows the agent, its last call, its call count, and whether it is **Active**.
 
-| Card | Who sees it | What it shows |
-| --- | --- | --- |
-| **Your agents** | Every member | MCP calls from your account in this workspace over the last 7 days, one row per agent, with its last MCP call. An agent that called in the last 24 hours shows **Active**, otherwise **Not active**. |
-| **Agents in this workspace** | Owners and admins | MCP calls per agent from all members and workspace API tokens, for the last 7 or 30 days. Totals are per agent, never per person. |
+### Connect an agent
 
-An agent that doesn't say which app it is shows as **Other agent**. Calls made with a workspace API token count toward **Agents in this workspace**, not your account. If Graphify started counting partway through the range, the card shows the start date instead, such as "since Nov 30".
+Select **Copy setup prompt** and paste it into any coding agent, so the agent sets up Graphify for you. To set it up yourself, pick your agent under **Or set it up yourself**: Claude Code, Devin, Codex, Cursor, Grok Bot, GitHub Copilot, VS Code, Antigravity, or Any agent.
 
-**Connect agent**, or **Connect another agent** once one is listed, takes you to the setup steps. If your agent is calling Graphify in a different workspace, **Your agents** tells you. Select **Copy workspace switch prompt** and paste it into your agent to switch.
+Below that, you can try Graphify on your repository, copy **Use Graphify by default** (a rule for your `AGENTS.md`), and choose a **Default repository**. **API tokens** are there too, for CI and headless agents where there is no browser to sign in. Select **Manage tokens** to open **Workspace API tokens**. Only owners and admins can create API tokens.
 
 ## The Integrations tab
 
-Integrations are grouped by category. Use **Filter integrations** to find one.
+**Integrations** is split into **Available now** and **Coming soon**.
 
-| Category | Examples on the page |
+| Group | Integrations |
 | --- | --- |
-| Source control | GitHub and GitLab connections clone for indexing, receive review events, and post results. |
-| Knowledge | Documents from Google Drive and other team doc stores. |
-| Project management | Issue context for pull requests. |
-| Communication | Sharing reviews and questions in channels. |
-| Developer tools | Workspace API tokens, error tracking, and CI test selection. |
+| Available now | GitHub, GitLab, Google Drive, Confluence, Slack, Sentry, and Buildkite (Test Impact). |
+| Coming soon | Microsoft Workspace, Linear, PostHog, Snowflake, and Databricks. |
 
-Which integrations you can connect depends on your workspace. Tiles that aren't available yet are marked as coming.
+Which integrations you can connect depends on your workspace.
 
 ## Create a workspace token
 
 Some integrations, such as a CI pipeline, authenticate with a workspace token instead of a sign-in.
 
 <Steps>
-  <Step title="Open API Token">
-    In **Integrations**, open **API Token** and select **Generate a token**.
+  <Step title="Open Manage tokens">
+    In **Connectors**, open **Agents (MCP)**. Under API tokens, select **Manage tokens** to open **Workspace API tokens**. Only owners and admins can create API tokens.
   </Step>
   <Step title="Copy it now">
     The token is shown once. Copy it straight into your secret store.
@@ -141,7 +135,8 @@ A workspace owner or admin connects Slack from the **Slack** tile, and each Grap
 | Buildkite (Test Impact) | Available. See [Buildkite](/integrations/buildkite). |
 | Jira | Not available yet. |
 | Linear | Not available yet. |
-| Microsoft Workspace, Confluence | Not available yet. |
+| Confluence | Available now. |
+| Microsoft Workspace | Not available yet. |
 
 Tiles that aren't available for your workspace show **Coming soon**.
 

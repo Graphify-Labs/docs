@@ -32,7 +32,7 @@ Full step-by-step setup for cloud agents: [Connect cloud coding agents](/cookboo
 
 ## Use an API token
 
-An owner or admin can create a workspace API token for an MCP agent that cannot open a browser. In Graphify, go to Connectors, then the **Agents (MCP)** tab, then **Use an API token for CI or headless agents**. You can also go to Connectors, then **Integrations**, then **API Token**. Only owners and admins can create one. The token is shown once.
+An owner or admin can create a workspace API token for an MCP agent that cannot open a browser. In Graphify, open **Connectors**, then the **Agents (MCP)** tab. Under API tokens, select **Manage tokens** to open **Workspace API tokens**. Only owners and admins can create one. The token is shown once.
 
 Send the token to `https://api.graphify.com/mcp` as `Authorization: Bearer <token>`. Store it as a CI secret, never in the repository. Each token stays in the workspace where it was created and can read that workspace's enabled repositories. This covers agents that must connect with no person ever involved.
 

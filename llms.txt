@@ -38,6 +38,11 @@ Use when setting up hosted Graphify: a Graphify account (create one for free whi
 - [Graphify MCP: connect your coding agent](https://docs.graphify.com/platform/graphify-mcp.md): Connect Claude Code, Cursor, Codex, or VS Code to Graphify over MCP with OAuth: the code graph, team Memory and review status. Endpoint, tools, fixes.
 - [Check your agent is using Graphify](https://docs.graphify.com/platform/verify-connection.md): Confirm Cursor, Claude Code, Codex or VS Code is connected to Graphify, run three test prompts, and fix a missing workspace or repositories.
 - [Graphify vs Graphify CLI: hosted or open source](https://docs.graphify.com/platform/graphify-vs-local.md): Compare hosted Graphify with Graphify CLI, the open-source graphifyy package: how each builds, updates and serves the graph, and what needs hosted.
+- [Plans and pricing](https://docs.graphify.com/platform/support/pricing.md): Free, Pro, Teams, and Enterprise prices. The Free plan needs no card. Allowances and billing each have their own page.
+- [Plan allowances](https://docs.graphify.com/platform/support/allowances.md): What Free, Pro, and Teams include: repositories, graph size, reviews, verification, wiki, and inactive Free workspaces.
+- [Billing](https://docs.graphify.com/platform/support/billing.md): How Billing works in a Graphify workspace: the plan, usage, invoices, who can change it, and how to cancel.
+- [Enterprise](https://docs.graphify.com/platform/support/enterprise-plans.md): What Enterprise includes: your own deployment, enterprise sign-in, support, and what to bring to a scoping call.
+- [Rate limits and plan limits](https://docs.graphify.com/platform/support/rate-limits.md): Per-minute request limits for Ask, query, and MCP, memory limits, plan allowances, and how to handle a 429 from Graphify.
 
 ## Graphify: Core concepts
 
@@ -93,13 +98,11 @@ Use for repository indexing and sync, connected agents, contributors and profile
 
 ## Graphify: Support
 
-Use for errors, rate limits, pricing, security, or moving from Graphify CLI to hosted Graphify.
+Use for errors, security, or moving from Graphify CLI to hosted Graphify.
 
 - [FAQs](https://docs.graphify.com/platform/support/faqs.md): Answers to common Graphify questions: getting started, indexing, failed builds, plan limits, reviews, assistants, data, and where to get help.
 - [Troubleshooting: MCP, 429 and error codes](https://docs.graphify.com/platform/support/troubleshooting.md): Fix MCP OAuth errors, 429 rate_limited, indexing and reindex failures, query and Ask error codes, and GitHub or GitLab connection issues.
 - [Build errors](https://docs.graphify.com/platform/support/build-errors.md): What each failed index build message means in Graphify, why it happens, whether Retry helps, and how to fix it.
-- [Plans and pricing](https://docs.graphify.com/platform/support/pricing.md): Free plan for up to 3 repositories, no card required. Compare Free, Pro, Teams, and Enterprise pricing, allowances, and billing.
-- [Rate limits and plan limits](https://docs.graphify.com/platform/support/rate-limits.md): Per-minute request limits for Ask, query, and MCP, memory limits, plan allowances, and how to handle a 429 from Graphify.
 - [Security and data handling](https://docs.graphify.com/platform/support/security.md): What Graphify stores, how long it keeps it, which GitHub and Google Drive permissions it asks for, and how assistants reach your graphs.
 - [Move from Graphify CLI](https://docs.graphify.com/platform/support/move-from-local.md): Move a repository from the local graphifyy package to Graphify: connect it, point assistants at the hosted MCP server, and keep a way back.
 - [Migrating from Sourcegraph Cody](https://docs.graphify.com/platform/support/migrate-from-cody.md): Move from Sourcegraph Cody to Graphify: sign in at app.graphify.com, index your repositories, and connect your agent over MCP.

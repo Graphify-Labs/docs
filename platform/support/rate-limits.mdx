@@ -16,7 +16,7 @@ This page covers Graphify, the hosted product. Open-source Graphify has no rate 
 
 ## Request rate limits
 
-These are the default limits on every plan. They may change as we tune the service. Teams and Enterprise workspaces can get higher limits; [contact us](/platform/support/pricing#enterprise) if you need more.
+These are the default limits on every plan. They may change as we tune the service. Teams and Enterprise workspaces can get higher limits; [contact us](/platform/support/enterprise-plans) if you need more.
 
 | Operation | Limit |
 | --- | --- |
@@ -37,7 +37,7 @@ Ask, query, and test impact limits apply per workspace. The hosted MCP limit app
 
 ## Plan allowances
 
-Builds, reviews, and verification runs are counted per repository or per workspace, depending on the allowance. [Plans and pricing](/platform/support/pricing#hosted-plan-allowances) has the full table for each plan.
+Builds, reviews, and verification runs are counted per repository or per workspace, depending on the allowance. [Plan allowances](/platform/support/allowances) has the full table for each plan.
 
 All hosted plans allow 1 index build at a time per repository and 10 across a workspace.
 
@@ -83,13 +83,13 @@ The console shows plan limits as messages:
 | **Repository limit reached** | Your plan's repository limit prevents indexing another repository. Upgrade to index more. Your existing repositories keep working. |
 | **Repository too large for this plan** | The newest version was not published. The last published version still works. |
 | **Monthly reviews used** | The plan's reviews for this month are used. |
-| **Workspace paused** | A Free workspace wasn't used for 7 days, so indexing and reviews are paused. Click **Resume** on **Repositories**. See [Inactive Free workspaces](/platform/support/pricing#inactive-free-workspaces). |
+| **Workspace paused** | A Free workspace wasn't used for 7 days, so indexing and reviews are paused. Click **Resume** on **Repositories**. See [Inactive Free workspaces](/platform/support/allowances#inactive-free-workspaces). |
 
 Include the `correlationId` from the response, or the `X-Correlation-ID` header, when you contact support. If your client sent `X-Request-Id` and the response echoed it, include that too. It lets the team find your request. See [Troubleshooting](/platform/support/troubleshooting) for the format and when the header is not echoed.
 
 ## Need more capacity
 
-Pro and Teams raise build, review, and verification allowances; see [Plans and pricing](/platform/support/pricing). For higher request limits, on Teams or Enterprise, or for your own deployment, [contact us](/platform/support/pricing#enterprise).
+Pro and Teams raise build, review, and verification allowances; see [Plan allowances](/platform/support/allowances). For higher request limits, on Teams or Enterprise, or for your own deployment, [contact us](/platform/support/enterprise-plans).
 
 <Visibility for="humans">
 <div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
@@ -97,7 +97,7 @@ Pro and Teams raise build, review, and verification allowances; see [Plans and p
 
 <Visibility for="humans">
 <div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
-  <a href="/platform/support/pricing" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Plans and pricing</span></a>
-  <a href="/platform/support/security" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Security and data</span></a>
+  <a href="/platform/support/enterprise-plans" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Enterprise</span></a>
+  <a href="/concepts/how-it-works" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">How Graphify works</span></a>
 </div>
 </Visibility>

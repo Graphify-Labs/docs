@@ -1,0 +1,83 @@
+---
+title: "Plan allowances"
+sidebarTitle: "Allowances"
+description: "What Free, Pro, and Teams include: repositories, graph size, reviews, verification, wiki, and inactive Free workspaces."
+keywords: ["plan allowances", "graph nodes", "pr reviews", "formal verification", "free plan"]
+surface: "cloud"
+hideFooterPagination: true
+icon: "list-checks"
+---
+
+Prices are on [Plans and pricing](/platform/support/pricing). This page is what each hosted plan can use.
+
+## Hosted plan allowances
+
+Usage is counted at the scope shown in each row. Workspace allowances are shared across the workspace; the pricing page does not describe them as a separate allowance for every purchased seat.
+
+| Allowance | Free | Pro | Teams |
+| --- | --- | --- | --- |
+| Indexed repositories | 3 | Unlimited | Unlimited shared |
+| Graph nodes per repository | 25,000 | Uncapped | Uncapped |
+| Push-triggered graph builds per repository | 10/day | 100/day | 100/day |
+| PR reviews per workspace | 15/month | 400/day | 700/day |
+| Concurrent PR reviews | 2 | 10 | 20 |
+| Formal verification runs per workspace | 1/day | 400/day | 800/day |
+| Concurrent formal verification runs | 1 | 2 | 2 |
+| Wiki repositories | 1 | One per repository | One per repository |
+| Wiki refresh | At most once every 7 days | At most once per day | At most once per day |
+| Choose which branch to index (GitHub repositories) | No | Yes | Yes |
+
+**Choose which branch to index** lets a repository follow a branch other than its default, such as `staging`, one branch per repository. See [Choose which branch to index](/platform/repositories#choose-which-branch-to-index).
+
+A **node** is one piece of your code, such as a file or a function. **Uncapped** applies to graph size on Pro and Teams. Build, review, verification, and operational limits still apply.
+
+**Formal verification** checks a changed function for every input in scope, not only the inputs in a test. The runs in the table are how often a workspace can start that check. See [What is formal verification?](/concepts/what-is-formal-verification).
+
+On the Free plan, the first repository you index gets a wiki. Other indexed repositories still get a graph, Ask, and agents. The empty state on those repositories reads **No wiki for this repository on the Free plan**. After that first wiki is built, it refreshes at most once every 7 days. On Pro and Teams, each indexed repository gets a wiki, and it refreshes at most once per day after 00:00 UTC. A reindex in between still refreshes the graph. See [Wiki](/platform/wiki).
+
+Every hosted plan, including Free, includes [Code Insights](/platform/insights): unused code, copies out of sync, architecture changes, dependency versions, and the checks behind merged pull requests.
+
+On Free, if a repository's newest build goes over the graph-node allowance, Graphify keeps serving the last graph that fit and shows **Showing an older graph** on that repository's graph page until you upgrade. Agents connected over MCP, including Claude, read from that older graph, so their answers can miss your latest changes. To upgrade, open **Billing** in your Graphify workspace and choose Pro.
+
+Pro also reads your documents in depth and gets early access to the Jira, Confluence, Sentry AI SRE, Google Drive and Vercel connectors. Sentry AI SRE drafts fixes from Sentry issues. Each connector opens to paid workspaces as it becomes ready, and some aren't ready yet, so check [Connectors](/platform/connectors) for what you can use today. Teams has everything in Pro, plus shared graphs, one bill for the team and a **dedicated Slack support channel**. See the [Graphify introduction](/platform/overview) for graphs, Wiki, reviews, formal verification, Learning, and agent memory, and [Code Insights](/platform/insights) for codebase health.
+
+### Inactive Free workspaces
+
+A Free workspace that is more than 7 days old pauses after 7 days with no use. While it's paused, Graphify stops indexing, linked-graph builds, and PR reviews for that workspace.
+
+<Info icon="circle-pause">
+Pausing doesn't delete anything. Your existing graphs stay readable, and you can resume at any time.
+</Info>
+
+<AccordionGroup>
+  <Accordion title="What counts as use" icon="activity">
+    Any of these keeps a workspace active: a member signing in to the app, an agent calling the hosted MCP server, or someone asking a question in Ask.
+  </Accordion>
+  <Accordion title="How to resume" icon="play">
+    Open **Repositories** and click **Resume** on the **Workspace paused** banner. Owners, admins, and members can resume; billing-only members can't. A paused workspace doesn't resume by itself.
+  </Accordion>
+  <Accordion title="What happens after you resume" icon="refresh-cw">
+    Graphify queues a catch-up build for each repository that changed while the workspace was paused, so your graphs come back up to date.
+  </Accordion>
+</AccordionGroup>
+
+Pro and Teams workspaces don't pause for inactivity.
+
+### Build concurrency
+
+All hosted plans allow **1 index build at a time per repository** and **10 across a workspace**. PR reviews and formal verification runs have the plan-specific concurrency limits shown above.
+
+### Rate and memory limits
+
+Ask, query, and MCP requests have per-minute limits, and agent memory has daily and per-repository limits. They are the same on every hosted plan. See [Rate limits and plan limits](/platform/support/rate-limits) for the numbers, what a `429` looks like, and how to retry.
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>
+
+<Visibility for="humans">
+<div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
+  <a href="/platform/support/pricing" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Plans and pricing</span></a>
+  <a href="/platform/support/billing" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Billing</span></a>
+</div>
+</Visibility>

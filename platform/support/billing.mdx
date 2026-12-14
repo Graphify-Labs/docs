@@ -1,0 +1,110 @@
+---
+title: "Billing"
+sidebarTitle: "Billing"
+description: "How Billing works in a Graphify workspace: the plan, usage, invoices, who can change it, and how to cancel."
+keywords: ["billing", "invoices", "cancel subscription", "billing period", "seats"]
+surface: "cloud"
+hideFooterPagination: true
+icon: "receipt"
+---
+
+Prices and the 14-day trial are on [Plans and pricing](/platform/support/pricing). This page is how **Billing** works once you have a workspace.
+
+## Billing and subscription management
+
+Open **Billing** in your [Graphify workspace](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing). It has four tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | Your current plan, what you pay, and **What Graphify did** in this workspace. |
+| **Usage** | Your limits, how much of each you've used, and when each one resets. |
+| **Plans** | Free, Pro, Teams, and Enterprise side by side, with **Monthly**, **Quarterly**, and **Annual** prices. |
+| **Invoices & payment** | Your card and billing details, and past invoices. |
+
+A dot on **Usage** means a limit is near or reached.
+
+### Overview
+
+The current plan shows what you pay. For owners, admins, and billing members on a paid plan, this is the amount Stripe will charge, including any discount. A discount appears on its own **Discount** line with its name and terms, and the price before the discount is struck through. If Stripe can't be reached, the page shows the list price and says so, with **Retry amount**.
+
+The plan also shows a short renewal line when it applies:
+
+- **Trial ends:** and the date during a trial.
+- **Next charge** with the amount and date, or **Ends at the end of this period** if you've cancelled. Owners, admins, and billing members see this on a paid plan.
+- **Next renewal:** and the date, for other members on a paid plan that's still set to renew.
+- **Canceled. Does not renew** after the subscription has ended.
+
+A Free plan with no subscription omits this line.
+
+On Free, Overview lists your allowances with what you've used, such as **2 of 3** repositories, and marks any that are **Near limit** or **At limit**. Its **Graph size** row compares your largest repository with the per-repository cap and names that repository. It suggests Teams when more than one person is using the workspace. **Compare plans** opens **Plans**.
+
+### What Graphify did
+
+**What Graphify did** counts this workspace's activity over the last 7, 14, or 30 days. Pick the range in **Time range**.
+
+| Tile | Counts |
+| --- | --- |
+| **PR reviews** | Reviews Graphify completed in this workspace. |
+| **Agent queries** | Agent calls and graph queries from everyone in this workspace. |
+| **Repos kept current** | Repositories with a fresh index in this period. |
+| **Memories saved** | Shared memories saved for the team, and how often agents recalled them. |
+
+Each tile opens the page behind it. A new workspace sees three first steps instead: **Index a repository**, **Connect your agent**, and **Get your first PR review**.
+
+Below the tiles are two cards about your own agents:
+
+- **Your agents called Graphify.** How many times your agents called Graphify in the last 7 days, across all your workspaces. With no calls yet, it links to **Connect your agent**.
+- **Token savings.** How many tokens your agents' Graphify answers used in this workspace, compared with reading the same source files directly. It is not your model bill. It shows **Not measured yet** until your agents have queried Graphify here.
+
+### Usage
+
+**Usage** shows PR reviews, verification runs, index builds, and group builds, each with what's left and when it resets. On Free, **Graph size** compares your largest repository with the per-repository cap and names that repository. If that repository's newest build went over the cap, the tile says the newest graph wasn't published. On plans without a graph cap, it shows the workspace total. Limits reset on their own. At a limit, new work waits for the reset. Reaching a limit never adds a charge.
+
+When your workspace has a PR review limit, the account menu also shows **PR reviews** with how many are left and when they reset. Select it to open **Usage**. On Teams, only owners and admins see it.
+
+On Teams, **Team** shows **Developers** (seats used out of seats bought), **Using agents** (teammates who have made at least one agent call), and **Active** (teammates who used Graphify in the last 30 days).
+
+Owners and admins also see **Agents**: the agents with the most MCP calls in this workspace over the last 30 days, from all members and workspace API tokens. The full list is on [Connectors](/platform/connectors#see-which-agents-call-graphify).
+
+### Who can do what
+
+| Action | Owner | Billing | Admin | Member |
+| --- | --- | --- | --- | --- |
+| See the plan, usage, and activity | Yes | Yes | Yes | Yes |
+| See the amount Stripe will charge | Yes | Yes | Yes | No, sees the list price |
+| Open **Manage billing** (the Stripe billing portal) | Yes | Yes | No | No |
+| See invoices | Yes | Yes | No | No |
+| Change how often you pay | Yes | Yes | No | No |
+| Upgrade, buy seats, or **Manage teams** | Yes | Yes | No | No |
+
+If you don't have access, the button stays visible but greyed out, and hovering it shows **Only the owner or a billing member can change billing.** Invoices show **Only the owner or a billing member can see invoices.** When every Teams seat is in use, only the Owner can add a seat while inviting someone or approving an access request.
+
+Use the billing portal for payment details, invoices, and cancellation.
+
+### Change how often you pay
+
+Your current plan says how you're billed, such as **Billed monthly**. To change it, use **Switch to quarterly**, **Switch to annual**, or **Switch to monthly** on **Billing**.
+
+- **A longer period starts now.** Graphify shows the prorated amount due first. Choose **Confirm and pay** to switch, and the new period starts right away. Doing this during a trial ends the trial.
+- **A shorter period waits.** It takes effect at the end of the current period, with no refund. Until then, the plan shows **Switches to** and the date. **Cancel scheduled change** keeps your current period.
+
+Moving between Pro and Teams keeps how often you pay. If a plan downgrade is already scheduled, cancel it before you change your billing period.
+
+### Failed payment
+
+If a paid payment fails, the workspace stays open during a grace period. A banner explains what to do and, when the backend has a deadline, when to update the card. Owners and billing members can update payment; everyone else is asked to check with an owner.
+
+### Cancel a paid plan
+
+Paid subscriptions renew until cancelled. Under the standard [Terms of Service](https://graphify.com/terms?utm_source=docs&utm_medium=link&utm_campaign=platform-support-pricing), cancellation takes effect at the end of the current billing period, and paid fees are non-refundable except where required by law. After that, the workspace stays usable on the Free plan (within Free allowances). If a Teams subscription has ended, **Billing** shows **Resubscribe to Teams**. The page says your members and shared graphs are still here. Choose how many developers to restart it with. Owners and billing members can resubscribe. Everyone else sees **Ask the workspace owner to resubscribe to Teams.** Review the confirmation shown when changing a plan or seat count. Enterprise invoicing and changes follow the agreement with your account team.
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>
+
+<Visibility for="humans">
+<div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
+  <a href="/platform/support/allowances" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Plan allowances</span></a>
+  <a href="/platform/support/enterprise-plans" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Enterprise</span></a>
+</div>
+</Visibility>

@@ -83,7 +83,7 @@ surface: "cloud"
 - `title`: sentence case.
 - `description`: one plain sentence. It appears under the page title, in search, and in `llms.txt`. No `[Local]`, `[Cloud]`, or `[Both]` prefix.
 - Keep `title` at 60 characters or fewer and `description` at 155 or fewer. CI fails the build when either is longer.
-- Keep plan limits, trial terms and prices on [Plans and pricing](platform/support/pricing.mdx) only. Other pages say "The Free plan needs no card. See [Plans and pricing](/platform/support/pricing)." and link there for the rest. Write it as plain text; don't import JS variables into pages, because the hosted build and the `.md`/`llms.txt` output don't render them.
+- Keep prices and trial terms on [Plans and pricing](platform/support/pricing.mdx). Keep hosted allowances on [Plan allowances](platform/support/allowances.mdx), subscription management on [Billing](platform/support/billing.mdx), and the Enterprise commercial summary on [Enterprise](platform/support/enterprise-plans.mdx). Other pages say "The Free plan needs no card. See [Plans and pricing](/platform/support/pricing)." and link there for prices. Write it as plain text; don't import JS variables into pages, because the hosted build and the `.md`/`llms.txt` output don't render them.
 - `surface`: `local`, `cloud`, or `both`. It's the source of truth for which product a page covers. Agents tell the surface from the page path, so keep Graphify pages under `platform/` and Integrations, and Graphify CLI pages under `open-source/`, including Connect an agent. If you change that layout, update the surface rules in `docs.json` (`markdown.instructions`) and `for-agents.mdx`.
 
 ## Page icons

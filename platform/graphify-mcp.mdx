@@ -12,7 +12,7 @@ import OfficialMcpSource from '/snippets/official-mcp-source.mdx';
 import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 import AgentFeedbackNote from '/snippets/agent-feedback-note.mdx';
 
-Graphify MCP is the hosted server for your indexed repositories. Your coding agent queries the same code graph you see in the Graphify app: find symbols, follow callers, check impact, recall team Memory, and read pull request review status. Nothing runs on your machine. You sign in in the browser. There is no API key.
+Graphify MCP is the hosted server for your indexed repositories. Your coding agent queries the same code graph you see in the Graphify app: find symbols, follow callers, check impact, recall team Memory, and read pull request review status. Nothing runs on your machine. People sign in in the browser, with no API key needed. CI and headless agents can use a [workspace API token](/agents/headless#use-an-api-token).
 
 <CardGroup cols={2}>
   <Card title="For agents" icon="bot" href="/for-agents">
@@ -34,7 +34,7 @@ https://api.graphify.com/mcp
 | | |
 | --- | --- |
 | **Transport** | Streamable HTTP |
-| **Auth** | OAuth (browser sign-in, PKCE). No API key in the URL or config. |
+| **Auth** | OAuth (browser sign-in, PKCE). No API key in the URL or config. CI and headless agents can send a [workspace API token](/agents/headless#use-an-api-token) instead. |
 | **Scope** | `graphify:query` |
 | **When to use it** | This server. Use the [local MCP server](/open-source/mcp-server) for an offline or on-machine graph. |
 
@@ -61,7 +61,7 @@ One-click installs: [Connect Graphify in Claude](https://claude.ai/directory/gra
     | Claude.ai, Desktop, mobile | [Graphify for Claude](/integrations/claude-ai) |
     | Claude Code | [Account bridge, manual MCP, and project config](/integrations/claude-code) |
 
-    Endpoint: `https://api.graphify.com/mcp`. Streamable HTTP. OAuth only. There is no API key.
+    Endpoint: `https://api.graphify.com/mcp`. Streamable HTTP. Sign in with OAuth, or use a [workspace API token](/agents/headless#use-an-api-token) for CI and headless agents.
   </Tab>
   <Tab title="Codex">
     Install the Graphify plugin. Open `/plugins` in Codex CLI and search for **Graphify**, or run:

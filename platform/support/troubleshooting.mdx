@@ -178,7 +178,7 @@ See [GitLab](/integrations/gitlab).
 | VS Code config uses `mcpServers` | VS Code uses `servers`. |
 | Gemini CLI config uses `url` | Gemini CLI uses `httpUrl` for remote servers. |
 | Copilot CLI connects but has no tools | Add `"tools": ["*"]` to `~/.copilot/mcp-config.json`. |
-| A token or API key pasted into the config | Remove it. The hosted server signs in with OAuth. |
+| A token or API key pasted into the config by mistake | Remove it and sign in with OAuth. CI and headless agents send a [workspace API token](/agents/headless#use-an-api-token) as `Authorization: Bearer <token>`. |
 | Wrong URL | Use `https://api.graphify.com/mcp`. |
 | `npx` not found with `mcp-remote` | Install Node.js where the client can find it, or use native remote setup. |
 | `413 mcp_body_too_large` | A request body was over 256 KB. Send smaller requests. |

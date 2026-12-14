@@ -1,7 +1,7 @@
 ---
 title: "Headless agents and bots with hosted MCP"
 sidebarTitle: "Headless agents and bots"
-description: "Run Graphify from cloud agents, bots and CI: a person signs in once with OAuth, then the client refreshes tokens. What works today and what doesn't."
+description: "Run Graphify from cloud agents, bots and CI: a person signs in once with OAuth, or CI and headless agents use a workspace API token."
 keywords: ["headless MCP agent", "MCP OAuth bot", "cloud coding agent MCP"]
 surface: "both"
 icon: "monitor-off"
@@ -9,12 +9,12 @@ icon: "monitor-off"
 
 This page is for agents and bots that run without a person at the keyboard: cloud coding agents, background assistants, scheduled jobs and CI. It lists what works with Graphify today. If something isn't on this page, assume it isn't supported yet.
 
-## The one rule: a person signs in once
+## Signing in with OAuth: a person signs in once
 
-The hosted MCP server at `https://api.graphify.com/mcp` uses OAuth. There is no API key for it.
+People and desktop agents sign in to the hosted MCP server at `https://api.graphify.com/mcp` with OAuth. An agent that cannot open a browser, such as one in CI, can use a [workspace API token](#use-an-api-token) instead.
 
 - Sign-in is a browser flow (authorization code with PKCE). A person has to finish it once in a browser.
-- Graphify doesn't offer a device-code flow or a client-credentials flow. An agent can't sign itself in.
+- Graphify doesn't offer a device-code flow or a client-credentials flow. An agent can't complete the OAuth sign-in itself.
 - After the first sign-in, the client keeps working on its own. It asks for `offline_access`, gets a refresh token, and refreshes when the access token expires.
 - Each refresh rotates the refresh token. A client that reuses an old one has to sign in again. See [How sign-in works](/platform/graphify-mcp#how-sign-in-works).
 
@@ -33,11 +33,14 @@ Full step-by-step setup for cloud agents: [Connect cloud coding agents](/cookboo
 ## What doesn't work yet
 
 - **Copilot's coding agent and code review on github.com.** They only support static header credentials, so they can't use the hosted OAuth endpoint.
-- **Agents that must sign in with no person ever involved.** The hosted server has no flow for that.
 
-## When nobody can sign in
+## Use an API token
 
-Use open-source Graphify instead. Your own infrastructure holds the graph, and you choose the credentials:
+An owner or admin can create a workspace API token for an MCP agent that cannot open a browser. In Graphify, go to Connectors, then the **Agents (MCP)** tab, then **Use an API token for CI or headless agents**. You can also go to Connectors, then **Integrations**, then **API Token**. Only owners and admins can create one. The token is shown once.
+
+Send the token to `https://api.graphify.com/mcp` as `Authorization: Bearer <token>`. Store it as a CI secret, never in the repository. Each token stays in the workspace where it was created and can read that workspace's enabled repositories. This covers agents that must connect with no person ever involved.
+
+If you would rather not use hosted Graphify, run open-source Graphify instead. Your own infrastructure holds the graph, and you choose the credentials:
 
 - [Self-host a shared MCP server](/cookbooks/self-host-shared-mcp): run the open-source MCP server over HTTP in Docker behind an API key you control.
 - [Post impact on pull requests from CI](/cookbooks/pr-impact-comment-ci): build the graph and comment on PRs from a CI job, with no MCP sign-in.

@@ -113,7 +113,7 @@ To verify, use Graphify's list_repositories tool and show the repositories I can
 | --- | --- |
 | Tools include `get_node` or `god_nodes` | A local `graphify` entry still wins. Remove it; `claude mcp list` shows every entry in Claude Code. |
 | The same tools appear twice | Two entries reach the hosted server. Keep one. |
-| The assistant asks for an API key | Finish the OAuth sign-in in the browser. For CI, use an API token from the **MCP** tab of **Connectors**. |
+| The assistant asks for an API key | Finish the OAuth sign-in in the browser. For CI, use an API token from the **Agents (MCP)** tab of **Connectors**. |
 | A call fails and names repositories | Pass `repository_id`, or run `list_repositories`. |
 | The repository is missing | It is not indexed yet, or it is in another workspace. Check **Repositories** and `list_workspaces`. |
 | An answer misses code you see locally | Push it to the default branch and wait for **Indexed**. |

@@ -13,7 +13,7 @@ Graphify is shared context for AI coding agents and the user's team: a code know
 
 ## Connect
 
-Default to the hosted server. Use open-source Graphify only when the user asks for an offline or on-machine graph. A shared private deployment is [Enterprise deployment](/enterprise/deployment), not the CLI.
+The hosted server is the default. Open-source Graphify is for an offline or on-machine graph only, when the user asks for one. A shared private deployment is [Enterprise deployment](/enterprise/deployment), not the CLI.
 
 | Path | Use when | Setup |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ With Graphify CLI, the graph is a file on the machine. Offer `graphify hook inst
 
 You can add the server, but only the user can finish the OAuth sign-in in a browser. Until they do, every tool call fails and the client shows the server as needing login.
 
-1. Don't retry in a loop, and don't switch to Graphify CLI unless the user asks.
+1. Don't retry in a loop. Graphify CLI is only for an offline or on-machine graph, when the user asks for one.
 2. Tell the user exactly what to do for their client: for example `/mcp` → **graphify** → **Authenticate** in Claude Code, or `codex mcp login graphify` in Codex, then a new session. The full list is in [Check your agent is using Graphify](/platform/verify-connection).
 3. Remind them that a new server loads only when a session starts, so they may need to reload the editor or start a new session.
 4. Meanwhile, answer from the local files and say that the answer did not come from Graphify.

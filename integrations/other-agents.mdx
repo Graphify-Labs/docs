@@ -120,7 +120,28 @@ Devin in the browser adds Graphify as a custom MCP server. The Graphify app also
 
 There is nothing else to paste. Graphify supports dynamic client registration, so Devin registers itself and you don't need a client ID or secret. If you set **Access** to **Personal**, each member of your Devin organization signs in with their own Graphify account.
 
-Devin Desktop, Devin Local and Devin CLI are covered in the next section.
+### How do I use Graphify with Devin CLI?
+
+In your project, run:
+
+```bash
+devin mcp add graphify https://api.graphify.com/mcp
+devin mcp login graphify
+```
+
+`devin mcp login graphify` opens the Graphify sign-in in your browser. By default, `devin mcp add` saves Graphify for that project only, in `.devin/mcp_config.local.json`, which git ignores. To use Graphify in every project, add `-s user`:
+
+```bash
+devin mcp add -s user graphify https://api.graphify.com/mcp
+```
+
+Then ask "List my Graphify repositories."
+
+Devin Desktop and Devin Local are covered in the next section.
+
+<Accordion title="Does Graphify read my local files from Devin?">
+  No. The hosted server answers from repositories already indexed in your Graphify workspace. To build a graph from files on your machine, use [Graphify CLI for other agents](/open-source/agents/other).
+</Accordion>
 
 ## How do I use Graphify with Windsurf?
 
@@ -136,7 +157,7 @@ Windsurf is now Devin Desktop. It was renamed on June 2, 2026, and its docs move
 }
 ```
 
-Or open **Customize** in the Agents window, then **MCPs**. Leave headers empty, because Graphify signs you in with OAuth in the browser. If the server shows **Needs authentication**, click **Authenticate**. Devin Local uses the same setup as Devin CLI, so `devin mcp add -s user graphify https://api.graphify.com/mcp` writes the same entry and `devin mcp login graphify` signs you in. The Windsurf plugin for JetBrains reads the same file and accepts `url` or `serverUrl`. Keep `url`, so one entry works for Devin Local and the plugin. In JetBrains, add it under **Settings**, **Tools**, **Windsurf Settings**, **Add Server**, then refresh.
+Or open **Customize** in the Agents window, then **MCPs**. Leave headers empty, because Graphify signs you in with OAuth in the browser. If the server shows **Needs authentication**, click **Authenticate**. If Devin reports that Graphify needs authentication again, run `devin mcp logout graphify`, then `devin mcp login graphify`, and finish the sign-in. Devin Local uses the same setup as Devin CLI, so the commands in [Devin CLI](#how-do-i-use-graphify-with-devin-cli) write the same entry and sign you in. The Windsurf plugin for JetBrains reads the same file and accepts `url` or `serverUrl`. Keep `url`, so one entry works for Devin Local and the plugin. In JetBrains, add it under **Settings**, **Tools**, **Windsurf Settings**, **Add Server**, then refresh.
 
 The editor's own MCP discovery uses a separate file, `~/.codeium/windsurf/mcp_config.json` (or `~/.codeium/windsurf-next/mcp_config.json` for Next). Add Graphify to `~/.config/devin/mcp_config.json` so the agent sees it.
 
@@ -231,7 +252,7 @@ The skill is the same [skill.md](https://docs.graphify.com/skill.md) these docs 
 
 <Columns cols={2}>
   <Card title="Agents and integrations" icon="settings" href="/platform/connections">
-    Manage connected agents in the console.
+    Manage connected agents in Graphify.
   </Card>
   <Card title="When something fails" icon="life-buoy" href="/platform/support/faqs">
     Fix sign-in and connection problems.

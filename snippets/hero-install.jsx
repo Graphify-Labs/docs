@@ -73,12 +73,13 @@ export const graphifyAgents = () => [
     id: "antigravity",
     name: "Antigravity",
     logo: "/images/logos/antigravity.png",
-    code: "{\n  \"mcpServers\": {\n    \"graphify\": {\n      \"serverUrl\": \"https://api.graphify.com/mcp\"\n    }\n  }\n}",
+    code: "agy plugin install graphify@antigravity-plugins-partners",
     setup: {
-      sub: "Copy config",
-      line: "Add this remote server to your Antigravity configuration.",
-      file: "mcp_config.json",
-      hint: "Save the file, then sign in with OAuth in the browser when Antigravity connects.",
+      sub: "Install plugin",
+      line: "Add Graphify from the Antigravity Marketplace, or run the command below in a terminal.",
+      button: { label: "Add to Antigravity", href: "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins", icon: "/images/logos/antigravity.png" },
+      shell: true,
+      hint: "Antigravity opens the Graphify sign-in in your browser the first time it connects.",
     },
   },
 ];

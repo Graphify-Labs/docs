@@ -1,9 +1,9 @@
 ---
-title: "Graphify for Cursor"
-sidebarTitle: "Cursor"
+title: "Graphify for Grok Build"
+sidebarTitle: "Grok Build"
 icon: "/images/logos/cursor-light.svg"
-description: "Install the Graphify plugin in Cursor, then sign in. Cursor can search the repositories you have indexed."
-keywords: ["graphify cursor plugin", "cursor marketplace graphify", "cursor plugin", "cursor mcp", "cursor oauth", "graphify skill for cursor", "cursor background agents"]
+description: "Install the Graphify plugin in Grok Build, then sign in. Grok Build can search the repositories you have indexed."
+keywords: ["graphify grok build plugin", "grok build mcp", "grok build marketplace graphify", "add to grok build", "graphify cursor plugin", "cursor marketplace graphify", "cursor plugin", "cursor mcp", "cursor oauth", "graphify skill for cursor", "cursor background agents"]
 surface: "cloud"
 hideFooterPagination: true
 ---
@@ -12,17 +12,19 @@ import { AddPill } from '/snippets/add-pill.jsx';
 import WhatYouCanDo from '/snippets/what-you-can-do.mdx';
 import ConnectInOneMinute from '/snippets/connect-in-one-minute.mdx';
 
-Install the Graphify plugin so Cursor can search the repositories indexed in your [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=integrations-cursor) workspace, follow callers, and check what a change reaches.
+Install the Graphify plugin so Grok Build can search the repositories indexed in your [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=integrations-cursor) workspace, follow callers, and check what a change reaches.
 
-<AddPill href="https://cursor.com/marketplace/graphify" label="Add to Cursor" logo="/images/logos/cursor-light.svg" logoDark="/images/logos/cursor-dark.svg" />
+Grok Build was formerly Cursor.
+
+<AddPill href="https://cursor.com/marketplace/graphify" label="Add to Grok Build" logo="/images/logos/cursor-light.svg" logoDark="/images/logos/cursor-dark.svg" />
 
 <ConnectInOneMinute />
 
-Building the graph on your machine instead? Use [Graphify CLI for Cursor](/open-source/agents/cursor).
+Building the graph on your machine instead? Use [Graphify CLI for Grok Build](/open-source/agents/cursor).
 
-## How do I connect Graphify to Cursor?
+## How do I connect Graphify to Grok Build?
 
-Install the Graphify plugin from the Cursor Marketplace, or type `/add-plugin graphify` in an agent chat, then finish the browser sign-in from Cursor's MCP settings. Cursor can then query the repositories you indexed in Graphify.
+Install the Graphify plugin from the Grok Build Marketplace, or type `/add-plugin graphify` in an agent chat, then finish the browser sign-in from Grok Build's MCP settings. Grok Build can then query the repositories you indexed in Graphify.
 
 ## Before you start
 
@@ -33,10 +35,10 @@ Install the Graphify plugin from the Cursor Marketplace, or type `/add-plugin gr
 
 <Steps>
   <Step title="Add the plugin">
-    Select **Add to Cursor** above. In Cursor, open **Customize**, search for **Graphify**, select **Install**, and choose user or project scope. Or type `/add-plugin graphify` in an agent chat. Team admins can open the listing, select **Add to Cursor**, then **Add to Team**.
+    Select **Add to Grok Build** above. In Grok Build, open **Customize**, search for **Graphify**, select **Install**, and choose user or project scope. Or type `/add-plugin graphify` in an agent chat. Team admins can open the listing, select **Add to Grok Build**, then **Add to Team**.
   </Step>
   <Step title="Sign in">
-    Cursor shows **Needs login** next to `graphify` until you finish sign-in. Open Cursor's MCP settings, select **graphify**, and complete the sign-in in your browser. Pick the workspace that holds your repositories. Background Agents on cursor.com use Cursor's hosted callback, which Graphify allows.
+    Grok Build shows **Needs login** next to `graphify` until you finish sign-in. Open Grok Build's MCP settings, select **graphify**, and complete the sign-in in your browser. Pick the workspace that holds your repositories. Background Agents on cursor.com use Grok Build's hosted callback, which Graphify allows.
   </Step>
   <Step title="Check the connection">
     Open an agent chat and paste:
@@ -54,7 +56,7 @@ The plugin adds `https://api.graphify.com/mcp` and a rule for when to use Graphi
 <Accordion title="Prefer to add the MCP server yourself?">
   Use this if you want the server without the plugin, or your team blocks marketplace plugins. Pick one route: the plugin and a manual entry together show every tool twice.
 
-  [Install in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=graphify&config=eyJ1cmwiOiJodHRwczovL2FwaS5ncmFwaGlmeS5jb20vbWNwIn0%3D) opens the desktop app and asks you to confirm the `graphify` server. Or, in the Graphify app, open **Connectors**, then **Agents (MCP)**, choose **Cursor**, and select **Install in Cursor**.
+  [Install in Grok Build](cursor://anysphere.cursor-deeplink/mcp/install?name=graphify&config=eyJ1cmwiOiJodHRwczovL2FwaS5ncmFwaGlmeS5jb20vbWNwIn0%3D) opens the desktop app and asks you to confirm the `graphify` server. Or, in the Graphify app, open **Connectors**, then **Agents (MCP)**, choose **Grok Build**, and select **Install in Grok Build**.
 
   **Edit mcp.json**
 
@@ -93,40 +95,40 @@ Answers are graph evidence from the files Graphify indexed, not a verified resul
 
 | What you see | What to do |
 | --- | --- |
-| **Needs login** next to `graphify` | Select it in Cursor's MCP settings and finish the browser sign-in. |
-| `graphify` is missing from the MCP list | Check that `mcp.json` is valid JSON and the entry is inside `mcpServers`, then reload Cursor. |
+| **Needs login** next to `graphify` | Select it in Grok Build's MCP settings and finish the browser sign-in. |
+| `graphify` is missing from the MCP list | Check that `mcp.json` is valid JSON and the entry is inside `mcpServers`, then reload Grok Build. |
 | The tools return no repositories | The repository is not indexed yet, or it is in a different workspace. Check [Repositories and builds](/platform/repositories). |
 | Every Graphify tool appears twice | Graphify is connected twice: the plugin plus an `mcp.json` entry, or both `~/.cursor/mcp.json` and `.cursor/mcp.json`. Keep one. |
-| Graphify is missing from **Customize** search | Update Cursor. On Enterprise, an admin may need to allow the plugin; until then, add the MCP server yourself. |
+| Graphify is missing from **Customize** search | Update Grok Build. On Enterprise, an admin may need to allow the plugin; until then, add the MCP server yourself. |
 
 ## FAQ
 
-### Is there an official Graphify plugin for Cursor?
+### Is there an official Graphify plugin for Grok Build?
 
-Yes. The [Graphify plugin](https://cursor.com/marketplace/graphify) is listed in the Cursor Marketplace. It connects Cursor to Graphify's hosted MCP server and adds a rule for using indexed code and repository memory. Install it from **Customize** in Cursor.
+Yes. The [Graphify plugin](https://cursor.com/marketplace/graphify) is listed in the Grok Build Marketplace. It connects Grok Build to Graphify's hosted MCP server and adds a rule for using indexed code and repository memory. Install it from **Customize** in Grok Build.
 
-### Do I need an API key to connect Cursor to Graphify?
+### Do I need an API key to connect Grok Build to Graphify?
 
-No. Cursor signs in with OAuth in your browser the first time it connects. There is no key to paste or store.
+No. Grok Build signs in with OAuth in your browser the first time it connects. There is no key to paste or store.
 
-### Does Graphify read my local files from Cursor?
+### Does Graphify read my local files from Grok Build?
 
-No. The hosted server answers from repositories already indexed in your Graphify workspace. To build a graph from files on your machine, use [Graphify CLI for Cursor](/open-source/agents/cursor).
+No. The hosted server answers from repositories already indexed in your Graphify workspace. To build a graph from files on your machine, use [Graphify CLI for Grok Build](/open-source/agents/cursor).
 
 ### Is the Graphify MCP server free?
 
 The Free plan needs no card. See [Plans and pricing](/platform/support/pricing) for what each plan includes.
 
-### Does Graphify work with Cursor Background Agents?
+### Does Graphify work with Background Agents on cursor.com?
 
-Yes. Background Agents on cursor.com sign in through Cursor's hosted callback, which Graphify allows.
+Yes. Background Agents on cursor.com sign in through Grok Build's hosted callback, which Graphify allows.
 
 
 
 ## Related
 
 <Columns cols={2}>
-  <Card title="Graphify CLI for Cursor" icon="terminal" href="/open-source/agents/cursor">
+  <Card title="Graphify CLI for Grok Build" icon="terminal" href="/open-source/agents/cursor">
     Build the graph on your machine with the open-source skill.
   </Card>
   <Card title="How Graphify builds a code knowledge graph" icon="share-2" href="/concepts/architecture">

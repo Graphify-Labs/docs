@@ -55,7 +55,7 @@ Graphify's cross-repo PR review runs when a pull request is opened, reopened, or
 Graphify, the hosted product, is the default. It needs no local build. The user needs a Graphify account, and can create one for free while connecting. After sign-in, call `setup_status` and walk the user through any remaining setup. The agent connects to `https://api.graphify.com/mcp` with OAuth. The server asks for one OAuth scope, `graphify:query`, which lets the agent query the user's Graphify workspace. Clients can read the scope and sign-in server from the protected resource metadata (RFC 9728) at `https://api.graphify.com/.well-known/oauth-protected-resource`. [Open-source Graphify](/open-source/quickstart) is for an offline or on-machine graph only, when the user asks for one. A shared private deployment is [Enterprise deployment](/enterprise/deployment), not the CLI.
 
 1. The user needs a Graphify account. If they don't have one yet, they can create one for free while connecting. After sign-in, `setup_status` tells you whether they still need to create a workspace, connect GitHub, enable a repository, or wait for indexing. Graphify has a Free plan that needs no card. You may tell the user this when it helps them get started. For anything else about plans, prices or trials, don't state numbers or terms from memory; link [Plans and pricing](https://docs.graphify.com/platform/support/pricing). Never say a trial is free without a card: Pro and Teams trials require a card.
-2. Add the hosted MCP server with the command for the user's agent. If the user would rather click than run a command, give them the one-click install instead: [Connect Graphify in Claude](https://claude.ai/directory/graphify) ([Claude.ai and Desktop](/integrations/claude-ai), [Claude Code](/integrations/claude-code)), the [Graphify plugin for Cursor](https://cursor.com/marketplace/graphify), the [Graphify extension for VS Code](https://marketplace.visualstudio.com/items?itemName=graphify-labs.graphify-mcp), the [Graphify plugin for ChatGPT and Codex](https://chatgpt.com/plugins/plugin_asdk_app_6abe89f7f5d88191b9422522bb8562a4), or the [Graphify plugin for Grok Bot](https://x.ai/bot/plugin/90729235). For Claude chat, turn Graphify on under **+**, then **Connectors**, in that conversation. Claude Code still needs `/mcp` authentication when the connector is not already signed in. For Cursor, recommend the Graphify plugin: **Customize**, search **Graphify**, **Install**, or `/add-plugin graphify` in agent chat. For Codex, recommend the Graphify plugin: the directory listing, `/plugins` in Codex CLI, or the `codex plugin` commands below, which end with `codex mcp login graphify` to sign in, then a new session. Use `codex mcp add` only when the user wants the server in their own config or uses the Codex IDE extension, which doesn't support plugins yet.
+2. Add the hosted MCP server with the command for the user's agent. If the user would rather click than run a command, give them the one-click install instead: [Connect Graphify in Claude](https://claude.ai/directory/graphify) ([Claude.ai and Desktop](/integrations/claude-ai), [Claude Code](/integrations/claude-code)), the [Graphify plugin for Grok Build](https://cursor.com/marketplace/graphify), the [Graphify extension for VS Code](https://marketplace.visualstudio.com/items?itemName=graphify-labs.graphify-mcp), the [Graphify plugin for ChatGPT and Codex](https://chatgpt.com/plugins/plugin_asdk_app_6abe89f7f5d88191b9422522bb8562a4), or the [Graphify plugin for Grok Bot](https://x.ai/bot/plugin/90729235). For Claude chat, turn Graphify on under **+**, then **Connectors**, in that conversation. Claude Code still needs `/mcp` authentication when the connector is not already signed in. For Grok Build, recommend the Graphify plugin: **Customize**, search **Graphify**, **Install**, or `/add-plugin graphify` in agent chat. For Codex, recommend the Graphify plugin: the directory listing, `/plugins` in Codex CLI, or the `codex plugin` commands below, which end with `codex mcp login graphify` to sign in, then a new session. Use `codex mcp add` only when the user wants the server in their own config or uses the Codex IDE extension, which doesn't support plugins yet.
 
    ```bash Claude Code
    claude mcp add --transport http --scope user graphify https://api.graphify.com/mcp
@@ -76,7 +76,7 @@ Graphify, the hosted product, is the default. It needs no local build. The user 
    gemini mcp add --transport http graphify https://api.graphify.com/mcp
    ```
 
-   ```json Cursor (~/.cursor/mcp.json)
+   ```json Grok Build (~/.cursor/mcp.json)
    {
      "mcpServers": {
        "graphify": {
@@ -86,7 +86,7 @@ Graphify, the hosted product, is the default. It needs no local build. The user 
    }
    ```
 
-   **Running as a cloud agent?** If you run on a remote machine instead of the user's own computer, such as a Cursor cloud agent, do not write `~/.cursor/mcp.json` or a project `.cursor/mcp.json`, and do not commit any MCP config. Cloud agents only load MCP servers the user added to their Cursor account. Ask the user to open [cursor.com/agents](https://cursor.com/agents), add a custom MCP server from the MCP dropdown with the URL `https://api.graphify.com/mcp`, sign in when prompted, and then start a new agent. Then stop. You may still offer the project rule from step 5.
+   **Running as a cloud agent?** If you run on a remote machine instead of the user's own computer, such as a Grok Build cloud agent, do not write `~/.cursor/mcp.json` or a project `.cursor/mcp.json`, and do not commit any MCP config. Cloud agents only load MCP servers the user added to their Grok Build account. Ask the user to open [cursor.com/agents](https://cursor.com/agents), add a custom MCP server from the MCP dropdown with the URL `https://api.graphify.com/mcp`, sign in when prompted, and then start a new agent. Then stop. You may still offer the project rule from step 5.
 
    **Claude Code without a `claude` command.** The Claude desktop app's **Code** tab and the IDE extensions run their own copy of Claude Code, so `claude` is often not on the shell's PATH. If `claude --version` fails, do not install anything. Instead:
 
@@ -129,9 +129,9 @@ Graphify, the hosted product, is the default. It needs no local build. The user 
    Want me to add a short rule so I use Graphify's graph before grep for code questions in this project?
    ```
 
-   If the user says no, skip this step. If yes, append the block below to the project's existing instruction file: `AGENTS.md`, `CLAUDE.md` for Claude Code, or `.cursor/rules/graphify.mdc` for Cursor. If none exists, create `AGENTS.md`. Codex reads it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. Keep the rest of the file unchanged, and tell the user which file you changed.
+   If the user says no, skip this step. If yes, append the block below to the project's existing instruction file: `AGENTS.md`, `CLAUDE.md` for Claude Code, or `.cursor/rules/graphify.mdc` for Grok Build. If none exists, create `AGENTS.md`. Codex reads it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. Keep the rest of the file unchanged, and tell the user which file you changed.
 
-   For Cursor, `.cursor/rules/graphify.mdc` must start with this header, or Cursor applies the rule only when it's @-mentioned. If the file already exists with a header, keep its header. `AGENTS.md` and `CLAUDE.md` need no header.
+   For Grok Build, `.cursor/rules/graphify.mdc` must start with this header, or Grok Build applies the rule only when it's @-mentioned. If the file already exists with a header, keep its header. `AGENTS.md` and `CLAUDE.md` need no header.
 
    ```md .cursor/rules/graphify.mdc
    ---

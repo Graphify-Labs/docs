@@ -44,7 +44,7 @@ Then follow the full steps at [docs.graphify.com/for-agents.md](https://docs.gra
    | Claude Code | `claude mcp add --transport http --scope user graphify https://api.graphify.com/mcp` |
    | Codex | `codex plugin marketplace add Graphify-Labs/graphify-codex-plugin`, then `codex plugin add graphify@graphify`, then `codex mcp login graphify`. Use `codex mcp add graphify --url https://api.graphify.com/mcp` only when the user wants the server in their own config, or uses the Codex IDE extension. |
    | Gemini CLI | `gemini mcp add --transport http graphify https://api.graphify.com/mcp` |
-   | Cursor | `/add-plugin graphify`, or Customize, search Graphify, Install. Add `{"mcpServers": {"graphify": {"url": "https://api.graphify.com/mcp"}}}` to `~/.cursor/mcp.json` only when the user wants the server in their own config. |
+   | Grok Build | `/add-plugin graphify`, or Customize, search Graphify, Install. Add `{"mcpServers": {"graphify": {"url": "https://api.graphify.com/mcp"}}}` to `~/.cursor/mcp.json` only when the user wants the server in their own config. |
    | VS Code | Install the [Graphify MCP extension](https://marketplace.visualstudio.com/items?itemName=graphify-labs.graphify-mcp) |
    | Other MCP clients | Add a remote Streamable HTTP server at `https://api.graphify.com/mcp` |
 

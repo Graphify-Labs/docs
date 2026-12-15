@@ -31,14 +31,14 @@ export const graphifyAgents = () => [
   },
   {
     id: "cursor",
-    name: "Cursor",
+    name: "Grok Build",
     logo: "/images/logos/cursor-light.svg",
     logoDark: "/images/logos/cursor-dark.svg",
     code: "/add-plugin graphify",
     setup: {
       sub: "Install plugin",
-      line: "Install the Graphify plugin, or type the command below in a Cursor agent chat.",
-      button: { label: "Add to Cursor", href: "https://cursor.com/marketplace/graphify", icon: "/images/logos/cursor-light.svg", iconDark: "/images/logos/cursor-dark.svg" },
+      line: "Install the Graphify plugin, or type the command below in a Grok Build agent chat.",
+      button: { label: "Add to Grok Build", href: "https://cursor.com/marketplace/graphify", icon: "/images/logos/cursor-light.svg", iconDark: "/images/logos/cursor-dark.svg" },
       hint: "The plugin adds the Graphify MCP server and a rule for when to use it.",
     },
   },

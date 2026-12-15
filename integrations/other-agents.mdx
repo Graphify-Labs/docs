@@ -3,7 +3,7 @@ title: "Graphify for other MCP clients"
 sidebarTitle: "Other MCP clients"
 icon: "/images/logos/mcp-light.svg"
 description: "Connect any MCP client to Graphify over Streamable HTTP, then sign in. No API key."
-keywords: ["other mcp clients", "windsurf cline zed", "streamable http mcp", "graphify install platform", "pi coding agent", "pi guard", "oh my pi", "omp", "antigravity", "google antigravity", "opencode", "open code", "open cod", "openc", "opencode mcp", "how to use graphify with opencode", "anti", "antigr", "antigra", "antigrav", "anty", "antigravity install", "opencod", "graphify install opencode", "cline", "cline mcp", "zed", "zed mcp", "kilo", "kilo code", "kilo code mcp", "kimi", "kimi code", "windsurf", "windsurf mcp", "how to use graphify with windsurf", "winds", "windsur", "devin desktop", "devin local", "devin cloud", "devin mcp marketplace", "cascade mcp", "mcp_config.json"]
+keywords: ["other mcp clients", "windsurf cline zed", "streamable http mcp", "graphify install platform", "pi coding agent", "pi guard", "oh my pi", "omp", "opencode", "open code", "open cod", "openc", "opencode mcp", "how to use graphify with opencode", "anti", "antigr", "antigra", "antigrav", "anty", "antigravity install", "opencod", "graphify install opencode", "cline", "cline mcp", "zed", "zed mcp", "kilo", "kilo code", "kilo code mcp", "kimi", "kimi code", "windsurf", "windsurf mcp", "how to use graphify with windsurf", "winds", "windsur", "devin desktop", "devin local", "devin cloud", "devin mcp marketplace", "cascade mcp", "mcp_config.json"]
 surface: "cloud"
 hideFooterPagination: true
 ---
@@ -16,36 +16,7 @@ These steps connect an agent to hosted Graphify. To install the open-source skil
 
 ## How do I use Graphify with Antigravity?
 
-Add the hosted Graphify MCP server to Antigravity's `mcp_config.json`, at `~/.gemini/config/mcp_config.json`. Antigravity uses `serverUrl` for remote servers:
-
-```json mcp_config.json
-{
-  "mcpServers": {
-    "graphify": {
-      "serverUrl": "https://api.graphify.com/mcp"
-    }
-  }
-}
-```
-
-To open the file from Antigravity:
-
-<Steps>
-  <Step title="Open the raw config">
-    In Antigravity, select **…** at the top of the agent side panel, choose **MCP Servers**, then **Manage MCP Servers** and **View raw config**.
-  </Step>
-  <Step title="Add Graphify">
-    Paste the `graphify` entry into `mcpServers` and save.
-  </Step>
-  <Step title="Sign in">
-    Complete the browser sign-in. If Antigravity asks, paste the authorization code back into Antigravity.
-  </Step>
-  <Step title="Check the connection">
-    Ask "List my Graphify repositories."
-  </Step>
-</Steps>
-
-You can also copy this setup from the **Antigravity** tab under **Connect an agent** on **Connectors** > **Agents (MCP)**. There is no API key. For a local graph, install `graphifyy` and run `graphify install --platform antigravity`. Moving over from another agent? Your graph and Memory stay in Graphify. See [Switch coding agents without starting over](/cookbooks/switch-coding-agents).
+Install the official Graphify plugin from the Antigravity Marketplace with `agy plugin install graphify@antigravity-plugins-partners`, or add the hosted MCP server to `mcp_config.json`. See [Graphify for Antigravity](/integrations/antigravity) for both routes and sign-in.
 
 ## How do I use Graphify with OpenCode?
 

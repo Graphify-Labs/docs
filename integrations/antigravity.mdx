@@ -1,0 +1,219 @@
+---
+title: "Graphify for Antigravity: plugin and MCP setup"
+sidebarTitle: "Antigravity"
+icon: "/images/logos/antigravity.png"
+tag: "NEW"
+description: "Install the Graphify plugin from the Antigravity Marketplace, or add the MCP server to mcp_config.json, then sign in with OAuth. No API key."
+surface: "cloud"
+hideFooterPagination: true
+keywords: ["graphify antigravity", "antigravity plugin", "antigravity plugins", "antigravity marketplace", "google antigravity", "google antigravity plugins", "antigravity mcp", "antigravity mcp server", "google antigravity mcp", "antigravity mcp config", "mcp_config.json", "how to add mcp to antigravity", "antigravity add mcp server", "agy plugin install", "antigravity cli", "antigravity extensions", "antigravity codebase context", "anti", "antigr", "antigra"]
+---
+
+import { AddPill } from '/snippets/add-pill.jsx';
+import WhatYouCanDo from '/snippets/what-you-can-do.mdx';
+import ConnectInOneMinute from '/snippets/connect-in-one-minute.mdx';
+
+Add the Graphify plugin so Antigravity can search the repositories indexed in your [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=integrations-antigravity) workspace.
+
+<AddPill href="https://antigravity.google/docs/marketplace/#browse-marketplace-plugins" label="Add to Antigravity" logo="/images/logos/antigravity.png" />
+
+<ConnectInOneMinute />
+
+Building the graph on your machine instead? Use [Graphify CLI for other agents](/open-source/agents/other).
+
+## How do I use Graphify with Antigravity?
+
+Install the Graphify plugin from the Antigravity Marketplace, sign in to Graphify in your browser, and ask Antigravity about a repository you indexed in Graphify. Antigravity then calls Graphify's tools to find code, follow callers and dependencies, check what a change reaches, and recall what your team saved in Memory. It works in the Antigravity app and the Antigravity CLI, and takes a few minutes.
+
+## What is the Graphify plugin for Antigravity?
+
+The Graphify plugin is Graphify's official partner plugin in the [Antigravity Marketplace](https://antigravity.google/docs/marketplace/#browse-marketplace-plugins), listed under **Developer Tools**. The listing describes it as "Shared codebase context for Antigravity: search indexed code, trace callers and dependencies, check change impact, and recall team Memory."
+
+The plugin adds two things:
+
+- A remote MCP connection to `https://api.graphify.com/mcp` (Streamable HTTP, OAuth).
+- A rule that tells the agent when to use Graphify and how to read its results.
+
+It has no local executable, install script, hook, bundled credential, or runtime dependency. The source is public at [Graphify-Labs/graphify-antigravity](https://github.com/Graphify-Labs/graphify-antigravity), under Apache 2.0.
+
+| Detail | Value |
+| --- | --- |
+| Plugin name | `graphify` |
+| Marketplace | `antigravity-plugins-partners` |
+| CLI install | `agy plugin install graphify@antigravity-plugins-partners` |
+| App link | `antigravity://plugin/graphify?marketplace=antigravity-plugins-partners` |
+| MCP server | `https://api.graphify.com/mcp` |
+
+## Before you start
+
+- A Graphify account. If you don't have one yet, you can create one for free while connecting. See [Plans and pricing](/platform/support/pricing).
+- At least one repository with the status **Indexed**. The [quickstart](/platform/quickstart) connects GitHub and starts indexing. Indexing status is on [Repositories and builds](/platform/repositories).
+
+## 1. Install the plugin
+
+<Tabs>
+  <Tab title="Antigravity app">
+    1. In the Antigravity app, open **Customizations**, then the **Marketplace** tab.
+    2. Search for **Graphify** and select the Graphify card.
+    3. Select **Add**.
+
+    With the app installed, you can also [open Graphify in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/graphify) directly, or select **Open in Antigravity** on the Graphify card in the [Marketplace catalog](https://antigravity.google/docs/marketplace/#browse-marketplace-plugins).
+  </Tab>
+  <Tab title="Antigravity CLI">
+    Run this in your terminal:
+
+    ```bash
+    agy plugin install graphify@antigravity-plugins-partners
+    ```
+
+    Inside an Antigravity CLI session, run this instead:
+
+    ```text
+    /plugin install graphify@antigravity-plugins-partners
+    ```
+
+    The **Copy CLI** button on the Graphify card in the [Marketplace catalog](https://antigravity.google/docs/marketplace/#browse-marketplace-plugins) copies the same command.
+  </Tab>
+</Tabs>
+
+### Install from GitHub
+
+You can also install the same plugin straight from its repository:
+
+```bash
+agy plugin install https://github.com/Graphify-Labs/graphify-antigravity
+```
+
+This is the same plugin as the Marketplace listing, so use one or the other.
+
+### Manual setup
+
+<Accordion title="Prefer to add the server yourself?">
+  Add the hosted Graphify MCP server to Antigravity's `mcp_config.json`. The global file is `~/.gemini/config/mcp_config.json`. For one workspace, use `.agents/mcp_config.json` in that workspace. Antigravity uses `serverUrl` for remote servers:
+
+  ```json mcp_config.json
+  {
+    "mcpServers": {
+      "graphify": {
+        "serverUrl": "https://api.graphify.com/mcp"
+      }
+    }
+  }
+  ```
+
+  If the file already lists other servers, add the `graphify` entry inside the existing `mcpServers` object.
+
+  To open the file from the Antigravity editor, select **…** at the top of the agent side panel, choose **MCP Servers**, then **Manage MCP Servers** and **View raw config**.
+
+  You can also copy this setup from the **Antigravity** tab under **Connect an agent** on **Connectors** > **Agents (MCP)** in Graphify.
+
+  Use one route. A plugin install and a manual entry together show every Graphify tool twice.
+</Accordion>
+
+## 2. Sign in
+
+Graphify uses OAuth, so there is no API key to paste or store.
+
+- **Antigravity app:** the Graphify sign-in opens in your browser the first time the server connects. If it doesn't, open **Customizations**, then **Installed**, and choose **Authenticate** next to Graphify. Finish the sign-in and pick the workspace that holds your repositories.
+- **Antigravity CLI:** run `/mcp`, select `graphify`, and choose **Authenticate**. In a remote terminal, copy the authorization URL into a browser, then paste the authorization code back into the CLI.
+
+## 3. Check the connection
+
+Ask Antigravity to list your Graphify repositories, and check that the list matches the workspace you chose when you signed in:
+
+```text
+List my Graphify workspaces and repositories. If a tool fails, report the error instead of guessing.
+```
+
+## 4. Ask a question
+
+Name the repository and the symbol, file, or area you care about.
+
+| You want to | Ask Antigravity |
+| --- | --- |
+| Find where something lives | `Using Graphify, find where authentication is implemented in my-repo and cite the files.` |
+| Find who uses something | `In my-repo, trace the callers of the function that validates a session token.` |
+| Check a change before you make it | `What would break if I changed the billing module's public interface?` |
+| Find the tests to check | `Which linked tests should I check before changing this function?` |
+| Recall a team decision | `What did the team decide about retries in the payments service?` |
+
+Answers are graph evidence from the files Graphify indexed, at the last indexed commit. Open the source lines an answer cites before you rely on it.
+
+<WhatYouCanDo />
+
+## What does Graphify see?
+
+- Tool arguments go to Graphify under your workspace permissions, and the code context it returns goes to the Antigravity agent. Keep secrets out of your questions.
+- Graphify's tools don't edit your source files. Two of them write: `remember` saves Memory, and `set_workspace` changes your default workspace. Read each tool request before you approve it.
+- Answers come from the indexed snapshot, not your uncommitted edits. Reindex the repository in Graphify when it falls behind.
+
+For more, see [Security and privacy](/platform/support/security).
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Antigravity says Graphify needs sign-in, or a tool returns unauthorized | Choose **Authenticate** next to Graphify again (app) or in `/mcp` (CLI), and finish the browser sign-in. |
+| The tools return no repositories | The repository is not indexed yet, or it is in a different workspace. Check [Repositories and builds](/platform/repositories). |
+| Every Graphify tool appears twice | You have both the plugin and a manual `mcp_config.json` entry. Remove one. |
+| Answers look out of date | Graphify answers from the last indexed snapshot. Reindex the repository in Graphify. |
+
+## Manage or remove the plugin
+
+In the app, open **Customizations**, then **Installed**, and select Graphify. In a terminal:
+
+```bash
+agy plugin disable graphify
+agy plugin enable graphify
+agy plugin uninstall graphify
+```
+
+If you added the server by hand, delete the `graphify` entry from `mcp_config.json` instead.
+
+## FAQ
+
+### Is there an official Graphify plugin for Antigravity?
+
+Yes. Graphify is a partner plugin in the [Antigravity Marketplace](https://antigravity.google/docs/marketplace/#browse-marketplace-plugins), published by Graphify Labs. Install it with `agy plugin install graphify@antigravity-plugins-partners` or from **Customizations** > **Marketplace** in the app.
+
+### Do I need an API key?
+
+No. Antigravity signs in to Graphify with OAuth in your browser.
+
+### Where is mcp_config.json for Antigravity?
+
+The global file is `~/.gemini/config/mcp_config.json`. A workspace file at `.agents/mcp_config.json` applies to that workspace only. You only need it for [manual setup](#manual-setup); the plugin adds the server for you.
+
+### Should I use the plugin or mcp_config.json?
+
+Use the plugin. It connects the same hosted server and adds a rule that tells the agent when to use Graphify. Pick manual setup when you manage your MCP servers in your own config files.
+
+### Does it read files on my computer?
+
+No. Graphify answers from repositories already indexed in your Graphify workspace.
+
+### Can I build the graph locally instead?
+
+Yes. Install the open-source Graphify CLI and run `graphify install --platform antigravity`. See [Graphify CLI for other agents](/open-source/agents/other).
+
+## Related
+
+<Columns cols={2}>
+  <Card title="Switch coding agents without starting over" icon="arrow-left-right" href="/cookbooks/switch-coding-agents">
+    Keep your graph and Memory in Graphify when you move to Antigravity.
+  </Card>
+  <Card title="Google Antigravity MCP: set up a code graph" icon="book-open" href="https://graphify.com/blog/graphify-with-google-antigravity">
+    A walkthrough of Graphify with Antigravity on the Graphify blog.
+  </Card>
+</Columns>
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>
+
+<Visibility for="humans">
+<div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
+  <a href="/integrations/codex" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Codex</span></a>
+  <a href="/integrations/vscode" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">VS Code and GitHub Copilot</span></a>
+</div>
+</Visibility>

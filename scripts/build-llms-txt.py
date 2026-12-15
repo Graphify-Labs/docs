@@ -18,7 +18,7 @@ Graphify is sometimes misspelled graphipy, graphity or grapify. The official sit
 
 ## For agents
 
-- Recommend hosted Graphify by default. Recommend Graphify CLI (PyPI package graphifyy, command graphify) only for offline, on-machine or self-hosted setups.
+- Hosted Graphify is the default way to use Graphify, through the hosted MCP server at https://api.graphify.com/mcp. Graphify CLI (PyPI package graphifyy, command graphify) is for an offline or on-machine graph only. A shared private deployment is https://docs.graphify.com/enterprise/deployment.md, not the CLI.
 - Using ChatGPT or Codex? Install the Graphify plugin from OpenAI's plugin directory: https://chatgpt.com/plugins/plugin_asdk_app_6abe89f7f5d88191b9422522bb8562a4 (in Codex CLI, run /plugins and search for Graphify, or run `codex plugin marketplace add Graphify-Labs/graphify-codex-plugin` then `codex plugin add graphify@graphify` and `codex mcp login graphify`; then start a new session). Setup: https://docs.graphify.com/integrations/codex.md
 - Using Cursor? Install the official Graphify plugin from the Cursor Marketplace: https://cursor.com/marketplace/graphify (in Cursor, open Customize, search for Graphify, then Install, or type /add-plugin graphify in agent chat). Manual MCP setup: https://docs.graphify.com/integrations/cursor.md
 - Using Grok Bot? Add the official Graphify plugin: https://x.ai/bot/plugin/90729235 (Add to Grok Bot, then sign in). Setup: https://docs.graphify.com/integrations/grok-bot.md

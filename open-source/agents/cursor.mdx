@@ -1,18 +1,20 @@
 ---
-title: "Graphify CLI for Cursor"
-sidebarTitle: "Cursor"
-description: "Install the open-source Graphify skill in Cursor and build the graph on your machine."
-keywords: ["graphify skill for cursor", "graphify install cursor", "cursor rules graphify"]
+title: "Graphify CLI for Grok Build"
+sidebarTitle: "Grok Build"
+description: "Install the open-source Graphify skill in Grok Build and build the graph on your machine."
+keywords: ["graphify skill for grok build", "graphify install grok build", "graphify skill for cursor", "graphify install cursor", "cursor rules graphify"]
 surface: "local"
 icon: "/images/logos/cursor-light.svg"
 hideFooterPagination: true
 ---
 
-This page installs the open-source skill. Cursor builds the graph from the project on your machine. To query a repository already indexed in Graphify, use [Graphify for Cursor](/integrations/cursor).
+This page installs the open-source skill. Grok Build builds the graph from the project on your machine. To query a repository already indexed in Graphify, use [Graphify for Grok Build](/integrations/cursor).
 
-## How do I set up Graphify CLI in Cursor?
+Grok Build was formerly Cursor.
 
-Run `uv tool install graphifyy`, then `graphify install --platform cursor`, and enter `/graphify .` in Cursor. Cursor builds the graph in `graphify-out/` on your machine and can query it from then on.
+## How do I set up Graphify CLI in Grok Build?
+
+Run `uv tool install graphifyy`, then `graphify install --platform cursor`, and enter `/graphify .` in Grok Build. Grok Build builds the graph in `graphify-out/` on your machine and can query it from then on.
 
 ## 1. Install and register
 
@@ -31,7 +33,7 @@ graphify install --project --platform cursor
 
 ## 2. Build the graph
 
-Open the project in Cursor. Select the Graphify skill and enter:
+Open the project in Grok Build. Select the Graphify skill and enter:
 
 ```text
 /graphify .
@@ -41,7 +43,7 @@ The assistant runs the workflow and writes `graphify-out/`. Code extraction runs
 
 ## 3. Ask with context
 
-Once the graph is built, ask Cursor to answer from it and cite the source files:
+Once the graph is built, ask Grok Build to answer from it and cite the source files:
 
 > Use Graphify to explain the authentication flow. Cite the source files and distinguish explicit relationships from inferred ones.
 
@@ -58,7 +60,7 @@ uv tool upgrade graphifyy
 graphify install --platform cursor
 ```
 
-If the skill is missing, refresh Cursor and confirm the install is in the scope you intended. See [troubleshooting](/open-source/troubleshooting).
+If the skill is missing, refresh Grok Build and confirm the install is in the scope you intended. See [troubleshooting](/open-source/troubleshooting).
 
 To call the same graph as tools, connect the [local MCP server](/open-source/mcp-server).
 

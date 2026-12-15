@@ -1,7 +1,7 @@
 ---
 title: "Switch coding agents without starting over"
 sidebarTitle: "Switch coding agents"
-description: "Move from Claude Code, Cursor or Codex to another coding agent and keep your repo context. Connect it to Graphify and it reads the graph and Memory."
+description: "Move from Claude Code, Grok Build or Codex to another coding agent and keep your repo context. Connect it to Graphify and it reads the graph and Memory."
 keywords: ["switch coding agents", "migrate coding agent", "switch from claude code to cursor", "switch from cursor to codex", "move to antigravity", "coding agent harness", "harness", "new agent starts from zero", "keep context when switching agents"]
 surface: "cloud"
 hideFooterPagination: true
@@ -10,10 +10,10 @@ icon: "arrow-left-right"
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
 
-Switching coding agents usually means the new one starts from zero. It doesn't know your repository, your conventions or why the retry limit is 3. With Graphify, that context lives with the repository, not with the agent. The graph, Memory and pull request review results stay in your Graphify workspace, so a newly connected agent can read them straight away. Some people call the agent you code in a harness. This recipe works the same way for Claude Code, Cursor, Codex, Antigravity and any other agent that supports remote MCP.
+Switching coding agents usually means the new one starts from zero. It doesn't know your repository, your conventions or why the retry limit is 3. With Graphify, that context lives with the repository, not with the agent. The graph, Memory and pull request review results stay in your Graphify workspace, so a newly connected agent can read them straight away. Some people call the agent you code in a harness. This recipe works the same way for Claude Code, Grok Build, Codex, Antigravity and any other agent that supports remote MCP.
 
 <Info>
-**Works with:** Graphify (hosted), with any mix of Claude Code, Cursor, Codex, Antigravity, VS Code and other MCP clients.
+**Works with:** Graphify (hosted), with any mix of Claude Code, Grok Build, Codex, Antigravity, VS Code and other MCP clients.
 </Info>
 
 ```mermaid
@@ -74,7 +74,7 @@ Add the hosted server to the new agent and sign in with the same Graphify accoun
 | New agent | Setup |
 | --- | --- |
 | Claude Code | [Graphify for Claude Code](/integrations/claude-code) |
-| Cursor | [Graphify for Cursor](/integrations/cursor) |
+| Grok Build | [Graphify for Grok Build](/integrations/cursor) |
 | Codex | [Graphify for Codex](/integrations/codex) |
 | Antigravity | [How do I use Graphify with Antigravity?](/integrations/other-agents#how-do-i-use-graphify-with-antigravity) |
 | VS Code and GitHub Copilot | [Connect Graphify to VS Code and GitHub Copilot](/integrations/vscode) |

@@ -9,7 +9,7 @@ icon: "replace"
 
 Cody reaches end of life on January 31, 2027. Sourcegraph [announced](https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence) that date on November 9, 2026, and said Deep Search and their MCP integrations "aren't one-for-one replacements for every Cody capability."
 
-Graphify is a code knowledge graph of the repositories you connect. Every agent and every session queries the same always-current graph: Claude Code, Cursor, Codex, and your teammates. A push to the default branch [keeps that graph current](/concepts/keep-the-graph-fresh), so context doesn't reset when you switch tools or start a new session, and nobody has to re-explain the codebase.
+Graphify is a code knowledge graph of the repositories you connect. Every agent and every session queries the same always-current graph: Claude Code, Grok Build, Codex, and your teammates. A push to the default branch [keeps that graph current](/concepts/keep-the-graph-fresh), so context doesn't reset when you switch tools or start a new session, and nobody has to re-explain the codebase.
 
 Agents query the graph for the exact functions, callers, and dependencies they need, instead of grepping and rereading whole files. Each task pulls in far less context, so they answer faster, with fewer wasted tokens.
 
@@ -25,7 +25,7 @@ flowchart LR
 
 ## Sign in, index, and connect
 
-You'll need a Graphify account, a repository on GitHub or GitLab that you can connect, and a coding agent that can add a remote MCP server, such as Claude Code, Cursor, Codex, or VS Code.
+You'll need a Graphify account, a repository on GitHub or GitLab that you can connect, and a coding agent that can add a remote MCP server, such as Claude Code, Grok Build, Codex, or VS Code.
 
 <Steps>
   <Step title="Sign in">
@@ -42,7 +42,7 @@ You'll need a Graphify account, a repository on GitHub or GitLab that you can co
     Use the setup page for your client:
 
     - [Claude Code](/integrations/claude-code)
-    - [Cursor](/integrations/cursor)
+    - [Grok Build](/integrations/cursor)
     - [VS Code and GitHub Copilot](/integrations/vscode)
     - [JetBrains](/integrations/jetbrains)
     - [Codex](/integrations/codex)
@@ -69,7 +69,7 @@ This table is based on [Cody's product docs](https://sourcegraph.com/docs/cody) 
 | --- | --- |
 | Chat with codebase context | [Ask](/platform/ask) in the Graphify app, or ask your agent, which queries the graph with tools such as `query_graph`. See [Ask a question about your code](/concepts/ask-about-your-code) and [what your agent can do](/agents/capabilities). |
 | Context across repositories | Connect the repositories you need and [combine them into one graph](/platform/graphs). |
-| Working in the editor | Connect the agent you already use over MCP: [Claude Code](/integrations/claude-code), [Cursor](/integrations/cursor), [Codex](/integrations/codex), [VS Code](/integrations/vscode), [JetBrains](/integrations/jetbrains), or [another MCP client](/integrations/other-agents). |
+| Working in the editor | Connect the agent you already use over MCP: [Claude Code](/integrations/claude-code), [Grok Build](/integrations/cursor), [Codex](/integrations/codex), [VS Code](/integrations/vscode), [JetBrains](/integrations/jetbrains), or [another MCP client](/integrations/other-agents). |
 
 On the same graph, you also get [pull request reviews](/platform/reviews), a [Wiki](/platform/wiki) for each indexed repository, and [formal verification](/platform/verification) of changed functions.
 

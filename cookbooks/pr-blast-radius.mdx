@@ -14,7 +14,7 @@ import { PromptBlock } from '/snippets/hero-install.jsx';
 In a large monorepo, a ten-line pull request can change behavior three packages away. The diff shows what changed. It doesn't show who depends on it. This recipe has your coding agent read a pull request, look up each changed file and function in the Graphify code graph, and write a blast radius summary: the callers, the dependent files, the tests to run, and the other repositories involved.
 
 <Info>
-**Works with:** Graphify, with Claude Code, Codex, Cursor or any agent that can run the GitHub CLI. **Time:** about 10 minutes to set up, then one prompt per pull request.
+**Works with:** Graphify, with Claude Code, Codex, Grok Build or any agent that can run the GitHub CLI. **Time:** about 10 minutes to set up, then one prompt per pull request.
 </Info>
 
 ## The short version

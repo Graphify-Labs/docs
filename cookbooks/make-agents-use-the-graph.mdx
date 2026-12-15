@@ -1,7 +1,7 @@
 ---
 title: "Make your AI coding agent use the graph"
 sidebarTitle: "Make agents use the graph"
-description: "Get Claude Code, Codex and Cursor to query Graphify before they grep, using CLAUDE.md, AGENTS.md and Cursor rules, then prove the agent used it."
+description: "Get Claude Code, Codex and Grok Build to query Graphify before they grep, using CLAUDE.md, AGENTS.md and Grok Build rules, then prove the agent used it."
 keywords: ["coding agent ignores MCP", "claude.md", "agents.md", "cursor rules", "Claude Code PreToolUse hook", "verify MCP tool calls"]
 surface: "both"
 hideFooterPagination: true
@@ -40,7 +40,7 @@ Pick the path that matches how you run Graphify. Graphify builds and hosts the g
       claude mcp add --transport http --scope user graphify https://api.graphify.com/mcp
       ```
 
-      Then run `/mcp` in Claude Code, select **graphify** and choose **Authenticate**. For Codex, Cursor and others, see [Connect cloud coding agents](/cookbooks/cloud-coding-agents).
+      Then run `/mcp` in Claude Code, select **graphify** and choose **Authenticate**. For Codex, Grok Build and others, see [Connect cloud coding agents](/cookbooks/cloud-coding-agents).
   </Tab>
   <Tab title="Graphify CLI">
     - Open-source Graphify installed: `uv tool install graphifyy`. See [Installation](/open-source/installation).
@@ -83,7 +83,7 @@ If this step fails, nothing below helps. Fix the connection first. See [Troubles
 
 ## Step 2: Tell the agent when to use the graph
 
-Agents follow the instruction file they read at the start of every session. `AGENTS.md` is the default: Codex and many other agents read it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If the project already has a `CLAUDE.md`, Claude Code reads that instead, so put the rule there. Cursor also reads `.cursor/rules/`. A tool the instructions never mention is easy to skip. Make the rule specific: when to call, which tool, and what to do with the answer.
+Agents follow the instruction file they read at the start of every session. `AGENTS.md` is the default: Codex and many other agents read it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If the project already has a `CLAUDE.md`, Claude Code reads that instead, so put the rule there. Grok Build also reads `.cursor/rules/`. A tool the instructions never mention is easy to skip. Make the rule specific: when to call, which tool, and what to do with the answer.
 
 <Tabs>
   <Tab title="Graphify">
@@ -137,7 +137,7 @@ Agents follow the instruction file they read at the start of every session. `AGE
     | --- | --- | --- |
     | Claude Code | `graphify claude install` | `CLAUDE.md` section and PreToolUse hooks in `.claude/settings.json` |
     | Codex | `graphify codex install` | `AGENTS.md` section and `.codex/hooks.json` |
-    | Cursor | `graphify cursor install` | `.cursor/rules/graphify.mdc` |
+    | Grok Build | `graphify cursor install` | `.cursor/rules/graphify.mdc` |
 
     Each has a matching `uninstall`. For the full list of agents, see [Use Graphify with any agent](/open-source/vibe-coding).
   </Tab>
@@ -316,7 +316,7 @@ Your agent now has a specific rule for when to call Graphify, a reminder at the 
     It sees a long tool list and falls back to grep. A short, specific rule in its instruction file fixes most of this.
   </Accordion>
   <Accordion title="Where do the instructions go?" icon="file-text">
-    `AGENTS.md` by default. Codex and many other agents read it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If the project has a `CLAUDE.md`, use that for Claude Code. Cursor also reads `.cursor/rules/`.
+    `AGENTS.md` by default. Codex and many other agents read it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If the project has a `CLAUDE.md`, use that for Claude Code. Grok Build also reads `.cursor/rules/`.
   </Accordion>
   <Accordion title="Does the hosted MCP server have hooks?" icon="webhook">
     No. On hosted, the instruction block does that job. Hooks are part of open-source Graphify.

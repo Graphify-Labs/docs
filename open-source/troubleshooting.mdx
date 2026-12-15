@@ -1,7 +1,7 @@
 ---
 title: "Troubleshoot Graphify CLI"
 sidebarTitle: "Troubleshooting"
-description: "Fix common Graphify problems: install errors, an empty or stale graph, and MCP server connection issues in Claude Code, Cursor, and other clients."
+description: "Fix common Graphify problems: install errors, an empty or stale graph, and MCP server connection issues in Claude Code, Grok Build, and other clients."
 keywords: ["graphify install error", "command not found", "uv is not recognized", "uv command not found", "microsoft visual c++ 14.0 is required", "unrecognized command /graphify", "empty graph", "mcp connection issues", "first build cost", "what does the first graphify cli build cost", "cost.json", "uninstall graphify", "symlink", "symlinks", "symbolic link", "files missing from the graph"]
 surface: "both"
 hideFooterPagination: true
@@ -164,7 +164,7 @@ See [Remove the skill](/open-source/quickstart#remove-the-skill) and [Remove a r
 **Hosted Graphify.** To stop an agent using the hosted MCP server:
 
 - **Claude Code:** if you added the server with `claude mcp add`, remove it with `claude mcp remove graphify`. If you connected through the Claude directory, disconnect Graphify in Claude, or turn the connector off under `/mcp`. See [Graphify for Claude Code](/integrations/claude-code) and [Graphify for Claude](/integrations/claude-ai).
-- **Cursor:** delete the `graphify` server entry from `~/.cursor/mcp.json` (or from `.cursor/mcp.json` if you scoped it to one repository), then reload Cursor. See [Graphify for Cursor](/integrations/cursor).
+- **Grok Build:** delete the `graphify` server entry from `~/.cursor/mcp.json` (or from `.cursor/mcp.json` if you scoped it to one repository), then reload Grok Build. See [Graphify for Grok Build](/integrations/cursor).
 
 If you uninstall the Graphify GitHub App, see [GitHub](/integrations/github) for what happens to your repositories. To export or delete your data, or to close an account, see [How do I delete my data?](/platform/support/faqs).
 

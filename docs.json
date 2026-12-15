@@ -494,8 +494,8 @@
         "href": "/mcp/docs-search"
       },
       {
-        "title": "Get the Graphify plugin for Cursor",
-        "description": "Official Cursor Marketplace plugin: hosted MCP server plus a rule for using the code graph",
+        "title": "Get the Graphify plugin for Grok Build",
+        "description": "Official Grok Build Marketplace plugin: hosted MCP server plus a rule for using the code graph",
         "icon": "plug",
         "href": "https://cursor.com/marketplace/graphify"
       },

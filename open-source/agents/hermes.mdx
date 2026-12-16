@@ -19,7 +19,7 @@ uv tool install graphifyy
 graphify install --platform hermes
 ```
 
-The installer copies the Graphify skill and adds a Graphify section to `AGENTS.md`, so Hermes checks the graph before it reads source. Add `--project` to install into the current repository instead of your profile. Then ask Hermes to map the repository with the Graphify skill.
+The installer copies the Graphify skill to `~/.hermes/skills/graphify/`. Add `--project` to install into the current repository instead of your profile. The project install also adds a Graphify section to `AGENTS.md`, so Hermes checks the graph before it reads source. Then ask Hermes to map the repository with the Graphify skill.
 
 If the skill is missing, refresh Hermes and confirm the install is in the scope you intended. See [troubleshooting](/open-source/troubleshooting).
 

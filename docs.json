@@ -1314,6 +1314,178 @@
     {
       "source": "/your-first-knowledge-graph",
       "destination": "/open-source/quickstart"
+    },
+    {
+      "source": "/concepts/edges-and-provenance",
+      "destination": "/concepts/provenance"
+    },
+    {
+      "source": "/open-source/edges-and-provenance",
+      "destination": "/concepts/provenance"
+    },
+    {
+      "source": "/open-source/ontology",
+      "destination": "/concepts/provenance"
+    },
+    {
+      "source": "/open-source/concepts/confidence",
+      "destination": "/concepts/provenance"
+    },
+    {
+      "source": "/open-source/concepts/graph-format",
+      "destination": "/concepts/outputs"
+    },
+    {
+      "source": "/open-source/limits",
+      "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/open-source/configuration/ignore",
+      "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/open-source/configuration/graphifyignore",
+      "destination": "/open-source/configuration/ignoring-files"
+    },
+    {
+      "source": "/open-source/security",
+      "destination": "/platform/support/security"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/platform/support/security"
+    },
+    {
+      "source": "/open-source/agents/trae",
+      "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/open-source/agents/index",
+      "destination": "/open-source/agents/overview"
+    },
+    {
+      "source": "/open-source/agents/other-agents",
+      "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/open-source/agents/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/open-source/platforms/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/integrations/mcp/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/open-source/mcp/quickstart",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/open-source/mcp-quickstart",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/open-source/mcp/server-quickstart",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/open-source/local-mcp",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/mcp/local-server",
+      "destination": "/open-source/mcp-server"
+    },
+    {
+      "source": "/mcp/tool-reference",
+      "destination": "/open-source/features/mcp-tools"
+    },
+    {
+      "source": "/mcp-tools",
+      "destination": "/open-source/features/mcp-tools"
+    },
+    {
+      "source": "/open-source/features/graph-html",
+      "destination": "/open-source/features/exports"
+    },
+    {
+      "source": "/open-source/features/export",
+      "destination": "/open-source/features/exports"
+    },
+    {
+      "source": "/guide/always-on-setup",
+      "destination": "/open-source/vibe-coding"
+    },
+    {
+      "source": "/always-on-setup",
+      "destination": "/open-source/vibe-coding"
+    },
+    {
+      "source": "/open-source/features/global-graph",
+      "destination": "/open-source/features/multi-repo"
+    },
+    {
+      "source": "/open-source/cli/extract",
+      "destination": "/open-source/configuration/cli#extract"
+    },
+    {
+      "source": "/open-source/commands",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/cli/reference",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/open-source/features/llm-providers",
+      "destination": "/open-source/configuration/llm-providers"
+    },
+    {
+      "source": "/open-source/features/how-it-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/guides/how-it-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/open-source/support/troubleshooting",
+      "destination": "/open-source/troubleshooting"
+    },
+    {
+      "source": "/open-source/incremental-updates",
+      "destination": "/open-source/features/incremental-updates"
+    },
+    {
+      "source": "/guides/keep-graph-up-to-date",
+      "destination": "/open-source/features/keep-the-graph-fresh"
+    },
+    {
+      "source": "/guides/code-dependencies",
+      "destination": "/concepts/how-graphify-finds-dependencies"
+    },
+    {
+      "source": "/integrations/codex-cli",
+      "destination": "/integrations/codex"
+    },
+    {
+      "source": "/open-source/claude-code",
+      "destination": "/open-source/agents/claude-code"
+    },
+    {
+      "source": "/agent-integrations",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/platform/supported-languages",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/overview",
+      "destination": "/platform/overview"
     }
   ]
 }

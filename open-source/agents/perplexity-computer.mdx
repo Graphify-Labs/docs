@@ -1,0 +1,96 @@
+---
+title: "Graphify CLI skill for Perplexity Computer"
+sidebarTitle: "Perplexity Computer"
+description: "Install the Graphify skill from Perplexity Computer's skills marketplace, then type /graphify to map a public GitHub repository."
+keywords: ["graphify perplexity", "perplexity computer skill", "graphify skill perplexity computer", "/graphify perplexity", "perplexity codebase map"]
+surface: "local"
+icon: "/images/logos/perplexity.svg"
+hideFooterPagination: true
+---
+
+import TryCloudCard from '/snippets/try-cloud-card.mdx';
+
+The Graphify skill is in Perplexity Computer's skills marketplace, open to every Computer user since 27 October 2026. The skill runs the open-source Graphify engine inside Computer, and Computer reads the code with its own model. You install nothing on your machine and don't sign in to Graphify.
+
+## Install the Graphify skill
+
+<Steps>
+  <Step title="Open Plugins">
+    Open **Plugins** in the left sidebar.
+  </Step>
+  <Step title="Find Graphify">
+    Go to the **Skills** tab and search for `graphify`.
+  </Step>
+  <Step title="Install">
+    Open **Graphify**, listed under Developer, and select **Install**. The button becomes an **Enabled** toggle.
+  </Step>
+</Steps>
+
+<Frame caption="The Graphify skill in Perplexity Computer, with the Enabled toggle switched on.">
+  <img src="/images/open-source/perplexity-computer/listing.webp" alt="The Graphify skill page in Perplexity Computer, showing the Enabled toggle switched on" width="1251" height="235" />
+</Frame>
+
+## Map a repository
+
+<Steps>
+  <Step title="Start a Computer task">
+    Select **New** and set the mode to **Computer**.
+  </Step>
+  <Step title="Pick the skill">
+    Type `/graphify` and choose **Use**.
+  </Step>
+  <Step title="Name the repository">
+    Tell Computer which repository to map, for example:
+
+    ```text
+    map the codebase at https://github.com/Graphify-Labs/graphify
+    ```
+  </Step>
+</Steps>
+
+Computer clones the public repository by itself. A run took about five minutes on the Graphify repository.
+
+The skill needs a public GitHub repository. To map a private repository or code on your machine, install [Graphify CLI](/open-source/installation) locally.
+
+## What you get back
+
+Every run returns three artifacts in the task:
+
+- **Graphify Codebase Map**, an interactive app you can open in the task.
+- **Graphify Codebase Map Bundle**, a ZIP with `graph.json`, `graph.html`, the raw extraction, and a notes file.
+- **Graphify Codebase Graph Report**, a write-up of the key functions, the main flow, and questions worth asking.
+
+## Explore the map
+
+<Frame caption="The Graphify Codebase Map for the graphify repository, with extract.py selected and its node info open.">
+  <img src="/images/open-source/perplexity-computer/graph-map.webp" alt="The Graphify Codebase Map in Perplexity Computer, with extract.py selected, node info showing its type, community, source path, degree and neighbors, and the communities list beside it" width="1360" height="776" />
+</Frame>
+
+In the map, you can:
+
+- Search nodes by name.
+- Open node info to see the type, community, source path, degree, and neighbors.
+- Toggle communities on or off.
+- Switch between the Light, Dark, and System themes.
+
+The map stays in the task, so follow-up questions in the same task answer from the graph.
+
+## Learn more
+
+- [How to use Graphify in Perplexity Computer](https://graphify.com/blog/how-to-use-graphify-in-perplexity-computer), the step-by-step guide.
+- [Perplexity can now use Graphify](https://graphify.com/blog/perplexity-can-now-use-graphify), the announcement.
+- [Connect Graphify CLI to a coding agent](/open-source/agents/overview), to install the skill in other assistants.
+
+<TryCloudCard />
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>
+
+<Visibility for="humans">
+<div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
+  <a href="/open-source/agents/hermes" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">Hermes</span></a>
+  <a href="/open-source/agents/other" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Other agents</span></a>
+</div>
+</Visibility>
+

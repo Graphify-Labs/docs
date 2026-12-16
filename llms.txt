@@ -288,6 +288,7 @@ Use when installing open-source Graphify CLI into a coding agent. Hosted Graphif
 - [Graphify CLI for VS Code and Copilot](https://docs.graphify.com/open-source/agents/vscode.md): Install the open-source Graphify skill for Copilot CLI, or the VS Code integration, and query a local graph.
 - [Graphify CLI for Gemini CLI](https://docs.graphify.com/open-source/agents/gemini-cli.md): Install the open-source Graphify skill in Gemini CLI and build the graph on your machine.
 - [Graphify CLI for Hermes](https://docs.graphify.com/open-source/agents/hermes.md): Install the open-source Graphify skill in Hermes so it checks a local graph before reading source.
+- [Graphify skill for Perplexity Computer](https://docs.graphify.com/open-source/agents/perplexity-computer.md): Install the Graphify skill from Perplexity Computer's skills marketplace, then type /graphify to map a public GitHub repository.
 - [Graphify CLI for other coding agents](https://docs.graphify.com/open-source/agents/other.md): Install the open-source Graphify skill in OpenCode, Antigravity, Cline, Zed, Pi, and other agents.
 
 ## Graphify CLI: Features

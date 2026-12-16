@@ -22,7 +22,7 @@ For a quick map of a public repo without an account, use the [Graphify skill in 
 
 ## What is the Graphify connector for Perplexity?
 
-The Graphify connector is Graphify's official listing in [Perplexity Plugins](https://www.perplexity.ai/plugins/connectors/graphify), published by Graphify Labs Inc. The listing describes it as "Query the knowledge graph Graphify builds from your code repositories: search indexed code, trace callers, callees and dependencies, and see the impact of a change and its linked tests."
+The Graphify connector is Graphify's official listing in [Perplexity Plugins](https://www.perplexity.ai/plugins/connectors/graphify), published by Graphify Labs Inc, with a verified badge next to its title. The listing describes it as "Query the knowledge graph Graphify builds from your code repositories: search indexed code, trace callers, callees and dependencies, and see the impact of a change and its linked tests."
 
 Once connected, Perplexity can:
 
@@ -30,22 +30,33 @@ Once connected, Perplexity can:
 - Trace callers, callees, and dependency paths.
 - See what a change would affect and which tests cover it.
 
+The listing's **Documentation** link opens the [Graphify MCP](/platform/graphify-mcp) page.
+
 ## Before you start
 
-- A Graphify account. If you don't have one yet, you can create one for free while connecting. See [Plans and pricing](/platform/support/pricing).
+- A paid Perplexity plan. On a free Perplexity account, selecting **Connect** asks you to upgrade.
+- A Graphify account. If you don't have one yet, you can create one while connecting. See [Plans and pricing](/platform/support/pricing).
 - At least one repository with the status **Indexed**. The [quickstart](/platform/quickstart) connects GitHub and starts indexing. Indexing status is on [Repositories and builds](/platform/repositories).
 
 ## 1. Connect the listing
 
-Open the [Graphify listing in Perplexity Plugins](https://www.perplexity.ai/plugins/connectors/graphify) and connect it.
+1. Open **Plugins** in the Perplexity sidebar and search for `graphify`.
+2. Under **Plugins**, open **Graphify**, by Graphify Labs Inc.
+3. Select **Connect** at the top right of the [Graphify listing](https://www.perplexity.ai/plugins/connectors/graphify), next to the title.
+
+The Graphify entry under **Skills** in the same search is a different thing. It is the [Graphify skill for Perplexity Computer](/open-source/agents/perplexity-computer).
+
+### Manage permissions
+
+The listing has a **Manage permissions** section with two groups, **Read-only tools** and **Write / delete tools**. Each group has an **Allow** dropdown. If you only want Perplexity to answer questions about your code, keep **Read-only tools** on **Allow** and restrict **Write / delete tools**.
 
 ## 2. Sign in
 
-Graphify uses OAuth, so there is no API key to paste or store. The Graphify sign-in runs the first time you connect. Finish it in your browser and pick the workspace that holds your repositories.
+Graphify uses OAuth, so there is no API key to paste or store. The Graphify sign-in runs the first time you connect. Sign in to Graphify in your browser and approve access.
 
 ## 3. Check the connection
 
-Ask Perplexity to list your Graphify repositories, and check that the list matches the workspace you chose when you signed in:
+Ask Perplexity to list your Graphify repositories:
 
 ```text
 Using Graphify, list the repositories I can access. If a tool fails, report the error instead of guessing.
@@ -99,6 +110,7 @@ Use one route. The listing and a custom connector together show every Graphify t
 
 | What you see | What to do |
 | --- | --- |
+| Connect asks you to upgrade | Your Perplexity account is on the free plan. Upgrade to a paid Perplexity plan, then select **Connect** again. |
 | Perplexity says Graphify needs sign-in, or a tool returns unauthorized | Connect Graphify again and finish the browser sign-in. |
 | The tools return no repositories | The repository is not indexed yet, or it is in a different workspace. Check [Repositories and builds](/platform/repositories). |
 | You can't add a custom connector in an organization | An administrator must turn on **Allow members to add custom connectors**, or add the connector for the organization. |

@@ -125,6 +125,7 @@ Use when connecting a coding agent to hosted Graphify. Graphify CLI setup is und
 Use when connecting a chat assistant, Slack, or an MCP client without its own page.
 
 - [Graphify for ChatGPT, Codex, and Dots](https://docs.graphify.com/integrations/chatgpt.md): Connect ChatGPT, Codex, and Dots to your indexed repositories with one OpenAI plugin that uses Graphify's hosted MCP server.
+- [Graphify for Perplexity: connector setup](https://docs.graphify.com/integrations/perplexity.md): Connect the official Graphify connector from Perplexity Plugins, sign in with OAuth, and ask Perplexity about your indexed repositories.
 - [Graphify for Grok Bot](https://docs.graphify.com/integrations/grok-bot.md): Add the official Graphify plugin to Grok Bot. Sign in with OAuth once, then ask Grok Bot about your indexed repositories, dependencies and change impact.
 - [Graphify MCP for OpenClaw](https://docs.graphify.com/integrations/openclaw.md): Install the Graphify MCP plugin from ClawHub to connect OpenClaw to hosted Graphify, then search indexed repos and follow callers and dependencies.
 - [Graphify for Hermes Agent](https://docs.graphify.com/integrations/hermes.md): Connect Hermes to Graphify with browser sign-in. Hermes can search the repositories you have indexed.

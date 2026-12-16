@@ -156,6 +156,7 @@
             "group": "Assistants",
             "pages": [
               "integrations/chatgpt",
+              "integrations/perplexity",
               "integrations/grok-bot",
               "integrations/openclaw",
               "integrations/hermes",

@@ -1,0 +1,146 @@
+---
+title: "Graphify for Perplexity: connector setup"
+sidebarTitle: "Perplexity"
+icon: "/images/logos/perplexity.svg"
+tag: "NEW"
+description: "Connect the official Graphify connector from Perplexity Plugins, sign in with OAuth, and ask Perplexity about your indexed repositories."
+surface: "cloud"
+hideFooterPagination: true
+keywords: ["graphify perplexity", "perplexity connector", "perplexity plugins", "perplexity graphify connector", "perplexity mcp", "perplexity custom connector", "perplexity computer graphify", "perplexity codebase context"]
+---
+
+import { AddPill } from '/snippets/add-pill.jsx';
+import ConnectInOneMinute from '/snippets/connect-in-one-minute.mdx';
+
+Connect the Graphify connector so Perplexity can search the repositories indexed in your [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=integrations-perplexity) workspace.
+
+<AddPill href="https://www.perplexity.ai/plugins/connectors/graphify" label="Add to Perplexity" logo="/images/logos/perplexity.svg" />
+
+<ConnectInOneMinute />
+
+For a quick map of a public repo without an account, use the [Graphify skill in Perplexity Computer](/open-source/agents/perplexity-computer).
+
+## What is the Graphify connector for Perplexity?
+
+The Graphify connector is Graphify's official listing in [Perplexity Plugins](https://www.perplexity.ai/plugins/connectors/graphify), published by Graphify Labs Inc. The listing describes it as "Query the knowledge graph Graphify builds from your code repositories: search indexed code, trace callers, callees and dependencies, and see the impact of a change and its linked tests."
+
+Once connected, Perplexity can:
+
+- Search indexed code and find symbols with their source locations.
+- Trace callers, callees, and dependency paths.
+- See what a change would affect and which tests cover it.
+
+## Before you start
+
+- A Graphify account. If you don't have one yet, you can create one for free while connecting. See [Plans and pricing](/platform/support/pricing).
+- At least one repository with the status **Indexed**. The [quickstart](/platform/quickstart) connects GitHub and starts indexing. Indexing status is on [Repositories and builds](/platform/repositories).
+
+## 1. Connect the listing
+
+Open the [Graphify listing in Perplexity Plugins](https://www.perplexity.ai/plugins/connectors/graphify) and connect it.
+
+## 2. Sign in
+
+Graphify uses OAuth, so there is no API key to paste or store. The Graphify sign-in runs the first time you connect. Finish it in your browser and pick the workspace that holds your repositories.
+
+## 3. Check the connection
+
+Ask Perplexity to list your Graphify repositories, and check that the list matches the workspace you chose when you signed in:
+
+```text
+Using Graphify, list the repositories I can access. If a tool fails, report the error instead of guessing.
+```
+
+## 4. Ask a question
+
+Name the repository and the symbol, file, or area you care about.
+
+| You want to | Ask Perplexity |
+| --- | --- |
+| Find where something lives | `Using Graphify, find where authentication is implemented in my-repo and cite the source locations.` |
+| Find who uses something | `In my-repo, trace the callers and callees of the function that validates a session token.` |
+| Follow a dependency path | `In my-repo, show the dependency path from the API router to the database layer.` |
+| Check a change before you make it | `What would a change to the billing module's public interface affect?` |
+| Find the tests to check | `Which tests cover the checkout flow?` |
+
+Answers are graph evidence from the files Graphify indexed, at the last indexed commit. Open the source lines an answer cites before you rely on it.
+
+## Add Graphify as a custom connector
+
+If you can't use the listing, add the hosted Graphify MCP server as a custom remote connector. See Perplexity's guide to [adding custom remote connectors](https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors).
+
+<Tabs>
+  <Tab title="For your account">
+    1. Open **Plugins** in the sidebar, then **Add custom** and **Add MCP connector**.
+    2. Choose **Remote**.
+    3. Enter a **Name**, such as `Graphify`, and the **MCP server URL**:
+
+       ```text
+       https://api.graphify.com/mcp
+       ```
+
+    4. Under **Advanced**, set **Authentication** to **OAuth**.
+    5. Tick the checkbox that confirms you understand custom connectors can introduce risks.
+    6. Select **Add as plugin**, then select **Connect** on the plugin's page and finish the Graphify sign-in.
+  </Tab>
+  <Tab title="For an organization">
+    Only administrators can add connectors for an organization.
+
+    1. Open **Organization settings**, then **Connectors**, and select **Custom connector**.
+    2. Enter a **Name**, such as `Graphify`, and `https://api.graphify.com/mcp` as the **MCP server URL**.
+    3. Under **Advanced**, set **Authentication** to **OAuth**, tick the risk acknowledgement, and select **Add**.
+    4. A new organization connector starts turned off. Turn it on in **Organization settings**, then **Connectors**, to make it available to members.
+  </Tab>
+</Tabs>
+
+Use one route. The listing and a custom connector together show every Graphify tool twice.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Perplexity says Graphify needs sign-in, or a tool returns unauthorized | Connect Graphify again and finish the browser sign-in. |
+| The tools return no repositories | The repository is not indexed yet, or it is in a different workspace. Check [Repositories and builds](/platform/repositories). |
+| You can't add a custom connector in an organization | An administrator must turn on **Allow members to add custom connectors**, or add the connector for the organization. |
+| Every Graphify tool appears twice | You have both the listing and a custom connector. Remove one. |
+| Answers look out of date | Graphify answers from the last indexed snapshot. Reindex the repository in Graphify. |
+
+## FAQ
+
+### Is there an official Graphify connector for Perplexity?
+
+Yes. [Graphify in Perplexity Plugins](https://www.perplexity.ai/plugins/connectors/graphify) is the official listing, published by Graphify Labs Inc. It connects Perplexity to Graphify's hosted MCP server.
+
+### Do I need an API key?
+
+No. Perplexity signs in to Graphify with OAuth in your browser.
+
+### Does it read files on my computer?
+
+No. Graphify answers from repositories already indexed in your Graphify workspace.
+
+### How is the connector different from the Graphify skill in Computer?
+
+The connector queries repositories indexed in your Graphify workspace. The [Graphify skill in Perplexity Computer](/open-source/agents/perplexity-computer) runs open-source Graphify inside Computer to map a public GitHub repository, with no Graphify account.
+
+## Related
+
+<Columns cols={2}>
+  <Card title="Graphify skill for Perplexity Computer" icon="map" href="/open-source/agents/perplexity-computer">
+    Map a public repository in Computer without an account.
+  </Card>
+  <Card title="Perplexity can now use Graphify" icon="book-open" href="https://graphify.com/blog/perplexity-can-now-use-graphify">
+    The announcement of the Graphify skill in Computer on the Graphify blog.
+  </Card>
+</Columns>
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>
+
+<Visibility for="humans">
+<div role="navigation" aria-label="Documentation pages" className="not-prose mt-10 flex flex-wrap items-center justify-between gap-3">
+  <a href="/integrations/chatgpt" rel="prev" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373]"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Previous</span><span className="text-[15px] font-semibold leading-6">ChatGPT, Codex, and Dots</span></a>
+  <a href="/integrations/grok-bot" rel="next" className="group inline-flex items-center gap-2 rounded-md border border-[#d4d4d4] dark:border-[#262626] !border-b-[#d4d4d4] dark:!border-b-[#262626] bg-[#ffffff] dark:bg-[#141515] px-3 py-2 text-sm font-medium text-[#171717] dark:text-[#ededed] no-underline transition-colors hover:border-[#a3a3a3] dark:hover:border-[#404040] hover:!border-b-[#a3a3a3] dark:hover:!border-b-[#404040] hover:bg-[#f5f5f5] dark:hover:bg-[#1c1d1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] ml-auto"><span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5c5c5c] dark:text-[#a3a3a3]">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span><span className="text-[15px] font-semibold leading-6">Grok Bot</span></a>
+</div>
+</Visibility>

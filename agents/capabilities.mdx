@@ -1,8 +1,8 @@
 ---
 title: "What your agent can do with Graphify"
 sidebarTitle: "What your agent can do"
-description: "Hosted Graphify MCP tools by job, from finding code to reading a PR review, with a prompt to paste, a lookup table, and what each tool can't do."
-keywords: ["graphify mcp tools", "what can my agent do", "mcp capability list", "agent prompts", "hosted mcp tools"]
+description: "Hosted Graphify MCP tools by job, from finding code to reading a PR review, plus what stays in the Graphify app."
+keywords: ["graphify mcp tools", "what can my agent do", "mcp capability list", "agent prompts", "hosted mcp tools", "what stays in the app"]
 surface: "cloud"
 icon: "map"
 ---
@@ -89,6 +89,21 @@ See [Connect Google Drive](/platform/connectors#connect-google-drive).
 <PromptBlock text="Call list_workspaces and list_repositories and tell me which Graphify workspace is active and which repositories you can query." />
 
 Most tools take a `repository_id`, either an id or a name like `acme/web-app`. `graph_stats` shows whether a repository is indexed and how large the graph is: node and edge counts, and languages. `set_workspace` switches the workspace for the current session. `graphify_help` answers questions about Graphify itself. `topic` is `setup`, `plan`, `repositories`, `tools`, or `troubleshooting`. `plan` is this workspace's plan and usage.
+
+## What stays in the app
+
+An agent can do the graph, Memory, and review-status jobs above over MCP. These jobs stay with a person, in the Graphify app or on the pull request.
+
+| Job | Where it happens |
+| --- | --- |
+| Read the wiki | In the [Graphify app](/platform/wiki). Over MCP, an agent can save a question as a wiki page with `save_wiki_page`, but it can't read the wiki. |
+| Start a pull request review | On the pull request, when it is opened, reopened, or marked ready for review. `review_status` reads the result and does not start a review. To run one again after new commits, comment `@graphify review` on the pull request. See [Pull request reviews](/platform/reviews). |
+| Change review settings | In the Graphify app. On **Repositories**, open **Options** for a repository. See [Repository review settings](/platform/reviews#repository-review-settings). |
+| Finish setup | The user creates a workspace, connects GitHub, and enables a repository. An agent can check progress with `setup_status`. It can't complete those steps itself. See [Setup for AI agents](/for-agents#setup-for-ai-agents). |
+| Create a combined graph | In the Graphify app, with **Combine repositories**. An agent can query a combined graph after it is ready. See [Combine repositories](/platform/graphs#combine-repositories). |
+| Create a workspace API token | In the Graphify app, by an owner or admin. Graphify doesn't offer a device-code flow or a client-credentials flow. See [Headless agents](/agents/headless). |
+
+Memory is not limited to the app. Agents recall and save Memory over MCP, and people can also add a memory in the Graphify app. See [Memory](/platform/memory). With open-source Graphify, `graphify export wiki` writes the wiki as Markdown files. See [Graphify vs local](/platform/graphify-vs-local).
 
 ## What the tools don't do
 

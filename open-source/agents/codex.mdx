@@ -21,13 +21,15 @@ uv tool install graphifyy
 graphify install --platform codex
 ```
 
-The installer writes the Graphify skill and `AGENTS.md` instructions. It also supports Codex hook integration, and it reports the files it writes.
+The installer writes the Graphify skill to `~/.codex/skills/graphify/` and reports the files it writes.
 
 For a repository-local setup, run this from the project root:
 
 ```bash
 graphify install --project --platform codex
 ```
+
+This writes the skill to `.codex/skills/graphify/` in the repository, adds a Graphify section to `AGENTS.md`, and adds a PreToolUse hook to `.codex/hooks.json`.
 
 ## 2. Build the graph
 

@@ -16,7 +16,6 @@ Code insights are computed from your graph and Git history. No model reads your 
 | Insight | What it finds | Evidence shown |
 | --- | --- | --- |
 | **Dead code** | Private functions, methods, and classes that nothing references | No references in the graph, and how long it has been unused |
-| **Graph-proven dead code** | Code with no references anywhere it could be reached from: calls, routes, framework conventions, and other repositories in the group | The checks it passed, and the commit where its last reference was removed |
 | **Duplicate code** | Groups of identical function bodies across files | The matching locations |
 | **Divergent twins** | Copies of the same code where one copy changed and the other did not, such as a bug fixed in one place only | The pair, the change, and the commit |
 | **Load-bearing hotspots** | Files that change and get fixed often, and that much of the system depends on | Change and fix history, plus dependents in the graph |

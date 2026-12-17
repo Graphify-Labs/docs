@@ -23,7 +23,7 @@ If you are an agent, read [Notes for agents](/for-agents) before these steps.
 
 ## Start from your agent
 
-You can also set Graphify up from your coding agent, and sign in when it asks. If you are in the Graphify app and the page says **Set up Graphify with your agent**, click **Copy setup prompt** and paste it into the agent. You can paste this prompt yourself:
+You can also set Graphify up from your coding agent, and sign in when it asks. In the Graphify app, open **Connectors**, then **Overview**. Under **Set up Graphify in your agent**, select **Copy prompt** and paste it into the agent. You can paste this prompt yourself:
 
 ```text
 Set up Graphify for me.
@@ -68,7 +68,7 @@ The steps below are the same setup in the Graphify app, if you would rather clic
     <img src="/images/console/graph.webp" alt="Single repository graph with function and file counts, the canvas, and the most connected areas" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
   </Step>
   <Step title="Connect your agent" titleSize="h2">
-    Go to **Connectors → Agents (MCP)**. Under **Connect an agent**, select **Copy setup prompt** and paste it into your agent, or pick your agent under **Or set it up yourself** for its setup steps. The tabs include Claude Code, Devin, Codex, Grok Build, Grok Bot, GitHub Copilot, VS Code, Antigravity, and Any agent.
+    Go to **Connectors → Agents (MCP)**. Under **Connect an agent**, each agent has a card. If your agent's card shows **Install**, select it to open Graphify's official plugin or listing. Otherwise select **Set up**, or select the agent's name on an **Install** card, to open its **Connect** panel with the setup steps. The cards include Claude Code, Codex and ChatGPT, Grok Build, VS Code, GitHub Copilot, Antigravity and Perplexity. If yours isn't listed, use **Choose agent** under **Use another agent**.
 
     Prefer one click? Use [Connect Graphify in Claude](https://claude.ai/directory/graphify) ([Claude.ai and Desktop](/integrations/claude-ai), [Claude Code](/integrations/claude-code)), the [Graphify plugin for Grok Build](https://cursor.com/marketplace/graphify), the [Graphify extension for VS Code](https://marketplace.visualstudio.com/items?itemName=graphify-labs.graphify-mcp), the [Graphify plugin for ChatGPT and Codex](https://chatgpt.com/plugins/plugin_asdk_app_6abe89f7f5d88191b9422522bb8562a4), or the [Graphify plugin for Grok Bot](https://x.ai/bot/plugin/90729235). Each one connects to the same hosted server, and you sign in with OAuth.
 
@@ -102,7 +102,7 @@ The steps below are the same setup in the Graphify app, if you would rather clic
 
     No `claude` command in your terminal? The Claude desktop app and IDE extensions may not add one. Use the `~/.claude.json` steps on the [Claude Code page](/integrations/claude-code#no-claude-command-edit-the-config-file).
 
-    The first connection opens an OAuth sign-in. There is no API key to paste. If you don't know how to configure your agent, click **Copy setup prompt** under **Connect an agent** and paste it into the agent. It adds Graphify, walks you through sign-in, and runs a first query.
+    The first connection opens an OAuth sign-in. There is no API key to paste. If you don't know how to configure your agent, open **Connectors**, then **Overview**, select **Copy prompt** under **Set up Graphify in your agent**, and paste it into the agent. It adds Graphify, walks you through sign-in, and runs a first query.
 
 Watch the connection status on **Try a query**: it shows "Connected. Graphify just received an MCP call from Claude Code." (or the agent you use) when a call lands, or "Connected. Last MCP call from Claude Code: …" if Graphify already has a call from the last 30 days. After indexing finishes, use the starter tasks under **Try it on your repository**, and copy the rules block into your agent's instructions file. Details and fixes: [Check it's working](/platform/verify-connection).
 

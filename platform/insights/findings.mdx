@@ -1,7 +1,7 @@
 ---
-title: "Findings: unused code, duplicates, and PR issues"
+title: "Findings: dead code, duplicates, and PR issues"
 sidebarTitle: "Findings"
-description: "Review unused code, matching function bodies and pull request findings, with evidence and a fix prompt for your agent."
+description: "Review dead code, matching function bodies and pull request findings, with evidence and a fix prompt for your agent."
 keywords: ["code findings", "unused code", "dead code detection", "duplicate code", "duplicate functions", "pr findings", "copy fix prompt", "checked against the code"]
 surface: "cloud"
 icon: "list"
@@ -15,11 +15,11 @@ If some repository scans didn't finish, a banner at the top reads **Some checks 
 
 | Finding type | What you see on the card | What to check |
 | --- | --- | --- |
-| **Unused code** | A type badge with a count such as "1 symbol", a title, and a description such as "No recorded callers were found in the completed usage checks." The card also shows the repository and the file. | Dynamic or outside use, such as reflection, config, or another service. |
+| **Dead code** | A type badge with a count such as "1 symbol", a title, and a description such as "No recorded callers were found in the completed usage checks." The card also shows the repository and the file. | Dynamic or outside use, such as reflection, config, or another service. |
 | **Duplicate code** | A type badge with a count such as "3 locations", a title, a description of the match, the repository and the file. | Compare their callers before you change one of them. |
 | Pull request findings | A severity word (**Critical**, **High**, **Medium**, or **Low**), **PR #n**, the evidence label when the finding was confirmed, a relative time, the path and line, and the title and description. | The evidence, then the code. |
 
-Every card has **Copy fix prompt**. Paste it into your coding agent. For unused or duplicate code, the prompt lists what Graphify verified, what it didn't check, when to leave the code as it is, and numbered steps, and asks the agent to end with a `DECISION:` line. It tells the agent not to commit, push or open a pull request. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
+Every card has **Copy fix prompt**. Paste it into your coding agent. For dead code or duplicate code, the prompt lists what Graphify verified, what it didn't check, when to leave the code as it is, and numbered steps, and asks the agent to end with a `DECISION:` line. It tells the agent not to commit, push or open a pull request. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
 ## Copy several findings at once
 
@@ -51,7 +51,7 @@ Tick the cards you want, or choose **Select all on this page**. The strip then s
 
 On a pull request card, confirmed evidence reads **Checked against the code** or **Confirmed by a test**. The Filters popover uses **Supported by code** and **Confirmed by test** for the same levels. **Not yet verified** is a claim nobody has checked yet. **Checked against the code** means the review traced the problem in the source. **Confirmed by a test** means a test reproduced it.
 
-Code with no recorded callers shows here as **Unused code**, and the same list appears per repository in [Repository health](/platform/insights/repository-health). Matching function bodies show as **Duplicate code**. Copies that later drifted apart are in **Copies out of sync** on that same page.
+Code with no recorded callers shows here as **Dead code**, and the same list appears per repository in [Repository health](/platform/insights/repository-health). Matching function bodies show as **Duplicate code**. Copies that later drifted apart are in **Copies out of sync** on that same page.
 
 ## Decide as a team, or hide for yourself
 
@@ -71,7 +71,7 @@ Each check in the banner names its repository. If a repository isn't in your rep
 
 Findings leave out repositories whose Graphify GitHub App installation was suspended or uninstalled, so neither their checks nor their findings appear. Reinstall the Graphify GitHub App and they come back.
 
-When a finished unused-code or duplicate check couldn't read every language in the repository, the check reads **Partly checked** and names the languages it skipped. A line such as "12 symbols need more observation before a finding is confirmed." opens the list of symbols still being watched. See [What each check covers](/platform/insights#what-each-check-covers).
+When a finished dead code or duplicate code check couldn't read every language in the repository, the check reads **Partly checked** and names the languages it skipped. A line such as "12 symbols need more observation before a finding is confirmed." opens the list of symbols still being watched. See [What each check covers](/platform/insights#what-each-check-covers).
 
 Findings are advisory. They don't block a merge. To fail the Graphify check on a confirmed P0 or P1, see [Fail on confirmed P0/P1](/platform/reviews).
 
@@ -79,7 +79,7 @@ Findings are advisory. They don't block a merge. To fail the Graphify check on a
 
 <Columns cols={2}>
   <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
-    Unused code, and copies that drifted apart.
+    Dead code, and copies that drifted apart.
   </Card>
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
     Where pull request findings come from.

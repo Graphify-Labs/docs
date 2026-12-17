@@ -9,7 +9,7 @@ icon: "plug"
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-**Connectors** is where you connect Graphify to the rest of your tools. It has two tabs: **Agents (MCP)**, for coding agents, and **Integrations**, for source providers, knowledge sources, issue trackers, and CI. Connected sources give reviews and answers more context; none of them gives a verdict on their own.
+**Connectors** is where you connect Graphify to the rest of your tools. It has three tabs: **Overview**, with a setup prompt and your agent's usage, **Agents (MCP)**, for coding agents, and **Integrations**, for source providers, knowledge sources, issue trackers, and CI. Connected sources give reviews and answers more context; none of them gives a verdict on their own.
 
 <Note>
 **Use Connectors when** you're setting up an agent, connecting a code provider, or creating a token for a pipeline.
@@ -22,15 +22,23 @@ import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
 ## The Agents (MCP) tab
 
-The **Agents (MCP)** tab is one page with three parts: **Your agents**, **Connect an agent**, and the defaults and API tokens below them. See [Graphify MCP](/platform/graphify-mcp) for each client.
+The **Agents (MCP)** tab is one page with these parts: **Connected agents**, **Connect an agent**, a first task to try on your repository, and **Defaults and tokens** below them. See [Graphify MCP](/platform/graphify-mcp) for each client.
 
 ### See which agents call Graphify
 
-**Your agents** lists the coding agents that called Graphify from your account in the last 7 days. Each row shows the agent, its last call, its call count, and whether it is **Active**.
+**Connected agents** lists the coding agents that called Graphify from your account in the last 7 days. Each row shows the agent, its last call, its call count, and whether it is **Active**.
 
 ### Connect an agent
 
-Select **Copy setup prompt** and paste it into any coding agent, so the agent sets up Graphify for you. To set it up yourself, pick your agent under **Or set it up yourself**: Claude Code, Devin, Codex, Grok Build, Grok Bot, GitHub Copilot, VS Code, Antigravity, or Any agent.
+**Connect an agent** shows a card for each agent, in two groups: **Coding agents** and **AI assistants**.
+
+Agents that have an official Graphify plugin or listing show **Install** on their card: Claude Code, Codex and ChatGPT, **Grok Build (Formerly Cursor)**, VS Code, Antigravity, JetBrains AI Assistant, Claude Desktop, Grok Bot and Perplexity. **Install** opens that plugin or listing in a new tab. Select the agent's name on the card to open its **Connect** panel with the setup steps.
+
+The other cards show **Set up**: GitHub Copilot, Devin, Gemini CLI, Goose, Kiro, Amp, OpenClaw and Microsoft 365 Copilot. Select **Set up** to open the **Connect** panel for that agent.
+
+Each panel's title is **Connect** followed by the agent's name, such as **Connect Antigravity**, and walks through adding Graphify, signing in and a first question. For Antigravity, **Install** opens the [Antigravity Marketplace catalog](https://antigravity.google/docs/marketplace/#browse-marketplace-plugins): find Graphify, select **Open in Antigravity**, then **Add**. For Perplexity, **Install** opens the [Graphify connector page](https://www.perplexity.ai/plugins/connectors/graphify). See [Antigravity](/integrations/antigravity) and [Perplexity](/integrations/perplexity) for the full steps.
+
+If your agent isn't listed, use **Use another agent**. **Copy prompt** copies a setup prompt you can paste into any coding agent, and **Choose agent** opens the steps for other agents.
 
 Below that, you can try Graphify on your repository, copy **Use Graphify by default** (a rule for your `AGENTS.md`), and choose a **Default repository**. **API tokens** are there too, for CI and headless agents where there is no browser to sign in. Select **Manage tokens** to open **Workspace API tokens**. Only owners and admins can create API tokens.
 

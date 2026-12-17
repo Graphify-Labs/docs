@@ -35,7 +35,7 @@ A **node** is one piece of your code, such as a file or a function. **Uncapped**
 
 On the Free plan, the first repository you index gets a wiki. Other indexed repositories still get a graph, Ask, and agents. The empty state on those repositories reads **No wiki for this repository on the Free plan**. After that first wiki is built, it refreshes at most once every 7 days. On Pro and Teams, each indexed repository gets a wiki, and it refreshes at most once per day after 00:00 UTC. A reindex in between still refreshes the graph. See [Wiki](/platform/wiki).
 
-Every hosted plan, including Free, includes [Code Insights](/platform/insights): unused code, copies out of sync, architecture changes, dependency versions, and the checks behind merged pull requests.
+Every hosted plan, including Free, includes [Code Insights](/platform/insights): dead code, copies out of sync, architecture changes, dependency versions, and the checks behind merged pull requests.
 
 On Free, if a repository's newest build goes over the graph-node allowance, Graphify keeps serving the last graph that fit and shows **Showing an older graph** on that repository's graph page until you upgrade. Agents connected over MCP, including Claude, read from that older graph, so their answers can miss your latest changes. To upgrade, open **Billing** in your Graphify workspace and choose Pro.
 

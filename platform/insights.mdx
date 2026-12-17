@@ -1,8 +1,8 @@
 ---
 title: "Code Insights: codebase health from your code graph"
 sidebarTitle: "Code Insights"
-description: "Find unused code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one."
-keywords: ["code insights", "graphify code insights", "codebase health", "code health metrics", "engineering health", "insights", "insight", "partly checked", "supported languages", "code insights coverage"]
+description: "Find dead code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one."
+keywords: ["code insights", "graphify code insights", "unused code", "dead code", "codebase health", "code health metrics", "engineering health", "insights", "insight", "partly checked", "supported languages", "code insights coverage"]
 surface: "cloud"
 icon: "chart-line"
 ---
@@ -10,10 +10,10 @@ icon: "chart-line"
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 
-**Code Insights** shows what needs attention across your repositories and why: unused code, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt**.
+**Code Insights** shows what needs attention across your repositories and why: dead code, copies of a function that drifted apart, new dependencies across modules, packages pinned to different versions, and how many merged pull requests were checked. Graphify works these out from the code graph it already builds and your Git history. Every item shows its evidence, such as the commit, the files, or the counts, and you can hand any of them to your coding agent with **Copy fix prompt**.
 
 <Note>
-**Use Code Insights when** you want one place to see unused code, risky copies, architecture changes, and dependency drift across repositories, before you or your agent start a cleanup.
+**Use Code Insights when** you want one place to see dead code, risky copies, architecture changes, and dependency drift across repositories, before you or your agent start a cleanup.
 </Note>
 
 ## Before you start
@@ -29,10 +29,10 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
 
 <CardGroup cols={2}>
   <Card title="Findings" icon="list" href="/platform/insights/findings">
-    Unused code, matching function bodies, and pull request findings, with a fix prompt for your agent.
+    Dead code, matching function bodies, and pull request findings, with a fix prompt for your agent.
   </Card>
   <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
-    Unused code, copies that drifted apart, and architecture changes after each index.
+    Dead code, copies that drifted apart, and architecture changes after each index.
   </Card>
   <Card title="Trends" icon="trending-up" href="/platform/insights/trends">
     Chart measurements over time and export them as CSV or JSON.
@@ -49,11 +49,11 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
 
 ## What each check covers
 
-Unused-code and duplicate checks on [Findings](/platform/insights/findings) read Python, JavaScript and TypeScript. When a finished check couldn't read every language in the repository, its status reads **Partly checked**, with a note such as "Swift (485 files) and Kotlin (2 files) aren't checked yet: this check reads Python, JavaScript and TypeScript only." A status strip can also read **Some languages not checked**. If the repository has no Python, JavaScript or TypeScript files, the check reads **Unsupported source**, with "No Python, JavaScript or TypeScript files to check."
+Dead code and duplicate code checks on [Findings](/platform/insights/findings) read Python, JavaScript and TypeScript. When a finished check couldn't read every language in the repository, its status reads **Partly checked**, with a note such as "Swift (485 files) and Kotlin (2 files) aren't checked yet: this check reads Python, JavaScript and TypeScript only." A status strip can also read **Some languages not checked**. If the repository has no Python, JavaScript or TypeScript files, the check reads **Unsupported source**, with "No Python, JavaScript or TypeScript files to check."
 
-When an unused-code or duplicate scan hits its time limit after checking some files, the status also reads **Partly checked**, with "The scan hit its time limit before every file was checked. Findings from the checked files are shown."
+When a dead code or duplicate code scan hits its time limit after checking some files, the status also reads **Partly checked**, with "The scan hit its time limit before every file was checked. Findings from the checked files are shown."
 
-For unused code, a line such as "12 symbols need more observation before a finding is confirmed." opens a list of those symbols, each with its file and when it could become a finding: "3 days left", **Next index**, or **After the next index**. If the latest index couldn't run the check, the list stays visible and adds "From the last index that could run this check."
+For dead code, a line such as "12 symbols need more observation before a finding is confirmed." opens a list of those symbols, each with its file and when it could become a finding: "3 days left", **Next index**, or **After the next index**. If the latest index couldn't run the check, the list stays visible and adds "From the last index that could run this check."
 
 **Architecture** on [Repository health](/platform/insights/repository-health) names languages whose file dependencies aren't counted yet. If other file dependencies were measured, it says, for example, "File dependencies in Go (120 files) aren't counted yet, so these numbers may be low." If none could be measured, it says "File dependencies in Go aren't counted yet, so cycles, cross-module dependencies and change reach can't be measured for this repository."
 
@@ -64,7 +64,7 @@ For unused code, a line such as "12 symbols need more observation before a findi
 Every card in [Findings](/platform/insights/findings) and [Repository health](/platform/insights/repository-health), and each row in [Version drift](/platform/insights/dependencies), has **Copy fix prompt**. Paste it into Claude Code, Grok Build, Codex or any coding agent. A repository finding's prompt includes:
 
 - the repository, and the commit that was analyzed
-- **What Graphify verified**, such as "has 0 incoming references" for unused code
+- **What Graphify verified**, such as "has 0 incoming references" for dead code
 - **Where**: the file, lines and symbol
 - **What Graphify did not check**, such as dynamic use or callers outside the repository
 - **Leave the code as it is if**, with the reasons to keep the code, such as a use found by a search, an export or generated code
@@ -72,7 +72,7 @@ Every card in [Findings](/platform/insights/findings) and [Repository health](/p
 - **Rules**, including "Don't commit, push or open a pull request."
 - a **Report** whose first line is `DECISION:`, followed by the reason, the files changed, the commands run and what the agent couldn't check
 
-The decision values depend on the insight: `REMOVED` or `KEPT` for unused code, `MERGED` or `LEFT AS IS` for duplicate code, `UPDATED` or `LEFT AS IS` for copies out of sync, `FIXED` or `LEFT AS IS` for new cross-module dependencies, and `PROPOSED` or `LEFT AS IS` for version drift. The version drift prompt asks the agent to propose a target version and an upgrade order, without editing manifests or lockfiles.
+The decision values depend on the insight: `REMOVED` or `KEPT` for dead code, `MERGED` or `LEFT AS IS` for duplicate code, `UPDATED` or `LEFT AS IS` for copies out of sync, `FIXED` or `LEFT AS IS` for new cross-module dependencies, and `PROPOSED` or `LEFT AS IS` for version drift. The version drift prompt asks the agent to propose a target version and an upgrade order, without editing manifests or lockfiles.
 
 The prompt has no Graphify MCP setup. It works from the code in your checkout. If your agent is connected to [Graphify MCP](/platform/graphify-mcp), you can also ask it to list the callers before you remove or merge code:
 
@@ -108,9 +108,9 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
     Not for [Repository health](/platform/insights/repository-health), [Trends](/platform/insights/trends) or [Dependencies](/platform/insights/dependencies). They come from the code graph and Git history, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews).
   </Accordion>
   <Accordion title="How does Graphify find dead code?">
-    Graphify lists code with no recorded callers in its completed usage checks as **Unused code**. You see it in [Findings](/platform/insights/findings) and, for one repository at a time, in [Repository health](/platform/insights/repository-health). Both read the same list, so they match.
+    Graphify lists code with no recorded callers in its completed usage checks as **Dead code**. You see it in [Findings](/platform/insights/findings) and, for one repository at a time, in [Repository health](/platform/insights/repository-health). Both read the same list, so they match.
   </Accordion>
-  <Accordion title="Is it safe to delete code listed under Unused code?">
+  <Accordion title="Is it safe to delete code listed under Dead code?">
     Check first. Graphify can't see code outside your indexed repositories, such as a plugin or another team's service. Search for dynamic use and run the tests. **Copy fix prompt** gives your agent what Graphify verified, the reasons to leave the code as it is, and steps to check the code before it removes anything. See [Repository health](/platform/insights/repository-health).
   </Accordion>
   <Accordion title="What is the difference between duplicate code and copies out of sync?">
@@ -140,7 +140,7 @@ See [What your agent can do](/agents/capabilities) for the tools behind this.
 
 <Columns cols={2}>
   <Card title="Findings" icon="list" href="/platform/insights/findings">
-    Unused code, matching function bodies, and pull request findings.
+    Dead code, matching function bodies, and pull request findings.
   </Card>
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
     Where pull request findings and PR checks come from.

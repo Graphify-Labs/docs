@@ -182,22 +182,22 @@ Graphify also adds these workspace and review tools to every session:
 | --- | --- |
 | `list_workspaces` | Lists the workspaces you belong to and marks the active one. No arguments. Read-only. |
 | `set_workspace` | `handle` (required) switches the session to that workspace. `make_default` (optional) also saves it as your default. State-changing, so most clients ask before running it. |
-| `review_status` | `repository` (owner/name or id) is optional when the workspace has one repository, or when you are listing recent reviews. Pass `pr_number` for one pull request, or omit it to list recent reviews. Read-only. Does not start or re-run a review. |
+| `review_status` | `repository` (owner/name or id) is optional when the workspace has one repository, or when you are listing recent reviews. Pass `pr_number` for one pull request, or omit it to list recent reviews. When listing recent reviews, pass `pr_author` (optional) to list only reviews of pull requests opened by one GitHub user or bot. `pr_author` can't be combined with `pr_number`. Read-only. Does not start or re-run a review. |
 | `setup_status` | Checks whether Graphify is ready for this workspace. If not, it returns the next setup step and a link for the user to open, such as creating a workspace, connecting GitHub, or enabling a repository. No arguments. Call it again after the user finishes a step. When it says Graphify is ready, use `list_repositories`. |
 
 Changing workspace changes which repositories the session can see. It doesn't change your code or the graph.
 
 ### What `review_status` returns
 
-For one PR, the tool returns a `review` object (or `null` with a message if Graphify has not reviewed that PR yet). Without `pr_number`, it returns a `reviews` list of recent runs, newest first.
+For one PR, the tool returns a `review` object (or `null` with a message if Graphify has not reviewed that PR yet). Without `pr_number`, it returns a `reviews` list of recent runs, newest first. With `pr_author`, that list holds only the 10 most recent reviews of pull requests opened by that GitHub login. The match ignores case, and a leading `@` and a bot's `[bot]` suffix are optional, so `dependabot` also matches `dependabot[bot]`. If no review matches, the list is empty and a `message` says why. Reviews with no recorded author never match.
 
-Each review includes the repository, PR number and title, status (`queued`, `running`, `completed`, `failed`, or `cancelled`), and whether a newer push superseded it. A completed review also includes:
+Each review includes the repository, PR number and title, `pr_author` (the GitHub login of the person or bot who opened the PR, or `null` when Graphify didn't record one, for example on GitLab, Azure DevOps, or older reviews), status (`queued`, `running`, `completed`, `failed`, or `cancelled`), and whether a newer push superseded it. A completed review also includes:
 
 - `gate`: `pass` or `advisory` (not a `passed` field). It reads `pass` only when the review passed and read every changed file it could review. A review that asks for fixes, ends without a verdict, or leaves changed files unread reads `advisory` instead.
 - `coverage_complete`: `true` when the review finished and read every changed file it could review. Files it doesn't review, such as docs, don't count against it. It matches `investigation.complete` when the bug investigation ran.
 - Finding counts: `blocking_count`, `advisory_count`, and `findings_total`. `findings_total` counts the review's confirmed bugs and cleanup suggestions plus the static checks' findings.
-- `top_findings`: the top findings, worst severity first
-- `investigation`: the review's bug investigation, when it ran. `bug_count` counts confirmed bugs only, and `cleanup_count` counts confirmed cleanup suggestions only. `findings` lists bugs first, and each one's `evidence` says how it was checked. Leads the review couldn't confirm are never listed or counted. `complete` is `false` when the investigation didn't finish or left changed files unread, and `note` then says why. For example: "The review read X of Y changed files it could review, so no findings in the rest is not a clean result." See [Merge confidence score](/platform/reviews#merge-confidence-score).
+- `top_findings`: the review's findings, each listed once: confirmed bugs (worst severity first), then the static checks' findings, then confirmed cleanup suggestions. Cleanup suggestions have `severity` and `priority` set to `null`, so they don't read as bugs to fix. Findings from the bug investigation include `category` (`bug` or `cleanup`) and `evidence`, which says how the finding was checked.
+- `investigation`: the review's bug investigation, when it ran. `bug_count` counts confirmed bugs only, and `cleanup_count` counts confirmed cleanup suggestions only. The findings themselves are in `top_findings`. Leads the review couldn't confirm are never listed or counted. `complete` is `false` when the investigation didn't finish or left changed files unread, and `note` then says why. For example: "The review read X of Y changed files it could review, so no findings in the rest is not a clean result." See [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 If the review is still queued or running, the response includes how many minutes it has been in flight and a hint to check again in about 20 to 30 minutes instead of polling continuously. See [Pull request reviews](/platform/reviews).
 

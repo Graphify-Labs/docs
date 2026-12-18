@@ -1486,6 +1486,26 @@
     {
       "source": "/overview",
       "destination": "/platform/overview"
+    },
+    {
+      "source": "/open-source/integrations",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/open-source/agents/antigravity",
+      "destination": "/open-source/agents/other"
+    },
+    {
+      "source": "/open-source/features/incremental",
+      "destination": "/open-source/features/incremental-updates"
+    },
+    {
+      "source": "/open-source/mcp/tool-reference",
+      "destination": "/open-source/features/mcp-tools"
+    },
+    {
+      "source": "/open-source/keep-up-to-date",
+      "destination": "/open-source/features/keep-the-graph-fresh"
     }
   ]
 }

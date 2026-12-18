@@ -135,7 +135,7 @@ The worst confirmed bug sets the score. A few details:
 - The impact shown next to the score, such as **Low impact** or **High impact**, says how much code the change touches. It doesn't change the score.
 - Scores saved before a scoring change aren't recomputed, with one exception: an earlier review that confirmed nothing but scored 4/5 because of leads it ruled out now reads 5/5. Run `@graphify review` to get a score under the current rules.
 
-### Leads the review couldn't confirm
+### Leads the review couldn't confirm {#leads-the-review-couldnt-confirm}
 
 The review shows confirmed findings only. A lead it found but couldn't confirm is never shown or counted: not in the review comment, the **Graphify** check, the merge confidence score, the review header, the **Reviews** list, the pull request's activity timeline, **Overview**, **Needs attention**, or `review_status`. Reviews from before this change read the same way.
 

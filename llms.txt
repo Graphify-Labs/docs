@@ -74,9 +74,9 @@ Use when the user asks about a hosted feature: Ask, graphs, reviews, verificatio
 - [Test impact analysis: run only the affected tests](https://docs.graphify.com/platform/test-impact.md): Pick which tests to run from a diff. Graphify maps changed files to affected tests, returns Buildkite or JSON, and caps at 60 calls a minute.
 - [Formal verification: prove behavior is kept](https://docs.graphify.com/platform/verification.md): Graphify proves changed functions behave like the previous version, or shows the input that differs. What a pass means, languages and limits.
 - [Read a formal verification check on GitHub](https://docs.graphify.com/platform/verification/check-results.md): Each Graphify verification check title and verdict: Behavior changed, Proven same, No change found, Not checked, Couldn't run, and what to do next.
-- [Code Insights: codebase health from your code graph](https://docs.graphify.com/platform/insights.md): Find unused code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one.
-- [Findings: unused code, duplicates, and PR issues](https://docs.graphify.com/platform/insights/findings.md): Review unused code, matching function bodies and pull request findings, with evidence and a fix prompt for your agent.
-- [Repository health in Code Insights](https://docs.graphify.com/platform/insights/repository-health.md): See unused code, copies that drifted apart, and how architecture changes after each index.
+- [Code Insights: codebase health from your code graph](https://docs.graphify.com/platform/insights.md): Find dead code, copies out of sync, architecture changes, dependency version drift and PR checks, with the evidence behind each one.
+- [Findings: dead code, duplicates, and PR issues](https://docs.graphify.com/platform/insights/findings.md): Review dead code, matching function bodies and pull request findings, with evidence and a fix prompt for your agent.
+- [Repository health in Code Insights](https://docs.graphify.com/platform/insights/repository-health.md): See dead code, copies that drifted apart, and how architecture changes after each index.
 - [Trends in Code Insights](https://docs.graphify.com/platform/insights/trends.md): Chart code files, coupling, unused symbols and other measurements after each index, and export them as CSV or JSON.
 - [Dependencies in Code Insights](https://docs.graphify.com/platform/insights/dependencies.md): See every declared package and where the same library is pinned to different versions across repositories.
 - [PR checks in Code Insights](https://docs.graphify.com/platform/insights/pr-checks.md): See how many merged pull requests had a Graphify check on the final commit, or merged with a confirmed issue still open.
@@ -161,7 +161,7 @@ Use these first when you are an AI agent reading or acting on these docs.
 - [How AI agents connect, query and refresh](https://docs.graphify.com/agents/overview.md): For coding agents: how to connect to Graphify, which MCP tool answers which code question, how fresh the graph is, and what to do before sign-in.
 - [Headless agents and bots with hosted MCP](https://docs.graphify.com/agents/headless.md): Run Graphify from cloud agents, bots and CI: a person signs in once with OAuth, or CI and headless agents use a workspace API token.
 - [Use Graphify from your agent: prompts that work](https://docs.graphify.com/agents/recipes.md): Copy-ready prompts for PR review, change impact, finding callers, tests for a symbol and onboarding, with the Graphify MCP tool each one triggers.
-- [What your agent can do with Graphify](https://docs.graphify.com/agents/capabilities.md): Hosted Graphify MCP tools by job, from finding code to reading a PR review, with a prompt to paste, a lookup table, and what each tool can't do.
+- [What your agent can do with Graphify](https://docs.graphify.com/agents/capabilities.md): Hosted Graphify MCP tools by job, from finding code to reading a PR review, plus what stays in the Graphify app.
 
 ## Cookbooks: Essentials
 

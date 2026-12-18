@@ -1,29 +1,29 @@
 ---
 title: "Repository health in Code Insights"
 sidebarTitle: "Repository health"
-description: "See unused code, copies that drifted apart, and how architecture changes after each index."
+description: "See dead code, copies that drifted apart, and how architecture changes after each index."
 keywords: ["repository health", "unused code", "dead code", "copies out of sync", "divergent copies", "architecture drift", "change reach", "files in cycles", "cross-module"]
 surface: "cloud"
 icon: "heart-pulse"
 ---
 
-**Repository health** in [Code Insights](/platform/insights) shows one repository at a time, in three sections: **Unused code**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current. It may read **Updated 2 hours ago**, or **Didn't finish** with a sentence such as "Copies out of sync, Architecture and Trends didn't finish for the latest index. They run again after the next index. Earlier results are still shown." That line can name **Trends** even though Trends has its own tab. Earlier results stay on screen. **Unused code** shows its own status instead, so the line never names it.
+**Repository health** in [Code Insights](/platform/insights) shows one repository at a time, in three sections: **Dead code**, **Copies out of sync**, and **Architecture**. A status line at the top says whether the insights are current. It may read **Updated 2 hours ago**, or **Didn't finish** with a sentence such as "Copies out of sync, Architecture and Trends didn't finish for the latest index. They run again after the next index. Earlier results are still shown." That line can name **Trends** even though Trends has its own tab. Earlier results stay on screen. **Dead code** shows its own status instead, so the line never names it.
 
-When a section has nothing to show yet, **Unused code** and **Copies out of sync** read "Not checked yet. This runs a few minutes after the repository is indexed." **Architecture** reads "No architecture snapshot yet. One is taken a few minutes after each index."
+When a section has nothing to show yet, **Dead code** and **Copies out of sync** read "Not checked yet. This runs a few minutes after the repository is indexed." **Architecture** reads "No architecture snapshot yet. One is taken a few minutes after each index."
 
 <img src="/images/platform/insights/repository-health-light.webp" alt="Code Insights Repository health tab showing Unused code for Graphify-Labs/graphify" width="1479" height="1053" className="block h-auto w-full rounded-lg" />
 
 Each listed item has **Copy fix prompt**. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
-## Unused code
+## Dead code
 
-**What it means.** Code with no recorded callers in the completed usage checks. This is the same list and the same check as **Unused code** in [Findings](/platform/insights/findings), filtered to the repository you picked, so the two pages agree.
+**What it means.** Code with no recorded callers in the completed usage checks. This is the same list and the same check as **Dead code** in [Findings](/platform/insights/findings), filtered to the repository you picked, so the two pages agree.
 
-**What you see.** Cards look as they do in Findings, newest first, each with **Copy fix prompt**. If the check is still watching some symbols, a line such as "12 symbols need more observation before a finding is confirmed." opens the list. When there are more findings than the section lists, **All unused code in Findings** opens the rest.
+**What you see.** Cards look as they do in Findings, newest first, each with **Copy fix prompt**. If the check is still watching some symbols, a line such as "12 symbols need more observation before a finding is confirmed." opens the list. When there are more findings than the section lists, **See the rest in Findings** opens the rest.
 
 **Empty states.** An empty list says what the check did:
 
-- "No unused code found." The check finished and found nothing.
+- "No dead code found." The check finished and found nothing.
 - "Nothing found in the parts that were checked." The check covered only part of the repository.
 - "No supported files to check." The repository has no files in the languages this check reads. The text can name those languages.
 - "Not checked yet." No check has run on the latest index.
@@ -67,7 +67,7 @@ If file dependencies in some languages aren't counted yet, Architecture says so.
 
 <Columns cols={2}>
   <Card title="Trends" icon="trending-up" href="/platform/insights/trends">
-    Track architecture and unused-code measurements over time.
+    Track architecture and dead code measurements over time.
   </Card>
   <Card title="Findings" icon="list" href="/platform/insights/findings">
     Unused symbols and matching function bodies from the latest scan.

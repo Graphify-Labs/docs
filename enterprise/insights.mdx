@@ -15,8 +15,7 @@ Code insights are computed from your graph and Git history. No model reads your 
 
 | Insight | What it finds | Evidence shown |
 | --- | --- | --- |
-| **Unused code** | Private functions, methods, and classes that nothing references | No references in the graph, and how long it has been unused |
-| **Graph-proven dead code** | Code with no references anywhere it could be reached from: calls, routes, framework conventions, and other repositories in the group | The checks it passed, and the commit where its last reference was removed |
+| **Dead code** | Private functions, methods, and classes that nothing references | No references in the graph, and how long it has been unused |
 | **Duplicate code** | Groups of identical function bodies across files | The matching locations |
 | **Divergent twins** | Copies of the same code where one copy changed and the other did not, such as a bug fixed in one place only | The pair, the change, and the commit |
 | **Load-bearing hotspots** | Files that change and get fixed often, and that much of the system depends on | Change and fix history, plus dependents in the graph |
@@ -30,7 +29,7 @@ Every build records a snapshot, so you can see a trend:
 
 - graph size, files, and lines of code
 - coupling between modules
-- unused and duplicate code
+- dead code and duplicate code
 - dependency counts and skew
 
 Metrics roll up from a repository to a repository team, a cross-repo group, and the workspace. You choose the date range and download the series as CSV or JSON.

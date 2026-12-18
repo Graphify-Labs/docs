@@ -116,6 +116,7 @@ Real output from the open-source [Graphify-Labs/graphify](https://github.com/Gra
 {
   "pr_number": 5426,
   "pr_title": "feat(cobol): resolve a PERFORM between a program and its copybooks",
+  "pr_author": "pavansystems",
   "status": "completed",
   "superseded": false,
   "gate": "pass",
@@ -124,16 +125,20 @@ Real output from the open-source [Graphify-Labs/graphify](https://github.com/Gra
   "investigation": {
     "complete": true,
     "bug_count": 1,
-    "findings": [
-      {
-        "category": "bug",
-        "title": "Warm caches can hide the new COBOL links",
-        "file": "graphify/extractors/cobol.py",
-        "line": 438,
-        "evidence": "supported_by_code"
-      }
-    ]
-  }
+    "cleanup_count": 0
+  },
+  "top_findings": [
+    {
+      "source": "investigation",
+      "category": "bug",
+      "severity": "medium",
+      "priority": "P2",
+      "title": "Warm caches can hide the new COBOL links",
+      "file": "graphify/extractors/cobol.py",
+      "line": 438,
+      "evidence": "supported_by_code"
+    }
+  ]
 }
 ```
 

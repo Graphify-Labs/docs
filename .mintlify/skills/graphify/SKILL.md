@@ -9,7 +9,7 @@ metadata:
 
 # Graphify
 
-Graphify is shared codebase context for teams and coding agents: a codebase knowledge graph, Wiki, Memory, PR reviews, formal verification and Learning. The user indexes repositories at [app.graphify.com](https://app.graphify.com), and the agent queries the graph over the hosted MCP server at `https://api.graphify.com/mcp` (Streamable HTTP, OAuth sign-in, no API key).
+Graphify is shared codebase context for teams and coding agents: a codebase knowledge graph, Wiki, Memory, PR reviews, and formal verification. The user indexes repositories at [app.graphify.com](https://app.graphify.com), and the agent queries the graph over the hosted MCP server at `https://api.graphify.com/mcp` (Streamable HTTP, OAuth sign-in, no API key).
 
 Graphify CLI (`graphifyy`) builds a graph on the user's machine. It is for an offline or on-machine graph only, when the user asks for one. A shared private deployment is [Enterprise deployment](https://docs.graphify.com/enterprise/deployment.md), not the CLI.
 

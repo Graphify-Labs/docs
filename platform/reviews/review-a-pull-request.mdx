@@ -1,8 +1,8 @@
 ---
 title: "Review a pull request with Graphify"
 sidebarTitle: "Review a pull request"
-description: "Get a Graphify review on a pull request, rerun it after new commits with @graphify review, and teach it with @graphify wrong, good and suppress."
-keywords: ["pull request review", "@graphify review", "@graphify wrong", "rerun a review"]
+description: "Get a Graphify review on a pull request, rerun it after new commits with @graphify review, and read the findings and merge confidence score."
+keywords: ["pull request review", "@graphify review", "rerun a review"]
 surface: "cloud"
 hideFooterPagination: true
 icon: "git-pull-request-arrow"
@@ -48,18 +48,6 @@ The review can also include these advisory sections, each with its own switch in
 | **Docs that may be stale (advisory)** | Docs that mention code the pull request changed. |
 
 Where formal verification ran, each supported changed function gets a result: **Behavior changed** (with the input that shows it), **Proven same**, **No change found**, **Not checked**, or **Couldn't run**. A finished review is not proof that the change keeps behavior. See [Read a review and a verdict](/platform/reviews/read-a-result).
-
-## Tell Graphify what was right
-
-Reply on the pull request with the exact finding or rule name from the review:
-
-| Comment | Use it when |
-| --- | --- |
-| `@graphify wrong <finding>` | The finding is a false positive. |
-| `@graphify good <finding>` | The finding was useful. |
-| `@graphify suppress <rule>` | You want Graphify to stop surfacing findings from that rule. |
-
-Feedback changes which advisory findings appear later. It does not change verification results. The [Learn](/platform/learning) view shows the dismissals, suppressed patterns and feedback history.
 
 ## If something fails
 

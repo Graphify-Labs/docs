@@ -102,7 +102,6 @@
               },
               "platform/wiki",
               "platform/memory",
-              "platform/learning",
               "platform/connectors"
             ]
           },
@@ -1506,6 +1505,10 @@
     {
       "source": "/open-source/keep-up-to-date",
       "destination": "/open-source/features/keep-the-graph-fresh"
+    },
+    {
+      "source": "/platform/learning",
+      "destination": "/platform/reviews"
     }
   ]
 }

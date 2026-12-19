@@ -19,7 +19,7 @@ Automated review is only worth it if the team reads it and the bill doesn't surp
 ## What you'll build
 
 - Reviews on every pull request when it's ready, scored 1 to 5.
-- A team habit for re-reviews and feedback that keeps reviews quiet over time.
+- A team habit for re-reviews after a fix.
 - Agents that read the review over MCP instead of someone copying findings into a chat.
 
 ## Before you start
@@ -89,18 +89,6 @@ On GitHub, push the fix, then comment on the pull request:
 ```
 
 The new review analyzes the full pull request, from where it branched to its latest commit. It doesn't list which earlier findings were fixed, so check each one against your change.
-
-## Teach Graphify what matters
-
-On GitHub, reply on the pull request with the exact finding name from the review:
-
-```text
-@graphify wrong <finding>
-@graphify good <finding>
-@graphify suppress <rule>
-```
-
-The [Learn](/platform/learning) view shows what Graphify has learned. Feedback changes which advisory findings show up. It never changes formal verification results.
 
 ## Let agents read the review
 

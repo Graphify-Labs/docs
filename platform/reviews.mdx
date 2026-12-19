@@ -22,9 +22,6 @@ Graphify reviews a pull request when it is opened, reopened, or marked ready for
   <Card title="Review again after a fix" icon="rotate-cw" href="#review-again-after-a-fix">
     Push a fix, then comment @graphify review for a fresh run.
   </Card>
-  <Card title="Improve future reviews" icon="graduation-cap" href="#improve-future-reviews">
-    Teach Graphify with @graphify wrong, good, and suppress.
-  </Card>
   <Card title="Review settings" icon="settings" href="#repository-review-settings">
     Turn reviews, risky patterns, and stale docs checks on or off.
   </Card>
@@ -159,7 +156,7 @@ The method, limits, and comparisons are on the [code review benchmark](https://g
 
 ## Review again after a fix
 
-When you push fixes and comment `@graphify review`, Graphify analyzes the full pull request, from where it branched to its latest commit. The new review doesn't list which earlier findings were fixed, and it doesn't carry them over. Check each earlier finding against your fix. If a finding is wrong or no longer applies, tell Graphify with `@graphify wrong <finding>` so it learns from it. See [Improve future reviews](#improve-future-reviews).
+When you push fixes and comment `@graphify review`, Graphify analyzes the full pull request, from where it branched to its latest commit. The new review doesn't list which earlier findings were fixed, and it doesn't carry them over. Check each earlier finding against your fix. If a finding is wrong or no longer applies, fix it or note why it doesn't apply.
 
 ## Turn reviews off
 
@@ -185,12 +182,6 @@ Advisory review findings and formal verification results answer different questi
 Use the [Formal Verification](/platform/verification) view for the run history and per-function verdicts. Do not interpret a completed review as proof that all changed functions preserve behavior.
 
 To see across merged pull requests how many had a Graphify check on the final commit, or merged with a confirmed issue still open, open [PR checks](/platform/insights/pr-checks) in Code Insights.
-
-## Improve future reviews
-
-Give feedback on the pull request with `@graphify wrong <finding>`, `@graphify good <finding>`, or `@graphify suppress <rule>`. Use exact finding names from the review.
-
-The [Learn](/platform/learning) view shows learned dismissals, suppressed patterns, and feedback history. This adjusts advisory surfacing without changing verification verdicts.
 
 ## Repository review settings
 

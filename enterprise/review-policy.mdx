@@ -43,10 +43,6 @@ Open **Repositories**, then **Options**.
 
 Commit `.graphify/rules.json` to the repository. Graphify reads the rules from the pull request's base commit, so the pull request cannot change the rules it is judged by. You can export the rules as a Claude Code skill or a `CLAUDE.md` fragment, so agents follow them while writing code.
 
-## Learning
-
-When developers dismiss findings, Graphify learns which kinds of findings the team does not want and suppresses those later. The **Learning** page shows what it learned. You can undo any of it. This is on hosted Graphify. A private deployment does not offer Learning.
-
 ## Formal verification
 
 For each pull request, Graphify checks whether changed functions still behave as they did on the base branch, using property-based testing, SMT solving, and captured real inputs.

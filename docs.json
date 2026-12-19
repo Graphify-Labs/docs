@@ -258,6 +258,7 @@
               "cookbooks/cloud-coding-agents",
               "cookbooks/switch-coding-agents",
               "cookbooks/make-agents-use-the-graph",
+              "cookbooks/measure-token-savings",
               "cookbooks/fix-review-findings",
               {
                 "group": "View more",

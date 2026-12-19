@@ -20,6 +20,9 @@ Each cookbook is a complete, runnable recipe that takes one job from setup to a 
 | Review every pull request without a surprise bill | [Set up automated PR review](/cookbooks/automated-pr-review) | Graphify |
 | Get a new engineer productive in their first week | [Onboard with the Wiki](/cookbooks/onboard-with-the-wiki) | Graphify |
 | Understand a new codebase | [Onboard to a codebase](/cookbooks/onboard-to-a-codebase) | Both |
+| Follow one feature from its entry point to the code that does the work | [Trace a feature](/cookbooks/trace-a-feature) | Both |
+| Delete code nothing calls, without breaking anything | [Remove dead code](/cookbooks/remove-dead-code) | Graphify |
+| Turn copies of the same function into one | [Merge duplicate code](/cookbooks/merge-duplicate-code) | Graphify |
 | Have an agent fix review findings | [Fix review findings](/cookbooks/fix-review-findings) | Graphify |
 | Trace changes across repositories | [Cross-repo dependencies](/cookbooks/cross-repo-dependencies) | Both |
 | Give your whole team one shared workspace | [Set up your team](/cookbooks/team-setup) | Graphify |
@@ -36,7 +39,7 @@ Each cookbook is a complete, runnable recipe that takes one job from setup to a 
 From the first question to reviews, a shared graph, and work across repositories.
 
 <Columns cols={2}>
-  <Card title="Codebase Q&A" icon="users" href="/cookbooks/codebase-qa-for-non-engineers">
+  <Card title={"Codebase Q&A"} icon="users" href="/cookbooks/codebase-qa-for-non-engineers">
     Let product, support, and sales ask how the code works.
   </Card>
   <Card title="PR blast radius" icon="users" href="/cookbooks/pr-blast-radius">
@@ -109,8 +112,17 @@ Get more out of each pull request review.
   <Card title="Plan a refactor" icon="compass" href="/cookbooks/plan-a-refactor">
     List every caller and the tests to run before you change a function.
   </Card>
+  <Card title="Trace a feature" icon="compass" href="/cookbooks/trace-a-feature">
+    Follow one feature call by call, with a file and line for each hop.
+  </Card>
   <Card title="Read your graph" icon="compass" href="/cookbooks/read-your-graph">
     Find dead and duplicate code, then hand the cleanup to an agent.
+  </Card>
+  <Card title="Remove dead code" icon="compass" href="/cookbooks/remove-dead-code">
+    Have an agent check each finding and delete only what nothing uses.
+  </Card>
+  <Card title="Merge duplicate code" icon="compass" href="/cookbooks/merge-duplicate-code">
+    Merge copies of a function and keep every caller and test working.
   </Card>
   <Card title="Oversee the code" icon="compass" href="/cookbooks/govern-codebase-non-engineer">
     A weekly read of what changed, for people who don't write the code.

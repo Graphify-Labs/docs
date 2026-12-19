@@ -1,0 +1,186 @@
+---
+title: "Remove dead code safely with a coding agent"
+sidebarTitle: "Remove dead code"
+description: "Hand Graphify's dead code findings to Claude Code or Codex, have the agent check each one, and delete only the code that nothing in your repo uses."
+keywords: ["remove dead code", "delete unused code", "dead code removal", "unused functions", "find unused code python", "ai agent code cleanup"]
+surface: "cloud"
+hideFooterPagination: true
+icon: "trash-2"
+---
+
+import TryCloudCard from '/snippets/try-cloud-card.mdx';
+import { PromptBlock } from '/snippets/hero-install.jsx';
+
+Every codebase collects functions nobody calls anymore. They still show up in search, still get read by your coding agent, and still have to be kept working when something around them changes. Deleting them is easy. Knowing which ones are safe to delete is the hard part, because "no callers in the repository" isn't the same as "nothing uses it". This recipe takes Graphify's dead code findings, has your agent check each one, and deletes only what it can show nothing needs.
+
+<Info>
+**Works with:** Graphify (hosted), with Claude Code, Codex, Grok Build or any coding agent. The dead code check reads Python, JavaScript and TypeScript. The examples on this page come from the [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository at commit `05849b4`.
+</Info>
+
+## The short version
+
+1. In **Code Insights**, open **Findings**, tick the **Dead code** cards and select **Copy selected**.
+2. Paste the prompt into your agent. If it's connected to the hosted MCP server, add this:
+
+3. Read the `DECISION:` line for each finding, review the diff, and commit it yourself.
+
+## The scenario
+
+A team wants to shrink a Python service before a big refactor. Code Insights lists six functions with no recorded callers. Two engineers have different instincts: one wants to delete all six, the other wants to delete none. They agree to let an agent check each one against the graph and the source, and to review what it proposes.
+
+Here are the six from the Graphify repository at commit `05849b4`:
+
+| Function | File and lines |
+| --- | --- |
+| `_schema_ids()` | `scripts/theme_gate.py:377-400` |
+| `_auto_follow_symlinks()` | `graphify/detect.py:2180-2193` |
+| `_resolve_name()` | `graphify/extract.py:900-911` |
+| `_augment_js_reexport_edges()` | `graphify/extract.py:5949-5958` |
+| `_enum_lines()` | `tools/skillgen/gen.py:924-930` |
+| `_ts_decode_escape_sequence()` | `graphify/extractors/engine.py:1944-1946` |
+
+## What you'll build
+
+- A batch fix prompt for every dead code finding you pick.
+- A check per finding: graph callers, a text search, and a read of the code.
+- A diff that removes only what's safe, and a team decision on each finding.
+
+## Before you start
+
+- A repository indexed in [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=cookbooks-remove-dead-code). Dead code findings need at least two indexed builds 14 days or more apart, so a repository you connected today won't have any yet.
+- A local checkout of the repository at the commit Graphify analyzed, with its tests runnable.
+- Optional: your agent connected to the hosted MCP server. See [Connect cloud coding agents to hosted MCP](/cookbooks/cloud-coding-agents).
+
+## Step 1: Open the dead code findings
+
+Open **Code Insights** in the sidebar. **Findings** is the default tab. Choose **Repository scans**, then type the repository or a folder into **Search findings by title or file path**.
+
+A dead code card has a type badge such as "1 symbol" and the description "No recorded callers were found in the completed usage checks." It also shows the repository and the file.
+
+If a banner reads **Some checks incomplete**, or a check reads **Partly checked**, some files or languages weren't checked. Findings from what was checked are still shown, but the list may be short.
+
+## Step 2: Copy the fix prompt for the findings you picked
+
+Use **Select** on each card you want, or **Select all on this page**, then **Copy selected**. A message confirms the copy, such as "Fix prompt for 2 findings copied. Paste it into your coding agent; no code was changed."
+
+The prompt carries everything the agent needs for each finding:
+
+- the repository and the commit Graphify analyzed
+- **What Graphify verified**, such as "has 0 incoming references"
+- **Where**: the file, lines and symbol
+- **What Graphify did not check**, such as dynamic use or callers outside the repository
+- **Leave the code as it is if**: the reasons to keep it, such as a use found by a search, an export or generated code
+- numbered **Steps**, ending with running the existing tests
+- **Rules**, including "Don't commit, push or open a pull request."
+- a **Report** whose first line is `DECISION:`
+
+Start with three to five findings. A short batch is easier to review than fifty deletions at once.
+
+## Step 3: Let the agent check each finding
+
+Paste the prompt into your agent. If it's connected to the hosted MCP server, add the extra check from the short version.
+
+For `_auto_follow_symlinks`, the graph check comes back empty:
+
+```json
+{
+  "symbol": "_auto_follow_symlinks()",
+  "strict_calls": false,
+  "callers": [],
+  "n": 0,
+  "coverage": "no callers edges for this symbol in the indexed graph. Calls the extractor could not resolve statically -- dynamic dispatch, a receiver typed at runtime, an import shape it does not model -- leave no edge, so this is NOT proof the code has none. Confirm with a text search before acting on an empty result."
+}
+```
+
+The output above is shortened. Read the `coverage` note: an empty list means no call was indexed, not that the code has none. On your machine, the Graphify CLI runs the text search for you after the graph check:
+
+```bash
+graphify callers graphify/detect.py:_auto_follow_symlinks
+```
+
+```text
+rg agrees
+```
+
+Both checks say nothing in the repository calls it. Now the agent reads the code, and the docstring changes the answer:
+
+```python graphify/detect.py
+def _auto_follow_symlinks(root: Path) -> bool:
+    """Return whether ``root`` has any direct symlinked child.
+
+    Kept for callers that import the private helper, but detection no longer
+    enables symlink following automatically. Following symlinks is now an
+    explicit opt-in, and out-of-root symlink targets are never indexed.
+    """
+```
+
+The function is kept on purpose for code outside the repository. That matches **Leave the code as it is if** in the prompt, so the right decision is to leave it. `_augment_js_reexport_edges` is the same case: its docstring calls it a "Compatibility wrapper for the JS/TS symbol-resolution post-pass." If you want it gone, deprecate it first and remove it in a later release.
+
+The other four had no callers in the graph, no other match in a text search, and no note saying they're kept for outside use. Those are the ones to delete.
+
+## Step 4: Read the reports and review the diff
+
+Each finding ends with a report whose first line is `DECISION:`, then the reason, the files changed, the commands run and what the agent couldn't check. Read the decision before the diff. A report that says it couldn't run the tests isn't finished.
+
+Review the diff as you would a teammate's. The agent was told not to commit, push or open a pull request, so nothing has left your machine yet. Commit it yourself when you're happy.
+
+## Step 5: Record what the team decided
+
+Back on each card, set the team decision so everyone sees the same state:
+
+- **Fix proposed** for the four you removed, until the change merges.
+- **Dismissed** for the two kept on purpose.
+
+The app confirms with **Team decision saved. Verification is unchanged.** To hide a finding just for yourself, choose **Intentional behavior** or **Finding appears incorrect**. Set **Show** to **Hidden by me** to see what you hid.
+
+## When it goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| No dead code findings | The repository may not use Python, JavaScript or TypeScript, or Graphify hasn't seen two builds 14 days apart yet. |
+| A finding for code you know is used | It may be loaded by name, registered by a framework, called from another service or used through a plugin. Leave it, and mark it **Finding appears incorrect** or **Intentional behavior**. |
+| The tests fail after a deletion | Something did use it. Restore the function and record what used it in the report. |
+| The agent deleted code without a `DECISION:` report | It skipped the prompt's steps. Discard the change and paste the prompt again in a new session. |
+
+## Production patterns
+
+- Remove dead code in its own pull request, separate from feature work, so a revert is one click.
+- Treat anything public, exported or documented as a compatibility shim as a deprecation, not a deletion.
+- Run this after each release, when the findings list is short and the code is fresh in people's heads.
+
+## What you built
+
+You took Graphify's dead code findings, had your agent check each one against the graph, a text search and the code itself, and removed only what nothing needed. Two of six candidates on the Graphify repository were kept on purpose, which is exactly why each finding gets checked before anything is deleted.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How does Graphify find dead code?" icon="search">
+    It flags private symbols with no references found in at least two indexed builds, 14 days or more apart. The check reads Python, JavaScript and TypeScript.
+  </Accordion>
+  <Accordion title="Is it safe to let an AI agent delete code?" icon="shield-check">
+    Only with checks in place. The fix prompt lists when to leave code as it is and tells the agent not to commit, push or open a pull request. Review the diff and run the tests before you commit.
+  </Accordion>
+  <Accordion title="Why keep a function that nothing calls?" icon="archive">
+    Code outside the repository may still import it, such as a plugin, another service or a user's script. Deprecate it first, then remove it later.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Merge duplicate code" icon="git-merge" href="/cookbooks/merge-duplicate-code">
+    Turn copies of the same function into one.
+  </Card>
+  <Card title="Read your graph" icon="eraser" href="/cookbooks/read-your-graph">
+    Read code areas, hubs and change impact before a cleanup.
+  </Card>
+  <Card title="Findings" icon="list" href="/platform/insights/findings">
+    Every finding type, filter and team decision.
+  </Card>
+  <TryCloudCard />
+</CardGroup>
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>

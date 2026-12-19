@@ -209,6 +209,8 @@
               "cookbooks/plan-a-refactor",
               "cookbooks/trace-a-feature",
               "cookbooks/read-your-graph",
+              "cookbooks/remove-dead-code",
+              "cookbooks/merge-duplicate-code",
               "cookbooks/govern-codebase-non-engineer",
               "cookbooks/keep-docs-in-sync"
             ]

@@ -33,7 +33,6 @@ A two-person team ships most changes through Claude Code. Graphify reviews every
 
 - A short instruction block that tells the agent how to run the loop.
 - A loop the agent runs on a pull request: wait for the review, read the findings, check each one with Graphify's MCP tools, fix, push, and ask for a fresh review.
-- A habit of teaching Graphify which findings were wrong, so later reviews get quieter.
 
 ## Before you start
 
@@ -96,16 +95,6 @@ A push doesn't start a new review. When the fixes are in, comment on the pull re
 
 Graphify analyzes the full pull request, from where it branched to its latest commit. The new review doesn't list which earlier findings were fixed, so the agent's list from step 5 is your record of what changed and what was skipped.
 
-## Teach Graphify what was wrong
-
-When the agent decides a finding doesn't apply, and you agree, reply on the pull request with the finding's exact name:
-
-```text
-@graphify wrong <finding>
-```
-
-Use `@graphify good <finding>` for findings that were right, and `@graphify suppress <rule>` to mute a rule. The [Learn](/platform/learning) view shows what Graphify has learned. Learning changes which advisory findings show up. It never changes formal verification results.
-
 ## Verify it worked
 
 - The pull request has a **Graphify** check run on the latest commit, from after your `@graphify review` comment.
@@ -128,7 +117,7 @@ Use `@graphify good <finding>` for findings that were right, and `@graphify supp
     It checks the code with `graphify_callers`, `graphify_impact` and `graphify_tests_for` before it changes anything.
   </Accordion>
   <Accordion title="What if a finding is wrong?" icon="thumbs-down">
-    Reply on the pull request with the finding's name so Graphify learns. Learning never changes formal verification results.
+    The agent skips it and records why in its summary, so you can check the reasoning.
   </Accordion>
   <Accordion title="Who can start a review with a comment?" icon="user-check">
     Only an owner, member or collaborator on the repository.
@@ -143,8 +132,8 @@ Use `@graphify good <finding>` for findings that were right, and `@graphify supp
   <Card title="Pull request reviews" icon="git-pull-request" href="/platform/reviews">
     When reviews run and how to read them.
   </Card>
-  <Card title="Learning" icon="graduation-cap" href="/platform/learning">
-    Tune which findings Graphify raises.
+  <Card title="Read a review and a verdict" icon="file-check" href="/platform/reviews/read-a-result">
+    What each finding and verdict means.
   </Card>
 </Columns>
 

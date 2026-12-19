@@ -10,7 +10,9 @@ icon: "layout-dashboard"
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Indexing**, **Repositories**, **Memory**, **Learn**, and **Connectors**.
+Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Indexing**, **Repositories**, **Memory**, and **Connectors**.
+
+Every page shares one top bar. On the right it has **Help**, **Docs**, the **What's new** bell, and **Explore**. **Help** opens **Email support** and **Join our Discord**. **Docs** opens these docs in a new tab. **What's new** opens a list of recent launches, and a launch you haven't seen yet can also appear as a **What's new** card at the bottom of the sidebar. The card has **Open docs** and a close button. **Explore** opens **Explore Graphify**, a panel of things to try in your workspace.
 
 The screens on this page are the public [graphify](https://github.com/Graphify-Labs/graphify) repository. **Search** is in the sidebar. The field along the bottom is **Deep research your codebase**.
 
@@ -54,9 +56,9 @@ See [how Graphify works](/concepts/architecture) for graph structure and [edges 
 
 ## Pull request reviews
 
-**Reviews** lists pull requests for the workspace. **Search pull requests** filters the list. **All**, **Needs attention**, and **In progress** are the other filters, and **All repositories** narrows to one repository. The list is the **Latest review per PR**. A row shows a state such as **Review suggested**, **Action needed**, or **No blocking findings**, then **Reviewed** and the finding count. **Review** opens that run. Bug counts here count confirmed bugs only.
+**Reviews** lists one row per pull request in the workspace. The status switch has **All**, **Open**, **Merged**, and **Closed**, each with a count. Beside it are the **Repository** filter (**All repositories** by default), the **Review filter** (**All reviews**, **Needs attention**, or **In progress**), the **Order** menu (**Newest** or **Most serious**), and **Search…**. The columns are **Pull request**, **Review Status**, **Merge confidence**, **Author**, and **Updated**. Under **All**, the **Pull request** cell also names where the pull request stands, such as open, merged, or closed. Select a row to open its review. Bug counts here count confirmed bugs only.
 
-A review with an unhandled bug stays under **Needs attention**. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back. A failed or unfinished review of an open pull request stays under **Needs attention**. In the **All** view, the row chip reads **N bugs to review** (or **1 bug to review**) while findings still need a look, **N bugs handled** when the team has handled every finding on an open pull request, and **N bugs found** after the pull request is merged or closed. See [Merge confidence score](/platform/reviews#merge-confidence-score).
+A review with an unhandled bug stays under **Needs attention**. The review leaves **Needs attention**, and the **Needs attention** card on **Overview**, once the pull request is merged or closed, or once every finding is marked **Acknowledged**, **Fix proposed**, or **Dismissed**. Marking a finding **Open** again brings the review back. A failed or unfinished review of an open pull request stays under **Needs attention**. In **Review Status**, a finished review with no bugs shows a green **No bugs** chip. A review with bugs shows **N bugs** (or **1 bug**) in a chip colored by the worst open bug's severity, or **N bugs handled** with a check when the team has handled every bug. Hover the bug chip to see the split by severity, such as 1 high and 7 medium. A review that is still running, queued, failed, cancelled, or skipped shows that state instead. See [Merge confidence score](/platform/reviews#merge-confidence-score).
 
 <img src="/images/console/reviews.webp" alt="Reviews list with pull requests, review state, and finding counts" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
@@ -93,12 +95,6 @@ For the meaning and limits of verification verdicts, see [formal verification](/
 **Memory** is where the workspace keeps notes for one repository. **Simple** and **Advanced** switch the layout. **Add memory** saves a note. **Ask** and **Search** are the two ways in. Your agent keeps its own memory. Graphify adds shared knowledge, with no automatic syncing. See [Memory](/platform/memory).
 
 <img src="/images/console/memory.webp" alt="Memory for one repository, with Add memory, Ask, and Search" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
-
-## Learn
-
-The sidebar label and the page title are **Learn**. The section under the title is **Learning**: manage feedback on code reviews, then **Open reviews**. The counts are **Muted findings**, **Muted patterns**, and **Feedback last 30d**. **Learned dismissals** and **Suppressions** are read-only. See [Learning](/platform/learning) for the feedback commands.
-
-<img src="/images/console/learn.webp" alt="Learn page with muted findings, learned dismissals, and suppressions" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
 ## Connectors
 

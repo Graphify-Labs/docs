@@ -9,7 +9,6 @@ icon: "git-merge"
 ---
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
-import { PromptBlock } from '/snippets/hero-install.jsx';
 
 Two copies of the same function are two places to fix every bug. Sooner or later someone fixes one and not the other, and the copies drift apart. Merging them sounds like a five minute job, but the copies often have different callers, different tests and different mocks, and a careless merge breaks the code that patches one of them by name. This recipe finds the copies with Graphify, checks everything that touches each one, and has your agent merge them so every caller and test still works.
 
@@ -21,6 +20,10 @@ Two copies of the same function are two places to fix every bug. Sooner or later
 
 1. In **Code Insights**, open **Findings**, open a **Duplicate code** card and select **Copy fix prompt**.
 2. Paste it into your agent. If it's connected to the hosted MCP server, add this:
+
+```text Prompt
+Before you merge these copies, call graphify_callers and graphify_tests_for on each copy, passing the file path as path::symbol. Then search the tests for each copy's module path as text, because tests that patch a function by name don't show up as calls. Keep one copy, import it where the others were so every existing name still works, update the callers, and run the tests. Don't commit.
+```
 
 3. Read the `DECISION:` line, review the diff, and commit it yourself.
 

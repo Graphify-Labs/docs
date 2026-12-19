@@ -9,7 +9,6 @@ icon: "trash-2"
 ---
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
-import { PromptBlock } from '/snippets/hero-install.jsx';
 
 Every codebase collects functions nobody calls anymore. They still show up in search, still get read by your coding agent, and still have to be kept working when something around them changes. Deleting them is easy. Knowing which ones are safe to delete is the hard part, because "no callers in the repository" isn't the same as "nothing uses it". This recipe takes Graphify's dead code findings, has your agent check each one, and deletes only what it can show nothing needs.
 
@@ -21,6 +20,10 @@ Every codebase collects functions nobody calls anymore. They still show up in se
 
 1. In **Code Insights**, open **Findings**, tick the **Dead code** cards and select **Copy selected**.
 2. Paste the prompt into your agent. If it's connected to the hosted MCP server, add this:
+
+```text Prompt
+Before you delete anything, call graphify_callers on each symbol with strict_calls set to false, and search the repository for its name as text. Read the code and its docstring. If either search finds a use, or the code says it's kept for callers outside this repository, leave it and say why. Otherwise delete it and run the tests. Don't commit.
+```
 
 3. Read the `DECISION:` line for each finding, review the diff, and commit it yourself.
 

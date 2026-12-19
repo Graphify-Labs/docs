@@ -9,7 +9,6 @@ icon: "route"
 ---
 
 import TryCloudCard from '/snippets/try-cloud-card.mdx';
-import { PromptBlock } from '/snippets/hero-install.jsx';
 
 "How does this feature actually work?" is the question behind most onboarding, most bug hunts and most refactors. Reading files top to bottom answers it slowly, and search only finds names, not the order things run in. This recipe follows one feature from the place it starts to the function that does the real work, with the file and line of every call on the way, then turns the result into a diagram you can share.
 
@@ -20,6 +19,10 @@ import { PromptBlock } from '/snippets/hero-install.jsx';
 ## The short version
 
 Already connected to hosted Graphify? Paste this into your agent and replace the feature:
+
+```text Prompt
+Use Graphify to trace how the graphify query command works. Find its entry point, then call graphify_trace from the entry point to the function that does the core work. List each hop with its file and line, then call graphify_tests_for on the main function and tell me which tests cover this path.
+```
 
 On your machine, three commands do the same job:
 
@@ -52,6 +55,10 @@ flowchart LR
 Connect your agent to the hosted MCP server first. See [Connect cloud coding agents to hosted MCP](/cookbooks/cloud-coding-agents). Then paste the prompt from the short version.
 
 If you don't know where the feature starts, ask for that first:
+
+```text Prompt
+Call graphify_rank_files with: How does the graphify query command find and print the answer? Show me the top five files and the functions in each that matter.
+```
 
 On the Graphify repository, `graphify_rank_files` ranked `graphify/serve.py` near the top, with `_tool_query_graph`, `_query_graph_text`, `_score_query` and `_render_query` as the functions that matter. A skill reference file ranked above it, which is common for a question phrased in plain words. Pick the code file, not the doc.
 

@@ -130,6 +130,18 @@ The JSON result includes `total_cost_usd`, `usage` and a cost breakdown per mode
 
 Put the numbers in one table. Add input, output, cache read and cache write tokens together for the total.
 
+Here is a published run to compare against. It comes from [pull request #891](https://github.com/Graphify-Labs/graphify/pull/891) on the Graphify repository, measured on a 1,500 file Go monorepo with the question "where is the Studio type defined":
+
+| Setup | Tool calls | Agent tokens |
+| --- | --- | --- |
+| No Graphify | 4 | 30k |
+| Graphify before the fix in #891 | 5 | 34k |
+| Graphify after the fix | 1 | 30k |
+
+On this single lookup, the graph matched the agent alone on tokens and needed one tool call instead of four. The setup before the fix cost more than no graph at all, because it told the agent to read the whole graph report first. That's why you measure on your own repository with the current version. Graphify's other published result is about accuracy: on ERPNext, a production repository of about a million lines, one Graphify tool raised an agent's key fact coverage from 70.8% to 82.0% on six graded questions, at about 140K tokens per query. See [BENCHMARKS.md](https://github.com/Graphify-Labs/graphify/blob/v8/BENCHMARKS.md).
+
+Now fill in your own:
+
 | Task | Tokens without graph | Tokens with graph | Change | Same answer? |
 | --- | --- | --- | --- | --- |
 | Callers and tests of `_rebuild_code` | | | | |

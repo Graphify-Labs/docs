@@ -9,6 +9,17 @@ rss: true
 icon: "cloud"
 ---
 
+<Update label="2026-12-21" description="Smaller MCP payloads and node IDs in follow-up hints">
+
+**Improved:**
+- **MCP:** Tool responses now return compact JSON by default so coding agents use fewer context tokens on every call.
+- **MCP:** Follow-up hints on symbol results now include each match's node ID, and symbol tools accept `id` as an alias for `symbol` so agents can disambiguate duplicate names without extra retries.
+
+**Fixed:**
+- **MCP:** Tool result envelopes now report the public `graphify_*` tool name instead of internal runtime names.
+
+</Update>
+
 <Update label="2026-12-11" description="Reviews show confirmed findings only">
 
 **Improved:**

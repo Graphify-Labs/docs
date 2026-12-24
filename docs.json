@@ -1506,6 +1506,74 @@
     {
       "source": "/open-source/keep-up-to-date",
       "destination": "/open-source/features/keep-the-graph-fresh"
+    },
+    {
+      "source": "/open-source/cookbooks/gitlab-ci",
+      "destination": "/cookbooks/pr-impact-comment-ci"
+    },
+    {
+      "source": "/concepts/how-the-graph-is-built",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/guides/obsidian",
+      "destination": "/open-source/features/exports"
+    },
+    {
+      "source": "/platforms/opencode",
+      "destination": "/cookbooks/opencode"
+    },
+    {
+      "source": "/cookbooks/agent-rules",
+      "destination": "/cookbooks/make-agents-use-the-graph"
+    },
+    {
+      "source": "/cookbooks/mcp-server-for-your-codebase",
+      "destination": "/platform/graphify-mcp"
+    },
+    {
+      "source": "/open-source/features/builds",
+      "destination": "/open-source/features/incremental-updates"
+    },
+    {
+      "source": "/platform/tools",
+      "destination": "/platform/graphify-mcp"
+    },
+    {
+      "source": "/open-source/cli/update",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/platform/troubleshooting",
+      "destination": "/platform/support/faqs"
+    },
+    {
+      "source": "/agents/rules-that-make-the-agent-query-before-it-greps",
+      "destination": "/cookbooks/make-agents-use-the-graph"
+    },
+    {
+      "source": "/guide",
+      "destination": "/platform/quickstart"
+    },
+    {
+      "source": "/guides/supported-inputs",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/concepts/benchmarks",
+      "destination": "/open-source/features/token-benchmark"
+    },
+    {
+      "source": "/open-source/features/documents",
+      "destination": "/open-source/features/documents-and-media"
+    },
+    {
+      "source": "/concepts/dependency-resolution",
+      "destination": "/open-source/features/deduplication"
+    },
+    {
+      "source": "/reference/graph-files",
+      "destination": "/open-source/features/exports"
     }
   ]
 }

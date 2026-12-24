@@ -20,6 +20,19 @@ icon: "cloud"
 
 </Update>
 
+<Update label="2026-12-21" description="Smaller MCP payloads, repository filtering and clearer MCP errors">
+
+**Improved:**
+- **MCP:** Tool responses now return compact JSON by default so coding agents use fewer context tokens on every call.
+- **MCP:** `list_repositories` now returns compact rows by default and supports filtering by name with `query` and paging through large workspaces. Pass `full=true` when an agent needs full repository metadata.
+- **MCP:** Follow-up hints on symbol results now include each match's node ID, and symbol tools accept `id` as an alias for `symbol` so agents can disambiguate duplicate names without extra retries.
+- **MCP:** Unknown or missing `repository_id` errors now suggest the closest matching repository, list queryable repositories and explain how to enable a missing repository under **Repositories** or set `?repo=<owner/name>` on the MCP URL.
+
+**Fixed:**
+- **MCP:** Tool result envelopes now report the public `graphify_*` tool name instead of internal runtime names.
+
+</Update>
+
 <Update label="2026-12-11" description="Reviews show confirmed findings only">
 
 **Improved:**

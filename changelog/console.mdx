@@ -16,6 +16,52 @@ icon: "layout-dashboard"
 
 </Update>
 
+<Update label="2026-12-21" description="Clearer onboarding for GitHub accounts with no repositories">
+
+**Improved:**
+- **Onboarding:** If you connect a GitHub account that doesn't have any repositories yet, setup now says so and offers **Create a repository on GitHub**, **Install on another account** and **Check again**, instead of asking you to update repository access. Checking again is also faster in this case, so it's less likely to time out.
+
+</Update>
+
+<Update label="2026-12-20" description="Activity-sorted Reviews picker, 30-day usage chart, your own workspace and Copy fix prompt on Overview">
+
+**New:**
+- **Workspaces:** If you joined a workspace by invite and don't own one yet, the workspace menu in the sidebar now opens with **Create workspace** at the bottom. Name your workspace in **Create your own workspace** and it opens right away.
+
+**Improved:**
+- **Reviews:** The **Repository** picker now groups repositories into **Recently active**, **Other repositories** and **Reviews off**, with recent review or index timestamps, and hides non-PR sources.
+- **Connectors:** Switching **Usage** to **Last 30 days** now plots the full 30-day **Calls per day** chart instead of limiting daily bars to 7 days, marking earlier days without daily data so they are not mistaken for zero calls.
+- **Overview:** Each finding in **Needs attention** now has its own **Copy fix prompt** button, so you can hand it to your coding agent without opening the finding first.
+
+</Update>
+
+<Update label="2026-12-18" description="Review score reasons, calmer page headers and opt-in public profiles">
+
+**Improved:**
+- **Reviews:** Pull request review cards now explain their score under **Why X/5**, listing the bugs behind the rating. Findings show as one-line rows sorted by severity, and bugs from the same function group under **One cause, N findings** with a **Copy fix prompt for all N** button.
+- **Navigation:** The repository picker now sits beside the page title on **Overview**, **Wiki**, **Graphs**, **Memory**, and **Code Insights**. **Contributors** moves from the sidebar into a tab under **Code Insights**.
+- **Wiki:** The header now shows **Ask**, **Share**, and a **More wiki options** menu holding **Start here**, **Reading mode**, and **Steer this wiki**.
+
+**Fixed:**
+- **Profile:** Opening your own **Profile** page no longer publishes it automatically. Profiles stay private until you select **Publish profile**, and published profiles show a **Make private** button.
+
+</Update>
+
+<Update label="2026-12-18" description="Redesigned Reviews list and one top bar across the app">
+
+**Improved:**
+- **Reviews:** **Reviews** now shows pull requests in one list with **All**, **Open**, **Merged**, and **Closed** tabs. Each row shows one bug chip colored by the worst severity (hover it for the breakdown), plus **Merge confidence**, **Author**, and **Updated** columns. Filter by **Needs attention** or **In progress**, sort by **Most serious**, and see more rows per page on taller screens.
+- **Navigation:** Every page now shares one top bar with **Help**, **Docs**, **What's new**, and **Explore** in the same place. Open **What's new** to see recent product launches. The old **Explore Graphify** banner on **Overview** is gone.
+
+</Update>
+
+<Update label="2026-12-17" description="Install buttons for more agents">
+
+**Improved:**
+- **Connectors:** More agents now install Graphify from their own plugin store. On **Connectors** > **Agents (MCP)**, the **Grok Build (Formerly Cursor)**, **VS Code**, **Antigravity**, **JetBrains AI Assistant** and **Perplexity** cards show **Install**, which opens Graphify's official plugin or listing in a new tab. Select an agent's name to see its setup steps. See [Connectors](/platform/connectors).
+
+</Update>
+
 <Update label="2026-12-15" description="More reviews on busy pull requests">
 
 **New:**

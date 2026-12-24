@@ -9,6 +9,17 @@ rss: true
 icon: "cloud"
 ---
 
+<Update label="2026-12-22" description="MCP monthly tool call counts, direct review links and file path lookups">
+
+**New:**
+- **MCP:** `graphify_help(topic="plan")` now reports your workspace's MCP tool call count for the current UTC calendar month, broken down by tool.
+
+**Improved:**
+- **MCP:** `review_status` now returns a `review_url` for each pull request review so coding agents can link directly to the review page in Graphify. See [What review_status returns](/platform/graphify-mcp#what-review_status-returns).
+- **MCP:** `graphify_node` now accepts a file path, `path::symbol` or a `search` result ID directly, and follow-up hints pass exact node IDs inside suggested tool calls instead of trailing comments.
+
+</Update>
+
 <Update label="2026-12-21" description="Smaller MCP payloads, repository filtering and clearer MCP errors">
 
 **Improved:**

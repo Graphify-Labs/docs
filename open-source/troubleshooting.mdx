@@ -2,7 +2,7 @@
 title: "Troubleshoot Graphify CLI"
 sidebarTitle: "Troubleshooting"
 description: "Fix common Graphify problems: install errors, an empty or stale graph, and MCP server connection issues in Claude Code, Grok Build, and other clients."
-keywords: ["graphify install error", "command not found", "uv is not recognized", "uv command not found", "microsoft visual c++ 14.0 is required", "unrecognized command /graphify", "empty graph", "mcp connection issues", "first build cost", "what does the first graphify cli build cost", "cost.json", "uninstall graphify", "symlink", "symlinks", "symbolic link", "files missing from the graph"]
+keywords: ["graphify install error", "command not found", "uv is not recognized", "uv command not found", "microsoft visual c++ 14.0 is required", "unrecognized command /graphify", "empty graph", "mcp connection issues", "first build cost", "what does the first graphify cli build cost", "cost.json", "uninstall graphify", "symlink", "symlinks", "symbolic link", "files missing from the graph", "limitations", "graph size limit", "GRAPHIFY_MAX_GRAPH_BYTES"]
 surface: "both"
 hideFooterPagination: true
 icon: "life-buoy"
@@ -136,6 +136,9 @@ Not if you've run `graphify hook install`. A pull that merges fires the `post-me
 </Accordion>
 <Accordion title="What does the first Graphify CLI build cost?">
 Code is extracted from the AST, with no LLM. Docs, PDFs and images go to the LLM. Video and audio are transcribed locally, then treated as text. Graphify CLI does not ask you to confirm a build, and it does not show an estimate first. After the build finishes, the cost is printed and saved to `graphify-out/cost.json`. To skip the LLM, run `graphify extract . --code-only`, set `GRAPHIFY_BACKEND=none`, or use `graphify update`, which is always AST only. See [What does the first build cost?](/open-source/installation#what-does-the-first-build-cost) and [Honest token savings](/open-source/features/honest-token-savings).
+</Accordion>
+<Accordion title="graph.json is too large to load">
+Graphify CLI loads `graph.json` with a default cap of 512 MiB. Exclude generated or vendor directories with `.graphifyignore`, then rebuild. If the graph is still too large, raise the cap with `GRAPHIFY_MAX_GRAPH_BYTES`, for example `GRAPHIFY_MAX_GRAPH_BYTES=2GB`. See [Ignore files and set size limits](/open-source/configuration/ignoring-files).
 </Accordion>
 </AccordionGroup>
 

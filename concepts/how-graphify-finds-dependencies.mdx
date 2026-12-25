@@ -2,7 +2,7 @@
 title: "How code dependencies are found, not guessed"
 sidebarTitle: "How dependencies are found"
 description: "How Graphify builds a code dependency graph: tree-sitter parsing, symbol resolution, cross-repo linking and provenance tags, and where a model is used."
-keywords: ["code dependency graph", "how graphify works", "tree-sitter", "static analysis", "cross-repo dependencies", "ontology", "code ontology", "codebase ontology", "tree-sitter grammar", "tree-sitter grammars", "python grammar"]
+keywords: ["code dependency graph", "how graphify works", "tree-sitter", "static analysis", "cross-repo dependencies", "ontology", "code ontology", "codebase ontology", "tree-sitter grammar", "tree-sitter grammars", "python grammar", "limitations", "static analysis limits", "dynamic calls"]
 surface: "both"
 hideFooterPagination: true
 icon: "workflow"
@@ -96,7 +96,7 @@ A graph built from source is a map of what the code says, not of what runs. Expe
 - **Framework wiring.** Routes, decorators and handlers that a framework calls at runtime may show no caller.
 - **Optional language extras.** Files in SQL, Terraform, R, Erlang, Solidity, OCaml, Common Lisp, VB.NET, DreamMaker and Robot Framework are parsed only when their extra is installed. Run `pip install "graphifyy[all]"` to cover them.
 
-This is why the Console says "Dynamic and external callers may not be represented" when a check finds no dependents, and why dead code findings ask you to check before you remove anything.
+This is why Graphify says "Dynamic and external callers may not be represented" when a check finds no dependents, and why dead code findings ask you to check before you remove anything.
 
 ## Next steps
 

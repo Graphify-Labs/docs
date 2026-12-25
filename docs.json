@@ -1574,6 +1574,46 @@
     {
       "source": "/reference/graph-files",
       "destination": "/open-source/features/exports"
+    },
+    {
+      "source": "/cli/overview",
+      "destination": "/open-source/overview"
+    },
+    {
+      "source": "/open-source/concepts/keeping-the-graph-fresh",
+      "destination": "/open-source/features/keep-the-graph-fresh"
+    },
+    {
+      "source": "/open-source/reference/commands",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/open-source/languages",
+      "destination": "/open-source/features/languages"
+    },
+    {
+      "source": "/open-source/honest-token-savings",
+      "destination": "/open-source/features/honest-token-savings"
+    },
+    {
+      "source": "/open-source/mcp/tools",
+      "destination": "/open-source/features/mcp-tools"
+    },
+    {
+      "source": "/open-source/integrations/hermes",
+      "destination": "/open-source/agents/hermes"
+    },
+    {
+      "source": "/open-source/agent-skill",
+      "destination": "/open-source/agents/overview"
+    },
+    {
+      "source": "/open-source/features/overview",
+      "destination": "/open-source/overview"
+    },
+    {
+      "source": "/open-source/build-a-graph",
+      "destination": "/open-source/quickstart"
     }
   ]
 }

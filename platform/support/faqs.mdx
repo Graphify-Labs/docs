@@ -2,7 +2,7 @@
 title: "FAQs"
 sidebarTitle: "FAQs"
 description: "Answers to common Graphify questions: getting started, indexing, failed builds, plan limits, reviews, assistants, data, and where to get help."
-keywords: ["graphify faq", "does graphify support kotlin", "kotlin", ".kt", ".kts", "failed builds", "plan limits", "getting started", "delete account", "close account", "delete my data", "is graphify safe", "graphify safe", "graphify security", "graphipy", "graphity", "grapify", "change email", "change account email", "update email", "account email", "azure devops", "azure repos", "ado", "devops", "does graphify support azure devops", "azure devops repository", "bitbucket", "disconnect repository", "remove repository", "uninstall graphify github app", "github marketplace"]
+keywords: ["graphify faq", "does graphify support kotlin", "kotlin", ".kt", ".kts", "failed builds", "plan limits", "getting started", "delete account", "close account", "delete my data", "is graphify safe", "graphify safe", "graphify security", "graphipy", "graphity", "grapify", "change email", "change account email", "update email", "account email", "azure devops", "azure repos", "ado", "devops", "does graphify support azure devops", "azure devops repository", "bitbucket", "disconnect repository", "remove repository", "uninstall graphify github app", "github marketplace", "limitations", "known limits", "constraints", "what graphify does not support"]
 surface: "cloud"
 hideFooterPagination: true
 icon: "circle-question-mark"
@@ -95,6 +95,20 @@ No. Workspace allowances are shared across the workspace and do not multiply by 
 </Accordion>
 <Accordion title="Is Code Insights available on the Free plan?">
 Yes. Code Insights is available on every plan, including Free. See [Code Insights](/platform/insights) and [Plans and pricing](/platform/support/pricing).
+</Accordion>
+<Accordion title="What are Graphify's known limits?">
+These are the constraints people hit most often, with the fix for each.
+
+- **Git hosts.** Self-serve **Repositories** connects GitHub and GitLab. Bitbucket is not supported, and Azure DevOps requires Enterprise. For an unsupported host or a local-only repo, clone locally and run open-source Graphify with `graphify extract . --code-only`.
+- **Branch indexing.** Hosted Graphify indexes the default branch. See the branch indexing FAQ above for plan options. A push to any other branch does not update the graph. Merge to the indexed branch to update it, or use pull request reviews.
+- **Request, MCP, and memory limits.** Per-workspace API, MCP request and payload, build concurrency, and memory caps apply. Retry `429 rate_limited` with exponential backoff, and keep memory focused on durable decisions. See [Rate limits](/platform/support/rate-limits) and [Graphify MCP](/platform/graphify-mcp#limits).
+- **Plan allowances and inactive Free workspaces.** Plan allowances apply per workspace. Inactive Free workspaces pause automatically. Click **Resume** on **Repositories** to unpause. The Free plan needs no card. See [Plans and pricing](/platform/support/pricing) and [Plan allowances](/platform/support/allowances).
+- **Languages and grammars.** Hosted Graphify lists 68 grammars, and the open-source Graphify CLI supports about 40 languages. Unrecognized file extensions are skipped. See [Supported inputs](/open-source/features/languages).
+- **Static analysis and dynamic calls.** Reflection, string-based dispatch, dependency injection, framework route wiring, and Ruby metaprogramming may not show callers. Verify zero-caller findings against runtime entry points before deleting code. See [How Graphify finds dependencies](/concepts/how-graphify-finds-dependencies).
+- **Formal verification scope.** Graphify checks changed functions in supported languages against their previous version. It skips test-only pull requests and bounds functions and time per run. Unchecked functions return **Not checked**. Keep pull requests focused and turn distinguishing inputs into regression tests. See [Verification](/platform/verification).
+- **Repository groups and PR tools.** A repository group is queryable after its merge is promoted. Pull request review tools run on individual repositories. Combined groups have no pull requests.
+- **OAuth client requirement (Hosted MCP).** Hosted MCP OAuth supports public PKCE clients without a client secret. For stdio-only clients, use the `mcp-remote` bridge documented on [Graphify MCP](/platform/graphify-mcp).
+- **Local graph size cap (Graphify CLI).** Loading `graph.json` defaults to a 512 MiB cap. Exclude generated or vendor directories with `.graphifyignore`, or raise the limit with `GRAPHIFY_MAX_GRAPH_BYTES`. See [Troubleshooting](/open-source/troubleshooting).
 </Accordion>
 </AccordionGroup>
 

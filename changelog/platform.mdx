@@ -9,6 +9,14 @@ rss: true
 icon: "cloud"
 ---
 
+<Update label="2026-12-25" description="More forgiving MCP symbol search and leaner tool responses">
+
+**Improved:**
+- **MCP:** `graphify_find` now accepts `symbol` and `symbols` (including a list of up to 8 names) alongside `term`, and both `graphify_find` and `search` strip leading inline regex flags like `(?i)` instead of matching them literally.
+- **MCP:** Tool responses no longer include follow-up tool hints or coaching text, returning only the graph data so coding agents use less context.
+
+</Update>
+
 <Update label="2026-12-22" description="MCP monthly tool call counts, direct review links and file path lookups">
 
 **New:**

@@ -1,0 +1,132 @@
+---
+title: "Upload test coverage for dead code"
+sidebarTitle: "Coverage upload"
+description: "Send test coverage reports from CI or by hand so Code Insights can show which dead code never ran in tests."
+keywords: ["coverage upload", "runtime evidence", "dead code", "coveragepy", "cobertura", "lcov", "jacoco", "istanbul", "go coverprofile", "ci coverage"]
+surface: "cloud"
+icon: "upload"
+---
+
+When you upload test coverage for a repository, [Code Insights](/platform/insights) uses it on the next index build to confirm which unreachable or dead code also never ran in tests. Each build reads the repository's newest four uploads from the last 30 days.
+
+## Supported formats and limits
+
+`POST /v1/repos/{repositoryId}/coverage` accepts one coverage file as the raw request body.
+
+| Setting | Details |
+| --- | --- |
+| **Formats** (`format` query parameter) | Optional — Graphify detects the format automatically if omitted. Supported values: `coveragepy_json`, `cobertura_xml`, `lcov`, `jacoco_xml`, `istanbul_json`, `go_coverprofile`. |
+| **Size** | Up to 16 MiB as sent and 200 MiB once inflated. You can send gzip-compressed bodies; Graphify stores them as sent. |
+| **Query parameters** | Optional `format`, `filename`, and `commitSha` (the commit the tests ran on). |
+| **Rate limit and retention** | Up to 10 uploads per minute per workspace by default. Each repository keeps its newest 4 uploads. |
+| **Repository ID** | `repositoryId` is the repository's Graphify ID, not its GitHub name. Find it in the app URL, `GET /v1/repos`, or `GET /v1/builds`. |
+
+A successful upload returns `201` with the stored upload's metadata. The next index build picks it up automatically.
+
+- List stored uploads: `GET /v1/repos/{repositoryId}/runtime-evidence`
+- Remove an upload: `DELETE /v1/repos/{repositoryId}/runtime-evidence/{uploadId}`
+
+Report file paths can be relative to the repository root or absolute on the CI runner. Graphify matches them to repository files by the longest path suffix.
+
+## Authentication
+
+The upload endpoint accepts either a CI token or a member session. Neither credential can write to a repository outside its workspace; cross-workspace requests return `404`.
+
+| Method | Headers | Who can use it |
+| --- | --- | --- |
+| **CI token** (recommended for CI) | `Authorization: Bearer gfy_ci_...` | A Workspace API Token with the `coverage` scope. Scoped to the token's own workspace (`X-Graphify-Tenant-ID` is ignored). Missing scope returns `403`; unknown, revoked, or expired tokens return `401`. |
+| **Member session** (manual upload) | `Authorization: Bearer <session token>` and `X-Graphify-Tenant-ID: <workspace id>` | Any workspace member who can manage the repository. In workspaces with repository teams, only owners and admins can use `/coverage`; other members can use `POST /v1/repos/{repositoryId}/runtime-evidence`. |
+
+## Set up CI coverage uploads
+
+<Steps>
+  <Step title="Mint a coverage-only CI token">
+    A workspace owner or admin creates a Workspace API Token with only the `coverage` scope. The token is shown once:
+
+    ```bash
+    curl -fsS -X POST "https://api.graphify.com/v1/api-keys" \
+      -H "Authorization: Bearer $GRAPHIFY_SESSION_TOKEN" \
+      -H "X-Graphify-Tenant-ID: $GRAPHIFY_WORKSPACE_ID" \
+      -H "Content-Type: application/json" \
+      -d '{"name": "CI coverage upload", "scopes": ["coverage"]}'
+    ```
+
+    <Note>
+      Use a dedicated `coverage`-only token. Regenerating a Buildkite token rotates every token that carries the `test-impact` scope, which would also revoke a shared token.
+    </Note>
+  </Step>
+  <Step title="Store the token and repository ID in CI">
+    In your CI provider (for example, GitHub Actions), add:
+
+    - Secret: `GRAPHIFY_COVERAGE_TOKEN` (the `gfy_ci_...` token)
+    - Variable: `GRAPHIFY_REPOSITORY_ID` (the repository's Graphify ID)
+    - Optional variable: `GRAPHIFY_API_URL` (defaults to `https://api.graphify.com/v1`)
+  </Step>
+  <Step title="Upload after tests pass on your default branch">
+    Compress the coverage file and `POST` it to `/v1/repos/{repositoryId}/coverage`.
+
+    <Tabs>
+      <Tab title="Python (coverage.py)">
+        ```bash
+        coverage json -o coverage.json && gzip -9 -c coverage.json > coverage.json.gz
+        curl -fsS -X POST "${GRAPHIFY_API_URL:-https://api.graphify.com/v1}/repos/$GRAPHIFY_REPOSITORY_ID/coverage?format=coveragepy_json&filename=coverage.json&commitSha=$GITHUB_SHA" \
+          -H "Authorization: Bearer $GRAPHIFY_COVERAGE_TOKEN" \
+          -H "Content-Type: application/octet-stream" \
+          --data-binary @coverage.json.gz
+        ```
+      </Tab>
+      <Tab title="Python (pytest / Cobertura XML)">
+        ```bash
+        pytest --cov=. --cov-report=xml:coverage.xml && gzip -9 -c coverage.xml > coverage.xml.gz
+        curl -fsS -X POST "${GRAPHIFY_API_URL:-https://api.graphify.com/v1}/repos/$GRAPHIFY_REPOSITORY_ID/coverage?format=cobertura_xml&filename=coverage.xml&commitSha=$GITHUB_SHA" \
+          -H "Authorization: Bearer $GRAPHIFY_COVERAGE_TOKEN" \
+          -H "Content-Type: application/octet-stream" \
+          --data-binary @coverage.xml.gz
+        ```
+      </Tab>
+      <Tab title="JavaScript / TypeScript (LCOV or Istanbul)">
+        ```bash
+        gzip -9 -c coverage/lcov.info > lcov.info.gz
+        curl -fsS -X POST "${GRAPHIFY_API_URL:-https://api.graphify.com/v1}/repos/$GRAPHIFY_REPOSITORY_ID/coverage?format=lcov&filename=lcov.info&commitSha=$GITHUB_SHA" \
+          -H "Authorization: Bearer $GRAPHIFY_COVERAGE_TOKEN" \
+          -H "Content-Type: application/octet-stream" \
+          --data-binary @lcov.info.gz
+        ```
+
+        For Istanbul JSON (`coverage-final.json`), set `format=istanbul_json`.
+      </Tab>
+      <Tab title="Go (coverprofile)">
+        ```bash
+        go test ./... -coverprofile=cover.out && gzip -9 -c cover.out > cover.out.gz
+        curl -fsS -X POST "${GRAPHIFY_API_URL:-https://api.graphify.com/v1}/repos/$GRAPHIFY_REPOSITORY_ID/coverage?format=go_coverprofile&filename=cover.out&commitSha=$GITHUB_SHA" \
+          -H "Authorization: Bearer $GRAPHIFY_COVERAGE_TOKEN" \
+          -H "Content-Type: application/octet-stream" \
+          --data-binary @cover.out.gz
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Upload a report by hand
+
+To test coverage upload on a repository before wiring up CI, send the same request with your app session token and `X-Graphify-Tenant-ID`:
+
+```bash
+curl -fsS -X POST "https://api.graphify.com/v1/repos/$GRAPHIFY_REPOSITORY_ID/coverage?format=coveragepy_json&filename=coverage.json" \
+  -H "Authorization: Bearer $GRAPHIFY_SESSION_TOKEN" \
+  -H "X-Graphify-Tenant-ID: $GRAPHIFY_WORKSPACE_ID" \
+  -H "Content-Type: application/octet-stream" \
+  --data-binary @coverage.json.gz
+```
+
+## What's next
+
+<Columns cols={2}>
+  <Card title="Findings" icon="list" href="/platform/insights/findings">
+    Review dead code, duplicates, and pull request findings in Code Insights.
+  </Card>
+  <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
+    Inspect dead code and architecture metrics per repository after each index.
+  </Card>
+</Columns>

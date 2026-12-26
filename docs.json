@@ -97,7 +97,8 @@
                   "platform/insights/repository-health",
                   "platform/insights/trends",
                   "platform/insights/dependencies",
-                  "platform/insights/pr-checks"
+                  "platform/insights/pr-checks",
+                  "platform/insights/coverage-upload"
                 ]
               },
               "platform/wiki",

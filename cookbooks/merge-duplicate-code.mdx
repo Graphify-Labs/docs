@@ -1,0 +1,221 @@
+---
+title: "Merge duplicate functions with a coding agent"
+sidebarTitle: "Merge duplicate code"
+description: "Find copies of the same function with Graphify, check every caller, test and mock, then have your agent merge them into one without breaking imports."
+keywords: ["code duplication", "duplicate code", "merge duplicate functions", "refactor duplicate code", "copy paste code", "remove duplicate code"]
+surface: "cloud"
+hideFooterPagination: true
+icon: "git-merge"
+---
+
+import TryCloudCard from '/snippets/try-cloud-card.mdx';
+
+Two copies of the same function are two places to fix every bug. Sooner or later someone fixes one and not the other, and the copies drift apart. Merging them sounds like a five minute job, but the copies often have different callers, different tests and different mocks, and a careless merge breaks the code that patches one of them by name. This recipe finds the copies with Graphify, checks everything that touches each one, and has your agent merge them so every caller and test still works.
+
+<Info>
+**Works with:** Graphify (hosted), with Claude Code, Codex, Grok Build or any coding agent. The duplicate code check reads Python, JavaScript and TypeScript. The examples on this page come from the [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository at commit `05849b4`.
+</Info>
+
+## The short version
+
+1. In **Code Insights**, open **Findings**, open a **Duplicate code** card and select **Copy fix prompt**.
+2. Paste it into your agent. If it's connected to the hosted MCP server, add this:
+
+```text Prompt
+Before you merge these copies, call graphify_callers and graphify_tests_for on each copy, passing the file path as path::symbol. Then search the tests for each copy's module path as text, because tests that patch a function by name don't show up as calls. Keep one copy, import it where the others were so every existing name still works, update the callers, and run the tests. Don't commit.
+```
+
+3. Read the `DECISION:` line, review the diff, and commit it yourself.
+
+To stop agents writing new copies in the first place, see [Stop AI coding agents writing duplicate code](/cookbooks/reuse-existing-code).
+
+## The scenario
+
+A maintainer of the Graphify repository opens Code Insights and finds six duplicate code findings. One with real risk is `_git_head`, which reads the current Git commit. It exists twice:
+
+| Copy | Callers in the graph |
+| --- | --- |
+| `graphify/export.py:243-261` | `to_json()` in `graphify/export.py`, `_build_server()` in `graphify/serve.py` |
+| `graphify/watch.py:1169-1187` | `dispatch_command()` in `graphify/cli.py`, `_rebuild_code_inner()` in `graphify/watch.py` |
+
+The code is the same and only the docstrings differ, so it's 19 lines that can go. The maintainer wants one copy, with no change in behavior and no broken tests.
+
+## What you'll build
+
+```mermaid
+flowchart LR
+  A["export.py<br/>_git_head() kept"] --> B["to_json()"]
+  A --> C["serve.py<br/>_build_server()"]
+  W["watch.py<br/>imports _git_head"] --> A
+  W --> D["cli.py<br/>dispatch_command()"]
+  W --> E["watch.py<br/>_rebuild_code_inner()"]
+```
+
+- A side by side check that the copies really match.
+- A list of callers, tests and mocks for each copy.
+- One function, imported where the other copy was, with every caller and test unchanged.
+
+## Before you start
+
+- A repository indexed in [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=cookbooks-merge-duplicate-code).
+- A local checkout at the commit Graphify analyzed, with its tests runnable.
+- Optional: the open-source Graphify CLI for the local checks, `uv tool install graphifyy`, and a graph built with `graphify extract . --code-only`.
+
+## Step 1: Find the duplicates
+
+Open **Code Insights** in the sidebar. On **Findings**, choose **Repository scans** and look for cards marked **Duplicate code**. Each one shows a count such as "3 locations", a description of the match, and the files.
+
+Graphify matches function bodies, not names. On the Graphify repository, `_php_emit_base` and `_emit_java_parent` in `graphify/extractors/engine.py` were flagged as one duplicate, because their bodies match even though their names don't.
+
+Copies that already drifted apart are listed separately, under **Copies out of sync** in [Repository health](/platform/insights/repository-health). Those need a closer read, because one copy may have a bug fix the other is missing.
+
+## Step 2: Check that the copies really match
+
+Diff the two bodies before you trust the finding:
+
+```bash
+diff <(sed -n 243,261p graphify/export.py) <(sed -n 1169,1187p graphify/watch.py)
+```
+
+For `_git_head`, only the type hint and the docstring differ. Everything from `import subprocess as _sp` down is the same:
+
+```python graphify/export.py
+def _git_head(cwd: "str | Path | None" = None) -> str | None:
+    """Return git HEAD for the repo containing ``cwd``, or None outside a repo."""
+    import subprocess as _sp
+    try:
+        r = _sp.run(
+            ["git", "rev-parse", "HEAD"], stdin=_sp.DEVNULL,
+            capture_output=True, text=True, timeout=3,
+            cwd=str(cwd) if cwd is not None else None,
+        )
+        return r.stdout.strip() if r.returncode == 0 else None
+    except Exception:
+        return None
+```
+
+The docstring above is shortened. If the code differs in more than comments, stop and read both. One of them may be the fixed version.
+
+## Step 3: List the callers of each copy
+
+A name with two definitions is ambiguous, so name the file too. On your machine:
+
+```bash
+graphify callers graphify/watch.py:_git_head
+```
+
+```text
+graphify/cli.py:3723  dispatch_command()
+graphify/watch.py:3921  _rebuild_code_inner()
+rg found 4 call line(s) the graph has no edge for (graph-miss):
+  graphify/export.py:630  commit = built_at_commit if built_at_commit is not None else _git_head(Path(output_path).resolve().parent)
+  graphify/serve.py:3898  head = _git_head(Path(active_graph_path).parent)
+  tests/test_git_head_stdin.py:19  assert module._git_head(tmp_path) == "abc123"
+  tests/test_watch_manifest_location.py:168  ``_git_head()`` ran ``git rev-parse HEAD`` with no ``cwd=``, so it read the
+```
+
+The first two lines are the graph's answer. The `rg` cross-check searches by name, so with two copies it also lists the other copy's calls. Trust the graph rows for which copy is called, and use the `rg` lines as a list of places to read.
+
+With hosted Graphify, `graphify_callers` on `graphify/watch.py::_git_head` returns the same two callers, both resolved from type information with confidence 1.
+
+## Step 4: Find the tests and the mocks
+
+```bash
+graphify tests graphify/watch.py:_git_head
+```
+
+```text
+no tests found exercising _git_head()
+```
+
+That doesn't mean the copies are untested. Tests that patch a function by its module path don't call it, so the graph has no edge for them. Search the tests for the name:
+
+```bash
+rg -n "_git_head" tests
+```
+
+```text
+tests/test_language_override_lifecycle.py:200:    def slow_git_head(*_args, **_kwargs):
+tests/test_language_override_lifecycle.py:211:    monkeypatch.setattr(watch_mod, "_git_head", slow_git_head)
+tests/test_serve_http.py:524:    monkeypatch.setattr("graphify.export._git_head", lambda cwd=None: None)
+tests/test_git_head_stdin.py:1:"""_git_head must not hand git the caller's stdin (#4440).
+tests/test_git_head_stdin.py:16:def test_git_head_passes_devnull_stdin(module, tmp_path):
+tests/test_git_head_stdin.py:19:        assert module._git_head(tmp_path) == "abc123"
+tests/test_watch_manifest_location.py:168:    ``_git_head()`` ran ``git rev-parse HEAD`` with no ``cwd=``, so it read the
+```
+
+`tests/test_git_head_stdin.py` uses `pytest.mark.parametrize` to run one test against both `export` and `watch`. Three things the merge has to keep working:
+
+- `graphify.export._git_head` must still exist, because a test patches it by that path.
+- `graphify.watch._git_head` must still exist, because a test patches it on the `watch` module.
+- `tests/test_git_head_stdin.py` runs the same test against both modules, so both names must behave the same.
+
+## Step 5: Let the agent merge them
+
+Paste the fix prompt from Step 1. The prompt lists what Graphify verified, what it didn't check, when to leave the code as it is, and numbered steps, and tells the agent not to commit, push or open a pull request.
+
+For `_git_head`, the safe merge keeps the copy in `graphify/export.py`, and replaces the copy in `graphify/watch.py` with an import:
+
+```python graphify/watch.py
+from graphify.export import _git_head
+```
+
+Every caller keeps working, because `graphify.watch._git_head` still exists. Both patches keep working, because each test patches the name on the module whose code looks it up. Check for an import cycle when you move an import to the top of a module. `graphify/watch.py` already imports from `graphify.export` inside functions, so a local import is the fallback if a top level one causes a cycle.
+
+When the copies live in modules that shouldn't import each other, move the function to a shared module first. The largest duplicate on the Graphify repository was `ensure_named_node`, copied in four language extractors, with 69 removable lines. That one belongs in a shared helper, not in any one extractor.
+
+## Step 6: Run the tests and review the diff
+
+Run the tests that touch either copy:
+
+```bash
+pytest tests/test_git_head_stdin.py tests/test_language_override_lifecycle.py tests/test_serve_http.py
+```
+
+Read the agent's `DECISION:` report, then the diff. On the finding's card, set the team decision to **Fix proposed** until the change merges.
+
+## When it goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `ambiguous: '_git_head' matches 2 definitions` | Name the file: `graphify callers graphify/export.py:_git_head`. On hosted Graphify, pass `path::symbol` or the candidate id the tool lists. |
+| A test fails with `AttributeError` after the merge | A test patches the name you removed. Import the kept function under the old name in that module. |
+| The copies differ in more than comments | Treat it as copies out of sync. Find out which copy is right before you merge. |
+| A circular import after the merge | Move the import inside the function that uses it, or move the shared function to a module both can import. |
+
+## What you built
+
+You found two copies of one function, proved they match, listed every caller, test and mock that depends on each, and merged them so nothing that used either name broke. The same steps scale to bigger duplicates: check, list what depends on each copy, keep one, and keep the old names working.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How does Graphify find duplicate code?" icon="search">
+    It matches function bodies at the analyzed commit, including the names, literal values, operators and syntax inside them. Two functions with different names can still match. The check reads Python, JavaScript and TypeScript.
+  </Accordion>
+  <Accordion title="Why didn't the graph find the tests?" icon="flask-conical">
+    Tests that patch a function by its module path, such as `monkeypatch.setattr`, don't call it, so there's no call edge. Search the tests for the name before you merge.
+  </Accordion>
+  <Accordion title="Should every duplicate be merged?" icon="copy">
+    No. Copies in separate packages, generated code, or code kept apart on purpose can stay. Mark those **Dismissed** on the card so the team sees the decision.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Remove dead code" icon="trash-2" href="/cookbooks/remove-dead-code">
+    Delete only the code nothing uses.
+  </Card>
+  <Card title="Reuse existing code" icon="recycle" href="/cookbooks/reuse-existing-code">
+    Stop agents writing new copies.
+  </Card>
+  <Card title="Repository health" icon="heart-pulse" href="/platform/insights/repository-health">
+    Dead code, copies out of sync and architecture.
+  </Card>
+  <TryCloudCard />
+</CardGroup>
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>

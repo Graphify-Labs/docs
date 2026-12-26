@@ -1,0 +1,214 @@
+---
+title: "Trace a feature through your codebase, call by call"
+sidebarTitle: "Trace a feature"
+description: "Follow one feature from its entry point to the code that does the work, with a file and line for every call, then turn it into a code flow diagram."
+keywords: ["trace a feature", "code flow diagram", "call path", "follow code execution", "how does this feature work", "graphify chain"]
+surface: "both"
+hideFooterPagination: true
+icon: "route"
+---
+
+import TryCloudCard from '/snippets/try-cloud-card.mdx';
+
+"How does this feature actually work?" is the question behind most onboarding, most bug hunts and most refactors. Reading files top to bottom answers it slowly, and search only finds names, not the order things run in. This recipe follows one feature from the place it starts to the function that does the real work, with the file and line of every call on the way, then turns the result into a diagram you can share.
+
+<Info>
+**Works with:** Graphify (hosted), with any agent connected to the hosted MCP server, or the open-source Graphify CLI on your machine. The output on this page comes from Graphify CLI 0.9.131 and the [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) repository at commit `05849b4`.
+</Info>
+
+## The short version
+
+Already connected to hosted Graphify? Paste this into your agent and replace the feature:
+
+```text Prompt
+Use Graphify to trace how the graphify query command works. Find its entry point, then call graphify_trace from the entry point to the function that does the core work. List each hop with its file and line, then call graphify_tests_for on the main function and tell me which tests cover this path.
+```
+
+On your machine, three commands do the same job:
+
+```bash
+graphify def dispatch_command
+graphify chain dispatch_command _bfs
+graphify tests _query_graph_text
+```
+
+## The scenario
+
+A new contributor to the open-source Graphify repository wants to know what happens when someone runs `graphify query "how does auth work"`. The repository has more than a thousand files, and the answer is spread across the command line code, the query engine and the graph traversal. They want the path in order, with a place to put a breakpoint at each step.
+
+## What you'll build
+
+```mermaid
+flowchart LR
+  A["dispatch_command()<br/>graphify/cli.py"] --> B["_query_graph_text()<br/>graphify/serve.py"]
+  B --> C["_render_query()<br/>graphify/serve.py"]
+  C --> D["_bfs()<br/>graphify/serve.py"]
+```
+
+- The call path from the command to the traversal code, one hop per line, each with a file and line.
+- The list of functions the core step calls, in order.
+- The tests that exercise this path.
+- A call flow page in HTML you can open in any browser.
+
+## Start with hosted Graphify
+
+Connect your agent to the hosted MCP server first. See [Connect cloud coding agents to hosted MCP](/cookbooks/cloud-coding-agents). Then paste the prompt from the short version.
+
+If you don't know where the feature starts, ask for that first:
+
+```text Prompt
+Call graphify_rank_files with: How does the graphify query command find and print the answer? Show me the top five files and the functions in each that matter.
+```
+
+On the Graphify repository, `graphify_rank_files` ranked `graphify/serve.py` near the top, with `_tool_query_graph`, `_query_graph_text`, `_score_query` and `_render_query` as the functions that matter. A skill reference file ranked above it, which is common for a question phrased in plain words. Pick the code file, not the doc.
+
+`graphify_trace` from `dispatch_command` to `_bfs` resolved both names exactly and returned a 3 hop path, every hop a call with confidence 1.00:
+
+```text
+dispatch_command() —calls(conf=1.00)→ _query_graph_text()
+_query_graph_text() —calls(conf=1.00)→ _render_query()
+_render_query() —calls(conf=1.00)→ _bfs()
+```
+
+It also returned a second, 5 hop path that goes through `run_benchmark()`. That's the `graphify benchmark` command reaching the same query code, which is worth knowing before you change it. Check `resolved.src` and `resolved.tgt` in the result. A `semantic` match means Graphify guessed which symbol you meant.
+
+## On your machine
+
+Install the CLI and build a graph of the code. No API key is needed for code.
+
+```bash
+uv tool install graphifyy
+git clone https://github.com/Graphify-Labs/graphify && cd graphify
+graphify extract . --code-only
+```
+
+On commit `05849b4` this wrote 26,624 nodes and 61,885 edges in about 26 seconds.
+
+## Step 1: Find the entry point
+
+The `graphify` command passes its subcommand to `dispatch_command`, which has one branch per command. Find it:
+
+```bash
+graphify def dispatch_command
+```
+
+```text
+graphify/cli.py:2126  def dispatch_command(cmd: str) -> None:
+```
+
+`def` prints the file, the line and the signature. If a name has several definitions, it lists all of them. The `query` branch of this function starts at line 2290.
+
+## Step 2: See what the core function calls
+
+`_query_graph_text` is where a question becomes an answer. List what it calls, in the order the calls appear:
+
+```bash
+graphify callees _query_graph_text
+```
+
+```text
+graphify/serve.py:2044  resolve_seed()
+graphify/serve.py:2046  _query_name_refusal()
+graphify/serve.py:2060  _render_query()
+graphify/serve.py:2066  _query_name_refusal()
+graphify/serve.py:2069  _query_terms()
+graphify/serve.py:2076  _score_query()
+graphify/serve.py:2080  _query_path_weight()
+graphify/serve.py:2095  _pick_seeds()
+graphify/serve.py:2098  _render_query()
+```
+
+This reads like a summary of the function: resolve the seed names, refuse bad names, split the question into terms, score the matches, pick the start nodes, then render the answer.
+
+## Step 3: Get the call path with a file and line for each hop
+
+```bash
+graphify chain dispatch_command _bfs
+```
+
+```text
+graphify/cli.py:2484  dispatch_command() -> _query_graph_text()  _result = _query_graph_text(
+graphify/serve.py:2098  _query_graph_text() -> _render_query()  return _render_query(G, question, start_nodes, mode=mode, depth=depth, token_budget=token_budget,
+graphify/serve.py:2119  _render_query() -> _bfs()  nodes, edges = _dfs(traversal_graph, start_nodes, depth) if mode == "dfs" else _bfs(traversal_graph, start_nodes, depth)
+```
+
+Each line is one call: where it happens, who calls whom, and the source line itself. The last line also shows that `_render_query` picks depth first or breadth first traversal from the `mode` argument, which is the `--dfs` flag on `graphify query`. You now have three places to set a breakpoint.
+
+## Step 4: Find the tests that cover the path
+
+```bash
+graphify tests _query_graph_text
+```
+
+```text
+tests/test_benchmark_real_query.py:42  test_tokens_are_those_of_the_mcp_query_graph_answer()
+tests/test_benchmark_real_query.py:52  test_tokens_stop_at_the_query_budget()
+tests/test_mcp_graph_view_cache.py:71  test_cached_view_answers_like_a_fresh_one_in_any_order()
+tests/test_mcp_graph_view_cache.py:82  test_reloaded_graph_gets_its_own_view()
+tests/test_query_induced_edges.py:194  test_directed_graph_renders_the_seed_to_seed_edge()
+tests/test_query_mcp_direction.py:34  test_mcp_query_seeded_on_callee_reaches_the_caller()
+```
+
+The output above is shortened. Run these tests before and after you change anything on the path.
+
+## Step 5: Turn it into a code flow diagram
+
+```bash
+graphify export callflow-html --max-sections 5
+```
+
+```text
+WARNING: Large graph -- Mermaid rendering may be slow. Consider --max-sections 5.
+Loaded: 26624 nodes, 61885 edges, 6 sections
+Graph: graphify-out/graph.json
+Call-flow HTML written: graphify-out/graphify-callflow.html
+  Sections: 7  |  Mermaid diagrams: 6  |  Call tables: 5
+```
+
+Open `graphify-out/graphify-callflow.html` in a browser. It has a Mermaid diagram and a call table for each section, with zoom and pan. On a large repository, `--max-sections` keeps the page fast. The warning prints on any large graph, even when you already passed the flag. See [Exports](/open-source/features/exports) for every option.
+
+## When it goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `ambiguous: '_git_head' matches 2 definitions` | Pick one with `FILE:NAME`, for example `graphify callers graphify/export.py:_git_head`. On hosted Graphify, pass the candidate id the tool lists. |
+| `no call path from '_bfs' to 'dispatch_command'` | `chain` follows calls in one direction. Swap the two names. If it still finds nothing, the call may be dynamic, such as a callback or a lookup by name, so no path isn't proof that the code never connects. |
+| `graphify query` starts from the wrong code | A question in plain words matches names by keyword. Asking "how does the update command rebuild the graph" started from nodes such as `Graph` and `update`. Start from a named entry point with `def`, `callees` and `chain` instead. |
+| The path points at old line numbers | The graph is older than your code. Run `graphify update .`, or turn on the git hooks with `graphify hook install`. |
+
+## What you built
+
+You followed one command from its entry point to the traversal code, with a file and line for each call, listed what the core function does in order, found the tests that cover it, and turned the result into a call flow page. The same steps work for any feature: find where it starts, find where the work happens, and let `chain` or `graphify_trace` fill in the middle.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What's the difference between graphify path and graphify chain?" icon="route">
+    `graphify path` finds the shortest route across any relationship and doesn't print a file and line for each hop. `graphify chain` follows calls only and prints one hop per line with the call site's file, line and source. Use `chain` to follow execution.
+  </Accordion>
+  <Accordion title="How do I make a code flow diagram from my codebase?" icon="git-fork">
+    Build the graph, then run `graphify export callflow-html`. It writes an HTML page with Mermaid diagrams and call tables. Add `--max-sections` on a large repository.
+  </Accordion>
+  <Accordion title="Does tracing run my code?" icon="search">
+    No. It reads the graph of your code. A missing path can mean a dynamic call the graph couldn't resolve, so confirm with a text search before you rely on it.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Plan a refactor" icon="list-checks" href="/cookbooks/plan-a-refactor">
+    List every caller and the tests to run before you change a function.
+  </Card>
+  <Card title="Onboard to a codebase" icon="compass" href="/cookbooks/onboard-to-a-codebase">
+    Read the graph, then ask questions that cite real files.
+  </Card>
+  <Card title="Trace who calls this" icon="footprints" href="/open-source/features/trace">
+    The commands for callers and paths between two names.
+  </Card>
+  <TryCloudCard />
+</CardGroup>
+
+<Visibility for="humans">
+<div aria-hidden="true" data-graphify-site-styles="true" className="hidden [body:has(&)_.chat-assistant-floating-input::before]:!bg-transparent" />
+</Visibility>

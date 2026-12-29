@@ -21,7 +21,7 @@ import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 - A Graphify account at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-insights). You can create one for free.
 - At least one indexed repository. Pull request findings and [PR checks](/platform/insights/pr-checks) also need [reviews](/platform/reviews) on that repository.
 
-Open **Code Insights** in the sidebar, between **Reviews** and **Formal Verification**. It lives at `app.graphify.com/<workspace>/insights`.
+Open **Code Insights** in the sidebar, between **Reviews** and **Formal Verification**. It lives at `app.graphify.com/<workspace>/insights`. **Contributors** is a tab on this page, at `/insights?view=contributors`. The older `/contributors` address redirects there. See [Contributors](/platform/contributors).
 
 Code Insights is available on every plan, including Free. See [Plans and pricing](/platform/support/pricing).
 
@@ -43,6 +43,9 @@ Code Insights is available on every plan, including Free. See [Plans and pricing
   <Card title="PR checks" icon="clipboard-list" href="/platform/insights/pr-checks">
     How many merged pull requests had a Graphify check, or merged with a confirmed issue still open.
   </Card>
+  <Card title="Contributors" icon="users" href="/platform/contributors">
+    Who wrote the code, and where to look when ownership or signing needs a closer look.
+  </Card>
 </CardGroup>
 
 **How the numbers are made.** [Repository health](/platform/insights/repository-health), [Trends](/platform/insights/trends) and [Dependencies](/platform/insights/dependencies) come from the code graph and Git history. No model reads your code to produce them, so the same code gives the same result. Pull request findings come from [reviews](/platform/reviews) and carry the review's evidence level.
@@ -61,7 +64,11 @@ For dead code, a line such as "12 symbols need more observation before a finding
 
 ## Hand an insight to your agent
 
-Every card in [Findings](/platform/insights/findings) and [Repository health](/platform/insights/repository-health), and each row in [Version drift](/platform/insights/dependencies), has **Copy fix prompt**. Paste it into Claude Code, Grok Build, Codex or any coding agent. A repository finding's prompt includes:
+Every card in [Findings](/platform/insights/findings) and [Repository health](/platform/insights/repository-health), and each row in [Version drift](/platform/insights/dependencies), has **Copy fix prompt**. Paste it into Claude Code, Grok Build, Codex or any coding agent.
+
+On a computer, if your connected MCP agent is Cursor, Codex, or VS Code, finding cards and panels in Code Insights, including pull request findings shown there, also have **Open in Cursor**, **Open in Codex**, or **Open in VS Code**. That button opens the agent with the fix prompt filled in. **Copy fix prompt** stays beside it. These docs otherwise call Cursor Grok Build. Only **Copy fix prompt** shows on phones, in the Playground, for Claude Code, Claude, and other agents, for findings that are no longer active or come from an older check, and for very long prompts. The Reviews page itself does not have this button.
+
+A repository finding's prompt includes:
 
 - the repository, and the commit that was analyzed
 - **What Graphify verified**, such as "has 0 incoming references" for dead code

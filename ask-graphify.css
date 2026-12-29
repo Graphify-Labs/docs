@@ -928,11 +928,22 @@ a.graphify-ask-source:hover .graphify-ask-source-arrow {
   background: #0b6637;
 }
 
-.graphify-ask-disclaimer {
+.graphify-ask-disclaimer,
+.graphify-ask-privacy {
   margin: 0;
   color: #8a8a8a;
   font-size: 12px;
   line-height: 1.4;
+}
+
+.graphify-ask-privacy a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.graphify-ask-privacy a:hover {
+  color: var(--ask-ink);
 }
 
 .graphify-ask-keys {

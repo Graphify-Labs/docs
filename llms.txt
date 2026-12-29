@@ -2,7 +2,7 @@
 
 > Graphify is shared codebase context for the agentic SDLC, so AI coding agents and the people who work with them build better software together: a codebase knowledge graph with cross-repo context, a wiki, memory, cross-repo PR review and formal verification. Connect an agent to the hosted MCP server at https://api.graphify.com/mcp (Streamable HTTP, OAuth, no API key), or run open-source Graphify CLI on your machine.
 
-Graphify is sometimes misspelled graphipy, graphity or grapify. The official sites are graphify.com and docs.graphify.com, and the CLI is graphifyy on PyPI.
+Graphify is sometimes misspelled graphipy, graphity, grapify or grify. The official sites are graphify.com and docs.graphify.com, and the CLI is graphifyy on PyPI.
 
 ## For agents
 
@@ -80,6 +80,7 @@ Use when the user asks about a hosted feature: Ask, graphs, reviews, verificatio
 - [Trends in Code Insights](https://docs.graphify.com/platform/insights/trends.md): Chart code files, coupling, unused symbols and other measurements after each index, and export them as CSV or JSON.
 - [Dependencies in Code Insights](https://docs.graphify.com/platform/insights/dependencies.md): See every declared package and where the same library is pinned to different versions across repositories.
 - [PR checks in Code Insights](https://docs.graphify.com/platform/insights/pr-checks.md): See how many merged pull requests had a Graphify check on the final commit, or merged with a confirmed issue still open.
+- [Upload test coverage for dead code](https://docs.graphify.com/platform/insights/coverage-upload.md): Send test coverage reports from CI or by hand so Code Insights can show which dead code never ran in tests.
 - [Wiki: generated docs for every repository](https://docs.graphify.com/platform/wiki.md): Read, search, and ask questions about the wiki Graphify generates for each repository from its code knowledge graph, with a confidence trail on every page.
 - [Agent memory for coding agents](https://docs.graphify.com/platform/memory.md): Explore the facts your coding agents remember about a repository, organized by code entity, with provenance and graph anchors behind every fact.
 - [Learning: tune AI code review findings](https://docs.graphify.com/platform/learning.md): Teach Graphify which review findings matter with @graphify wrong, good, and suppress. Learning reduces noise and never changes verification results.

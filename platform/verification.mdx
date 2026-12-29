@@ -117,6 +117,10 @@ Expected a run? Check that **Formal verification** is on in [Repositories and bu
 [Learning](/platform/learning) tunes review feedback only. It can't change verdicts. The enterprise CLI's `verify-edit` is documented separately in the [verification reference](https://graphify.com/docs/verification?utm_source=docs&utm_medium=link&utm_campaign=platform-verification).
 </Note>
 
+## FAQ
+
+**What does formal verification catch beyond a review?** A review can surface a concern to investigate. Formal verification compares supported changed functions and labels each one **Behavior changed**, **Proven same**, **No change found**, **Not checked**, or **Couldn't run**. A check passes only when every changed function is **Proven same**, within the bounds the proof covers. "Same as before" isn't "correct". A function the check never ran counts as not verified. Each run checks a limited number of functions within a time limit.
+
 ## Next steps
 
 <HostedMcpCard />

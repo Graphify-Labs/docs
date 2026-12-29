@@ -174,7 +174,7 @@ See [Graph explorer](/platform/graphs) for how to build and open a combined grap
 
 ## What your agent can do
 
-Your client builds its tool list from the server's `tools/list` response, so the client's tool panel always shows the current set. Trust that list over any written summary. Repository tools such as `list_repositories`, `query_graph`, `graphify_find`, `graphify_callers`, `graphify_impact`, and `recall` come from the indexed graph. For the job-to-tool map and pasteable prompts, see [What your agent can do](/agents/capabilities) and [Use Graphify from your agent](/agents/recipes).
+Your client builds its tool list from the server's `tools/list` response, so the client's tool panel always shows the current set. Trust that list over any written summary. Tool responses return compact JSON by default. Repository tools such as `list_repositories`, `query_graph`, `graphify_find`, `graphify_callers`, `graphify_impact`, and `recall` come from the indexed graph. `list_repositories` returns compact rows. Pass `query` to filter by name, `offset` and `limit` to page, and `full=true` when you need every field. `graphify_node` accepts a symbol name, a file path, `path::symbol`, or a `search` result ID. For the job-to-tool map and pasteable prompts, see [What your agent can do](/agents/capabilities) and [Use Graphify from your agent](/agents/recipes).
 
 Graphify also adds these workspace and review tools to every session:
 
@@ -191,7 +191,7 @@ Changing workspace changes which repositories the session can see. It doesn't ch
 
 For one PR, the tool returns a `review` object (or `null` with a message if Graphify has not reviewed that PR yet). Without `pr_number`, it returns a `reviews` list of recent runs, newest first. With `pr_author`, that list holds only the 10 most recent reviews of pull requests opened by that GitHub login. The match ignores case, and a leading `@` and a bot's `[bot]` suffix are optional, so `dependabot` also matches `dependabot[bot]`. If no review matches, the list is empty and a `message` says why. Reviews with no recorded author never match.
 
-Each review includes the repository, PR number and title, `pr_author` (the GitHub login of the person or bot who opened the PR, or `null` when Graphify didn't record one, for example on GitLab, Azure DevOps, or older reviews), status (`queued`, `running`, `completed`, `failed`, or `cancelled`), and whether a newer push superseded it. A completed review also includes:
+Each review includes the repository, PR number and title, `pr_author` (the GitHub login of the person or bot who opened the PR, or `null` when Graphify didn't record one, for example on GitLab, Azure DevOps, or older reviews), status (`queued`, `running`, `completed`, `failed`, or `cancelled`), whether a newer push superseded it, and `review_url` for that review in Graphify. A completed review also includes:
 
 - `gate`: `pass` or `advisory` (not a `passed` field). It reads `pass` only when the review passed and read every changed file it could review. A review that asks for fixes, ends without a verdict, or leaves changed files unread reads `advisory` instead.
 - `coverage_complete`: `true` when the review finished and read every changed file it could review. Files it doesn't review, such as docs, don't count against it. It matches `investigation.complete` when the bug investigation ran.

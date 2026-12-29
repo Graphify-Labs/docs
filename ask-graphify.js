@@ -174,7 +174,7 @@
   privacyLink.rel = "noopener noreferrer";
   privacyLink.textContent = "Privacy policy";
   privacy.append(
-    document.createTextNode("We record questions to improve these docs. Don't include passwords, API keys, or personal information. "),
+    document.createTextNode("Questions are recorded to improve these docs. "),
     privacyLink,
   );
   form.append(composer, keys, disclaimer, privacy);
@@ -301,11 +301,22 @@
     // Analytics discovery must not interrupt the chat.
   }
 
-  function isDocsClient(client, requireToken) {
-    if (!client || client.__loaded !== true || typeof client.capture !== "function") return false;
-    const token = client.config && client.config.token;
-    if (requireToken) return token === DOCS_POSTHOG_TOKEN;
-    return !token || token === DOCS_POSTHOG_TOKEN;
+  function isDocsHost() {
+    try {
+      return location.hostname === "docs.graphify.com";
+    } catch {
+      return false;
+    }
+  }
+
+  function isDocsClient(client) {
+    return Boolean(
+      client &&
+      client.__loaded === true &&
+      typeof client.capture === "function" &&
+      client.config &&
+      client.config.token === DOCS_POSTHOG_TOKEN,
+    );
   }
 
   function optedOut(client) {
@@ -317,10 +328,11 @@
   }
 
   async function findAnalyticsClient() {
-    if (analyticsClient && isDocsClient(analyticsClient, false) && !optedOut(analyticsClient)) {
+    if (!isDocsHost()) return null;
+    if (analyticsClient && isDocsClient(analyticsClient) && !optedOut(analyticsClient)) {
       return analyticsClient;
     }
-    if (isDocsClient(window.posthog, false)) {
+    if (isDocsClient(window.posthog)) {
       analyticsClient = window.posthog;
       return analyticsClient;
     }
@@ -328,7 +340,7 @@
     for (const url of moduleUrls) {
       try {
         const mod = await import(url);
-        const client = [mod && mod.posthog, mod && mod.default].find((candidate) => isDocsClient(candidate, true));
+        const client = [mod && mod.posthog, mod && mod.default].find((candidate) => isDocsClient(candidate));
         if (client) {
           analyticsClient = client;
           return client;
@@ -351,7 +363,8 @@
 
   async function captureAsk(event, props, options) {
     try {
-      let client = analyticsClient && isDocsClient(analyticsClient, false) ? analyticsClient : await lookupAnalyticsClient();
+      if (!isDocsHost()) return;
+      let client = analyticsClient && isDocsClient(analyticsClient) ? analyticsClient : await lookupAnalyticsClient();
       if (!client) {
         await new Promise((resolve) => setTimeout(resolve, 400));
         client = await lookupAnalyticsClient();
@@ -396,83 +409,117 @@
     }
   }
 
-  function beginAskAnalytics(text, starter) {
-    const started = Date.now();
-    let safe = null;
-    try {
-      safe = redactQuestion(text);
-    } catch {
-      safe = null;
-    }
-    turnIndex += 1;
-    const ask = {
-      id: newQuestionId(),
-      path: pagePath(),
-      index: turnIndex,
-      started,
-      status: "success",
-      errorType: "",
-      httpStatus: 0,
+  function idleAsk() {
+    return {
       streamError: false,
-      answered: false,
-      questionCapture: Promise.resolve(),
+      fail() {},
+      stop() {},
+      succeed() {},
+      finish() {},
     };
-    activeAsk = ask;
-    if (safe) {
-      ask.questionCapture = captureAsk(QUESTION_EVENT, {
-        question: safe.question,
-        question_redacted: safe.redacted,
-        question_truncated: safe.truncated,
-        page_path: ask.path,
-        is_starter: Boolean(starter),
-        turn_index: ask.index,
-        question_id: ask.id,
-      });
-    }
-    ask.fail = (type, httpStatus) => {
-      ask.status = "error";
-      ask.errorType = type;
-      if (httpStatus) ask.httpStatus = httpStatus;
-    };
-    ask.stop = () => {
-      ask.status = "stopped";
-      ask.errorType = "";
-      ask.httpStatus = 0;
-    };
-    ask.succeed = () => {
-      if (ask.status === "stopped") return;
-      ask.status = "success";
-      ask.errorType = "";
-      ask.httpStatus = 0;
-    };
-    ask.finish = (turn, transport) => {
-      if (ask.answered) return;
-      ask.answered = true;
-      if (activeAsk === ask) activeAsk = null;
-      if (!safe) return;
-      const props = {
-        question_id: ask.id,
-        page_path: ask.path,
-        status: ask.status,
-        answer_length: turn && typeof turn.raw === "string" ? turn.raw.length : 0,
-        has_sources: Boolean(turn && turn.sources && turn.sources.length),
-        source_count: turn && turn.sources ? turn.sources.length : 0,
-        duration_ms: Math.max(0, Date.now() - ask.started),
-      };
-      if (ask.status === "error") {
-        props.error_type = ask.errorType || "network";
-        if (ask.errorType === "http" && ask.httpStatus) props.http_status = ask.httpStatus;
+  }
+
+  function beginAskAnalytics(text, starter) {
+    try {
+      const started = Date.now();
+      let safe = null;
+      try {
+        safe = redactQuestion(text);
+      } catch {
+        safe = null;
       }
-      const options = transport ? { transport } : undefined;
-      ask.questionCapture.then(() => captureAsk(ANSWER_EVENT, props, options)).catch(() => {});
-    };
-    return ask;
+      turnIndex += 1;
+      const ask = {
+        id: newQuestionId(),
+        path: pagePath(),
+        index: turnIndex,
+        started,
+        status: "success",
+        errorType: "",
+        httpStatus: 0,
+        streamError: false,
+        answered: false,
+        questionCapture: Promise.resolve(),
+      };
+      activeAsk = ask;
+      if (safe) {
+        ask.questionCapture = captureAsk(QUESTION_EVENT, {
+          question: safe.question,
+          question_redacted: safe.redacted,
+          question_truncated: safe.truncated,
+          page_path: ask.path,
+          is_starter: Boolean(starter),
+          turn_index: ask.index,
+          question_id: ask.id,
+        });
+      }
+      ask.fail = (type, httpStatus) => {
+        try {
+          ask.status = "error";
+          ask.errorType = type;
+          if (httpStatus) ask.httpStatus = httpStatus;
+        } catch {
+          // Ignore analytics state errors.
+        }
+      };
+      ask.stop = () => {
+        try {
+          ask.status = "stopped";
+          ask.errorType = "";
+          ask.httpStatus = 0;
+        } catch {
+          // Ignore analytics state errors.
+        }
+      };
+      ask.succeed = () => {
+        try {
+          if (ask.status === "stopped") return;
+          ask.status = "success";
+          ask.errorType = "";
+          ask.httpStatus = 0;
+        } catch {
+          // Ignore analytics state errors.
+        }
+      };
+      ask.finish = (turn, transport) => {
+        try {
+          if (ask.answered) return;
+          ask.answered = true;
+          if (activeAsk === ask) activeAsk = null;
+          if (!safe) return;
+          const props = {
+            question_id: ask.id,
+            page_path: ask.path,
+            status: ask.status,
+            answer_length: turn && typeof turn.raw === "string" ? turn.raw.length : 0,
+            has_sources: Boolean(turn && turn.sources && turn.sources.length),
+            source_count: turn && turn.sources ? turn.sources.length : 0,
+            duration_ms: Math.max(0, Date.now() - ask.started),
+          };
+          if (ask.status === "error") {
+            props.error_type = ask.errorType || "network";
+            if (ask.errorType === "http" && ask.httpStatus) props.http_status = ask.httpStatus;
+          }
+          const options = transport ? { transport } : undefined;
+          Promise.resolve(ask.questionCapture).then(() => captureAsk(ANSWER_EVENT, props, options)).catch(() => {});
+        } catch {
+          // Analytics must not interrupt chat cleanup.
+        }
+      };
+      return ask;
+    } catch {
+      return idleAsk();
+    }
   }
 
   window.addEventListener("pagehide", () => {
-    if (!activeAsk || activeAsk.answered) return;
-    activeAsk.stop();
-    activeAsk.finish(activeAsk.turn, "sendBeacon");
+    try {
+      if (!activeAsk || activeAsk.answered) return;
+      activeAsk.stop();
+      activeAsk.finish(activeAsk.turn, "sendBeacon");
+    } catch {
+      // Analytics must not interrupt page exit.
+    }
   });
 
   function safeHttpsUrl(value, base) {
@@ -1522,8 +1569,13 @@
     setBusy(true);
     const controller = new AbortController();
     inflight = controller;
-    const ask = beginAskAnalytics(text, options && options.starter);
-    ask.turn = turn;
+    let ask = idleAsk();
+    try {
+      ask = beginAskAnalytics(text, options && options.starter) || idleAsk();
+      ask.turn = turn;
+    } catch {
+      ask = idleAsk();
+    }
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
@@ -1536,25 +1588,29 @@
         }),
       });
       if (!response.ok || !response.body) {
-        ask.fail("http", response.status);
+        try { ask.fail("http", response.status); } catch {}
         showNotice(turn, "Ask Graphify is unavailable right now.");
         return;
       }
       await readStream(response.body, turn);
-      if (controller.signal.aborted) ask.stop();
-      else if (ask.streamError) ask.fail("stream");
-      else if (!turn.raw.trim()) ask.fail("empty");
-      else ask.succeed();
+      try {
+        if (controller.signal.aborted) ask.stop();
+        else if (ask.streamError) ask.fail("stream");
+        else if (!turn.raw.trim()) ask.fail("empty");
+        else ask.succeed();
+      } catch {
+        // Analytics must not change the chat result.
+      }
     } catch (error) {
       if (error && error.name === "AbortError") {
-        ask.stop();
+        try { ask.stop(); } catch {}
         if (!turn.raw) showNotice(turn, "Stopped.");
       } else {
-        ask.fail("network");
+        try { ask.fail("network"); } catch {}
         showNotice(turn, "Ask Graphify is unavailable right now.");
       }
     } finally {
-      ask.finish(turn);
+      try { ask.finish(turn); } catch {}
       finishTurn(turn);
       if (inflight === controller) inflight = null;
       setBusy(false);

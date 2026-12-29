@@ -21,7 +21,7 @@ import { StartFreeCta } from '/snippets/start-free-cta.mdx';
 - A Graphify account at [app.graphify.com](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-insights). You can create one for free.
 - At least one indexed repository. Pull request findings and [PR checks](/platform/insights/pr-checks) also need [reviews](/platform/reviews) on that repository.
 
-Open **Code Insights** in the sidebar, between **Reviews** and **Formal Verification**. It lives at `app.graphify.com/<workspace>/insights`. **Contributors** is a tab on this page, at `/insights?view=contributors`. The older `/contributors` address redirects there. See [Contributors](/platform/contributors).
+Open **Code Insights** in the sidebar, between **Reviews** and **Formal Verification**. It lives at `app.graphify.com/<workspace>/insights`. **Contributors** is a tab on this page when it is enabled for your workspace. See [Contributors](/platform/contributors).
 
 Code Insights is available on every plan, including Free. See [Plans and pricing](/platform/support/pricing).
 
@@ -66,7 +66,7 @@ For dead code, a line such as "12 symbols need more observation before a finding
 
 Every card in [Findings](/platform/insights/findings) and [Repository health](/platform/insights/repository-health), and each row in [Version drift](/platform/insights/dependencies), has **Copy fix prompt**. Paste it into Claude Code, Grok Build, Codex or any coding agent.
 
-On a computer, if your connected MCP agent is Cursor, Codex, or VS Code, finding cards and panels in Code Insights, including pull request findings shown there, also have **Open in Cursor**, **Open in Codex**, or **Open in VS Code**. That button opens the agent with the fix prompt filled in. **Copy fix prompt** stays beside it. These docs otherwise call Cursor Grok Build. Only **Copy fix prompt** shows on phones, in the Playground, for Claude Code, Claude, and other agents, for findings that are no longer active or come from an older check, and for very long prompts. The Reviews page itself does not have this button.
+On a computer, an active finding can also show **Open in Cursor**, **Open in Codex**, or **Open in VS Code** when that agent is connected. The button opens the agent with the fix prompt filled in. Grok Build is shown as Cursor on this button. Otherwise, use **Copy fix prompt**.
 
 A repository finding's prompt includes:
 

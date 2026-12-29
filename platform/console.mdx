@@ -10,7 +10,7 @@ icon: "layout-dashboard"
 
 import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
-Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Formal Verification**, **Contributors**, **Team Digest**, **Indexing**, **Repositories**, **Memory**, **Learn**, and **Connectors**.
+Open [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-console). The sidebar is **Overview**, **Graphs**, **Wiki**, **Reviews**, **Code Insights**, **Formal Verification**, **Team Digest**, **Indexing**, **Repositories**, **Memory**, **Learn**, and **Connectors**. When Code Insights is on, **Contributors** is a tab there rather than its own sidebar row. On **Overview**, **Wiki**, **Graphs**, **Memory**, **Code Insights**, **Formal Verification**, and **Indexing**, the repository picker sits beside the page title.
 
 The screens on this page are the public [graphify](https://github.com/Graphify-Labs/graphify) repository. **Search** is in the sidebar. The field along the bottom is **Deep research your codebase**.
 
@@ -21,6 +21,8 @@ The [Playground](https://graphify.com/playground?utm_source=docs&utm_medium=link
 - [**Wiki**](https://graphify.com/playground/fastapi/fastapi?utm_source=docs&utm_medium=link&utm_campaign=platform-console): Read its pages and the lines they cite.
 - [**Graph**](https://graphify.com/playground/fastapi/fastapi/graph?utm_source=docs&utm_medium=link&utm_campaign=platform-console): See its code areas and how the code connects.
 - [**How it ships**](https://graphify.com/playground/fastapi/fastapi/ships?utm_source=docs&utm_medium=link&utm_campaign=platform-console): See how changes land, from issues, pull requests, and releases.
+
+The Graphify app also has a Playground at [app.graphify.com/playground](https://app.graphify.com/playground?utm_source=docs&utm_medium=link&utm_campaign=platform-console). It is the app, read-only, on live Graphify-Labs/graphify data, with no sign-in. Its sections are **Overview**, **Graphs**, **Wiki**, **Reviews**, **Code Insights**, **Indexing**, and **Connectors**. Ask and changes are off.
 
 ## Overview
 
@@ -48,7 +50,7 @@ See [how Graphify works](/concepts/architecture) for graph structure and [edges 
 
 ## Wiki
 
-**Wiki** turns an indexed repository into pages. Pick the repository, then browse **Areas** or use **Search pages**. **Reading mode** and **Ask** sit in the header. **On this page** follows the open article. See [Wiki](/platform/wiki) for indexing requirements and empty states. To read one before you connect a repository, open the [Playground](#playground).
+**Wiki** turns an indexed repository into pages. Pick the repository, then browse **Areas** or use **Search pages**. The header has **Ask** and **More wiki options**. **Reading mode** is in that menu. **On this page** follows the open article. See [Wiki](/platform/wiki) for indexing requirements and empty states. To read one before you connect a repository, open the [Playground](#playground).
 
 <img src="/images/console/wiki.webp" alt="Wiki for one repository, with areas on the left and the overview article on the right" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 
@@ -70,7 +72,7 @@ For the meaning and limits of verification verdicts, see [formal verification](/
 
 ## Contributors
 
-**Contributors** answers who contributes to the selected repository. **People to review** and **Contributors** are the two tabs. **Search by name or username** filters the list. A row shows commits, how many are signed, **AI**, and **Reach**. See [Contributors](/platform/contributors).
+**Contributors** answers who contributes to the selected repository. When Code Insights is on, open it from the **Contributors** tab at `/insights?view=contributors`. The stats are **People**, **Commits**, **Signed**, and **AI co-authored**. The sections are **People to review** and **Everyone**. **Search by name or username** filters the list. See [Contributors](/platform/contributors).
 
 <img src="/images/console/contributors.webp" alt="Contributors for one repository, with commits, signed commits, AI-assisted commits, and reach" width="2400" height="1350" loading="lazy" decoding="async" className="block h-auto w-full" />
 

@@ -178,19 +178,19 @@ On **Repositories**, open **Options** for the repository and switch **PR reviews
 
 On a GitHub pull request review, the header leads with **Review** and **Merge**. **Open PR** and **Ask about this PR** are in the **Options for this PR** menu. **Copy fix prompt** sits beside the findings. The button includes a count, for example **Copy fix prompt 5**. It copies one fix prompt covering the review's confirmed bugs, for your coding agent. After you copy, the button reads **Copied**. A review that only has code impact notes doesn't show the button.
 
-Findings are one-line rows, sorted by severity. When several findings share one cause, the list groups them as **One cause, N findings**, with **Copy fix prompt** for all N. When the same bug appears in more than one place, the row reads **Same bug in N places**. Turn on **Hide bugs not added by this PR** to hide bugs that were already in the code. Cleanup suggestions stay folded until you open them.
+Findings appear as one-line rows, sorted by severity. When several findings share one cause, Graphify groups them as **One cause, N findings** and offers **Copy fix prompt** for the group. When the same bug appears in more than one place, the row reads **Same bug in N places**. Turn on **Hide bugs not added by this PR** to hide bugs that were already in the code. Cleanup suggestions stay folded until you open them.
 
 Graph context helps you look beyond the diff: callers, dependencies, and relationships can explain why a small edit has wider effects.
 
 ## Act on a GitHub pull request
 
-These actions work for GitHub pull requests. They are off in the Playground.
+From a GitHub pull request review, you can approve, request changes, comment, merge, close, or reopen the pull request.
 
-Open the pull request's review in Graphify. Connect your own GitHub account under **Settings** > **Permissions**, in **Your GitHub account**. Use **Connect GitHub**, **Reconnect GitHub**, or **Disconnect** there.
+Connect your own GitHub account first. Open **Settings**, choose **Permissions**, and use **Your GitHub account**. Choose **Connect GitHub**, **Reconnect GitHub**, or **Disconnect**.
 
-Click **Review** to **Approve**, **Request changes**, or **Comment**. Click **Merge** to merge. The merge menu also offers the merge methods the repository allows, and **Close pull request**. A closed pull request shows **Reopen PR**. Graphify posts each action as your GitHub account. GitHub applies your repository permissions and branch protection.
+Choose **Review**, then **Approve**, **Request changes**, or **Comment**. Choose **Merge** to merge. The merge menu also lists the merge methods the repository allows, and **Close pull request**. A closed pull request shows **Reopen PR**. Graphify posts each action as your GitHub account. GitHub applies your repository permissions and branch protection.
 
-Before you approve, request changes, or merge, the dialog lists bugs that are still open. If new commits landed after the review, the dialog says so and asks you to confirm the latest commit. If the review flagged possible malicious code, the dialog shows **Possible malicious code** before you continue.
+Before you approve, request changes, or merge, the dialog lists bugs that are still open. If new commits were pushed after the review, the dialog says Graphify has not reviewed them yet. You can continue to act on the latest commit.
 
 ## Review and verification
 

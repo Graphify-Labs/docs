@@ -1,6 +1,5 @@
 /* Ask Graphify on the docs site.
-   The browser talks only to https://graphify.com/api/assistant.
-   Atlas and the model key stay on that server. */
+   The browser talks only to https://graphify.com/api/assistant. */
 (() => {
   if (window.__graphifyAskInitialized) return;
   window.__graphifyAskInitialized = true;
@@ -16,7 +15,7 @@
   ];
 
   const root = document.createElement("div");
-  root.className = "graphify-ask";
+  root.className = "graphify-ask ph-no-capture";
 
   function logoAvatar() {
     const avatar = document.createElement("span");
@@ -104,7 +103,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = prompt;
-    button.addEventListener("click", () => send(prompt));
+    button.addEventListener("click", () => send(prompt, { starter: true }));
     starters.append(button);
   }
   const help = document.createElement("p");
@@ -167,7 +166,18 @@
   const disclaimer = document.createElement("p");
   disclaimer.className = "graphify-ask-disclaimer";
   disclaimer.textContent = "AI may make mistakes. Verify important information.";
-  form.append(composer, keys, disclaimer);
+  const privacy = document.createElement("p");
+  privacy.className = "graphify-ask-privacy";
+  const privacyLink = document.createElement("a");
+  privacyLink.href = "https://graphify.com/privacy";
+  privacyLink.target = "_blank";
+  privacyLink.rel = "noopener noreferrer";
+  privacyLink.textContent = "Privacy policy";
+  privacy.append(
+    document.createTextNode("Questions are recorded to improve these docs. "),
+    privacyLink,
+  );
+  form.append(composer, keys, disclaimer, privacy);
 
   panel.append(head, empty, log, form);
   root.append(launcher, panel);
@@ -245,6 +255,272 @@
     sessionId = raw.slice(0, 32);
   }
   newSession();
+
+  const DOCS_POSTHOG_TOKEN = "phc_BPqGbvsTRuoVm6ZhMYrKZ4m8Stk4KtUZMWFZgFXP59Px";
+  const QUESTION_EVENT = "docs.ask_graphify.question";
+  const ANSWER_EVENT = "docs.ask_graphify.answer";
+  const QUESTION_LIMIT = 1000;
+  const moduleUrls = new Set();
+  let analyticsClient = null;
+  let analyticsLookup = null;
+  let turnIndex = 0;
+  let activeAsk = null;
+
+  function rememberModule(name) {
+    try {
+      const url = new URL(name, location.href);
+      if (url.origin === location.origin && /^\/_mintlify\/assets\/module-[^/]+\.js$/.test(url.pathname)) {
+        moduleUrls.add(url.href);
+      }
+    } catch {
+      // Ignore malformed resource names.
+    }
+  }
+
+  function rememberLoadedModules() {
+    try {
+      for (const entry of performance.getEntriesByType("resource")) rememberModule(entry.name);
+    } catch {
+      // Resource timing is optional.
+    }
+    try {
+      for (const node of document.querySelectorAll("script[src], link[href]")) {
+        rememberModule(node.src || node.href);
+      }
+    } catch {
+      // Ignore lookup failures.
+    }
+  }
+
+  try {
+    rememberLoadedModules();
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) rememberModule(entry.name);
+    }).observe({ type: "resource", buffered: true });
+  } catch {
+    // Analytics discovery must not interrupt the chat.
+  }
+
+  function isDocsHost() {
+    try {
+      return location.hostname === "docs.graphify.com";
+    } catch {
+      return false;
+    }
+  }
+
+  function isDocsClient(client) {
+    return Boolean(
+      client &&
+      client.__loaded === true &&
+      typeof client.capture === "function" &&
+      client.config &&
+      client.config.token === DOCS_POSTHOG_TOKEN,
+    );
+  }
+
+  function optedOut(client) {
+    try {
+      return typeof client.has_opted_out_capturing === "function" && client.has_opted_out_capturing();
+    } catch {
+      return true;
+    }
+  }
+
+  async function findAnalyticsClient() {
+    if (!isDocsHost()) return null;
+    if (analyticsClient && isDocsClient(analyticsClient) && !optedOut(analyticsClient)) {
+      return analyticsClient;
+    }
+    if (isDocsClient(window.posthog)) {
+      analyticsClient = window.posthog;
+      return analyticsClient;
+    }
+    rememberLoadedModules();
+    for (const url of moduleUrls) {
+      try {
+        const mod = await import(url);
+        const client = [mod && mod.posthog, mod && mod.default].find((candidate) => isDocsClient(candidate));
+        if (client) {
+          analyticsClient = client;
+          return client;
+        }
+      } catch {
+        // A missing module is not a chat failure.
+      }
+    }
+    return null;
+  }
+
+  function lookupAnalyticsClient() {
+    if (!analyticsLookup) {
+      analyticsLookup = findAnalyticsClient().finally(() => {
+        analyticsLookup = null;
+      });
+    }
+    return analyticsLookup;
+  }
+
+  async function captureAsk(event, props, options) {
+    try {
+      if (!isDocsHost()) return;
+      let client = analyticsClient && isDocsClient(analyticsClient) ? analyticsClient : await lookupAnalyticsClient();
+      if (!client) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        client = await lookupAnalyticsClient();
+      }
+      if (!client || optedOut(client)) return;
+      client.capture(event, props, options);
+    } catch {
+      // Analytics must not interrupt the chat.
+    }
+  }
+
+  function redactQuestion(text) {
+    let out = String(text);
+    out = out.replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g, "[redacted]");
+    out = out.replace(/\b(https?|postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s/@:]+:[^\s/@]+@/gi, "$1://[redacted]@");
+    out = out.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+\/=-]{8,}/gi, "$1 [redacted]");
+    out = out.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, "[redacted email]");
+    out = out.replace(/\b(?:sk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|ph[xc]_[A-Za-z0-9]{16,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[A-Z0-9]{16}|AIza[A-Za-z0-9_-]{30,})\b/g, "[redacted]");
+    out = out.replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, "[redacted]");
+    out = out.replace(/(\b[\w-]*(?:api[_-]?key|api[_-]?token|access[_-]?token|auth[_-]?token|token|secret|password|passwd)["']?\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s"',;&]+)/gi, "$1[redacted]");
+    const chars = Array.from(out);
+    return {
+      question: chars.slice(0, QUESTION_LIMIT).join(""),
+      redacted: out !== text,
+      truncated: chars.length > QUESTION_LIMIT,
+    };
+  }
+
+  function pagePath() {
+    try {
+      return location.pathname || "/";
+    } catch {
+      return "/";
+    }
+  }
+
+  function newQuestionId() {
+    try {
+      return crypto.randomUUID();
+    } catch {
+      return String(Date.now()) + "-" + Math.random().toString(16).slice(2);
+    }
+  }
+
+  function idleAsk() {
+    return {
+      streamError: false,
+      fail() {},
+      stop() {},
+      succeed() {},
+      finish() {},
+    };
+  }
+
+  function beginAskAnalytics(text, starter) {
+    try {
+      const started = Date.now();
+      let safe = null;
+      try {
+        safe = redactQuestion(text);
+      } catch {
+        safe = null;
+      }
+      turnIndex += 1;
+      const ask = {
+        id: newQuestionId(),
+        path: pagePath(),
+        index: turnIndex,
+        started,
+        status: "success",
+        errorType: "",
+        httpStatus: 0,
+        streamError: false,
+        answered: false,
+        questionCapture: Promise.resolve(),
+      };
+      activeAsk = ask;
+      if (safe) {
+        ask.questionCapture = captureAsk(QUESTION_EVENT, {
+          question: safe.question,
+          question_redacted: safe.redacted,
+          question_truncated: safe.truncated,
+          page_path: ask.path,
+          is_starter: Boolean(starter),
+          turn_index: ask.index,
+          question_id: ask.id,
+        });
+      }
+      ask.fail = (type, httpStatus) => {
+        try {
+          ask.status = "error";
+          ask.errorType = type;
+          if (httpStatus) ask.httpStatus = httpStatus;
+        } catch {
+          // Ignore analytics state errors.
+        }
+      };
+      ask.stop = () => {
+        try {
+          ask.status = "stopped";
+          ask.errorType = "";
+          ask.httpStatus = 0;
+        } catch {
+          // Ignore analytics state errors.
+        }
+      };
+      ask.succeed = () => {
+        try {
+          if (ask.status === "stopped") return;
+          ask.status = "success";
+          ask.errorType = "";
+          ask.httpStatus = 0;
+        } catch {
+          // Ignore analytics state errors.
+        }
+      };
+      ask.finish = (turn, transport) => {
+        try {
+          if (ask.answered) return;
+          ask.answered = true;
+          if (activeAsk === ask) activeAsk = null;
+          if (!safe) return;
+          const props = {
+            question_id: ask.id,
+            page_path: ask.path,
+            status: ask.status,
+            answer_length: turn && typeof turn.raw === "string" ? turn.raw.length : 0,
+            has_sources: Boolean(turn && turn.sources && turn.sources.length),
+            source_count: turn && turn.sources ? turn.sources.length : 0,
+            duration_ms: Math.max(0, Date.now() - ask.started),
+          };
+          if (ask.status === "error") {
+            props.error_type = ask.errorType || "network";
+            if (ask.errorType === "http" && ask.httpStatus) props.http_status = ask.httpStatus;
+          }
+          const options = transport ? { transport } : undefined;
+          Promise.resolve(ask.questionCapture).then(() => captureAsk(ANSWER_EVENT, props, options)).catch(() => {});
+        } catch {
+          // Analytics must not interrupt chat cleanup.
+        }
+      };
+      return ask;
+    } catch {
+      return idleAsk();
+    }
+  }
+
+  window.addEventListener("pagehide", () => {
+    try {
+      if (!activeAsk || activeAsk.answered) return;
+      activeAsk.stop();
+      activeAsk.finish(activeAsk.turn, "sendBeacon");
+    } catch {
+      // Analytics must not interrupt page exit.
+    }
+  });
 
   function safeHttpsUrl(value, base) {
     try {
@@ -1089,6 +1365,7 @@
     log.replaceChildren();
     starters.hidden = false;
     newSession();
+    turnIndex = 0;
     refreshTools();
     if (!panel.hidden) input.focus();
   }
@@ -1283,7 +1560,7 @@
     send(question);
   });
 
-  async function send(question) {
+  async function send(question, options) {
     const text = question.trim().slice(0, MAX_CHARS);
     if (!text || inflight) return;
     starters.hidden = true;
@@ -1292,6 +1569,13 @@
     setBusy(true);
     const controller = new AbortController();
     inflight = controller;
+    let ask = idleAsk();
+    try {
+      ask = beginAskAnalytics(text, options && options.starter) || idleAsk();
+      ask.turn = turn;
+    } catch {
+      ask = idleAsk();
+    }
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
@@ -1304,17 +1588,29 @@
         }),
       });
       if (!response.ok || !response.body) {
+        try { ask.fail("http", response.status); } catch {}
         showNotice(turn, "Ask Graphify is unavailable right now.");
         return;
       }
       await readStream(response.body, turn);
+      try {
+        if (controller.signal.aborted) ask.stop();
+        else if (ask.streamError) ask.fail("stream");
+        else if (!turn.raw.trim()) ask.fail("empty");
+        else ask.succeed();
+      } catch {
+        // Analytics must not change the chat result.
+      }
     } catch (error) {
-      if (!(error && error.name === "AbortError")) {
+      if (error && error.name === "AbortError") {
+        try { ask.stop(); } catch {}
+        if (!turn.raw) showNotice(turn, "Stopped.");
+      } else {
+        try { ask.fail("network"); } catch {}
         showNotice(turn, "Ask Graphify is unavailable right now.");
-      } else if (!turn.raw) {
-        showNotice(turn, "Stopped.");
       }
     } finally {
+      try { ask.finish(turn); } catch {}
       finishTurn(turn);
       if (inflight === controller) inflight = null;
       setBusy(false);
@@ -1357,6 +1653,7 @@
     } else if (event.type === "data-step" && !turn.raw && event.data && typeof event.data.message === "string") {
       turn.status.textContent = event.data.message.slice(0, 80);
     } else if (event.type === "error") {
+      if (activeAsk) activeAsk.streamError = true;
       showNotice(turn, "Ask Graphify could not answer that.");
     } else if (event.type === "source-url" && typeof event.url === "string") {
       turn.sources.push({

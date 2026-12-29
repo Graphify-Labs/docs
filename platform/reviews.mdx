@@ -126,6 +126,8 @@ Each completed review gives the pull request a merge confidence score from 1 to 
 | Only P3 bugs or cleanup suggestions | 4/5 | **Looks safe to merge** |
 | Nothing | 5/5 | **Looks safe to merge** |
 
+The score card in the app includes **Why X/5**, where X is the score. Open it to see the reasons, worst first.
+
 The worst confirmed bug sets the score. A few details:
 
 - **Limited reach** means the review ranked the bug's impact as moderate, and the bug either stays within a small part of the code or only happens under specific conditions. Several P2 bugs, a P2 bug that ordinary use can hit, and a P2 bug without that ranking still score 3/5. A 4/5 from one P2 bug still says **Review before merging**, because there is a real bug to look at.
@@ -174,9 +176,21 @@ On **Repositories**, open **Options** for the repository and switch **PR reviews
 
 <img src="https://graphify.com/assets/shots/reviews.webp" alt="Graphify Reviews with pull request runs, findings, and affected code" width="1704" height="910" className="block h-auto w-full" />
 
-The review header has **Copy fix prompt** next to **Open PR** and **Ask about this PR**. The button includes a count, for example **Copy fix prompt 5**. It copies one fix prompt covering the review's confirmed bugs, for your coding agent. After you copy, the button reads **Copied**. A review that only has code impact notes doesn't show the button.
+On a GitHub pull request review, the header leads with **Review** and **Merge**. **Open PR** and **Ask about this PR** are in the **Options for this PR** menu. **Copy fix prompt** sits beside the findings. The button includes a count, for example **Copy fix prompt 5**. It copies one fix prompt covering the review's confirmed bugs, for your coding agent. After you copy, the button reads **Copied**. A review that only has code impact notes doesn't show the button.
+
+Findings are one-line rows, sorted by severity. When several findings share one cause, the list groups them as **One cause, N findings**, with **Copy fix prompt** for all N. When the same bug appears in more than one place, the row reads **Same bug in N places**. Turn on **Hide bugs not added by this PR** to hide bugs that were already in the code. Cleanup suggestions stay folded until you open them.
 
 Graph context helps you look beyond the diff: callers, dependencies, and relationships can explain why a small edit has wider effects.
+
+## Act on a GitHub pull request
+
+These actions work for GitHub pull requests. They are off in the Playground.
+
+Open the pull request's review in Graphify. Connect your own GitHub account under **Settings** > **Permissions**, in **Your GitHub account**. Use **Connect GitHub**, **Reconnect GitHub**, or **Disconnect** there.
+
+Click **Review** to **Approve**, **Request changes**, or **Comment**. Click **Merge** to merge. The merge menu also offers the merge methods the repository allows, and **Close pull request**. A closed pull request shows **Reopen PR**. Graphify posts each action as your GitHub account. GitHub applies your repository permissions and branch protection.
+
+Before you approve, request changes, or merge, the dialog lists bugs that are still open. If new commits landed after the review, the dialog says so and asks you to confirm the latest commit. If the review flagged possible malicious code, the dialog shows **Possible malicious code** before you continue.
 
 ## Review and verification
 

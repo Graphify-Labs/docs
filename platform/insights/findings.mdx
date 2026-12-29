@@ -17,9 +17,9 @@ If some repository scans didn't finish, a banner at the top reads **Some checks 
 | --- | --- | --- |
 | **Dead code** | A type badge with a count such as "1 symbol", a title, and a description such as "No recorded callers were found in the completed usage checks." The card also shows the repository and the file. | Dynamic or outside use, such as reflection, config, or another service. |
 | **Duplicate code** | A type badge with a count such as "3 locations", a title, a description of the match, the repository and the file. | Compare their callers before you change one of them. |
-| Pull request findings | A severity word (**Critical**, **High**, **Medium**, or **Low**), **PR #n**, the evidence label when the finding was confirmed, a relative time, the path and line, and the title and description. | The evidence, then the code. |
+| Pull request findings | A priority code (**P0**, **P1**, **P2**, or **P3**), **PR #n**, the evidence label when the finding was confirmed, a relative time, the path and line, and the title and description. Hover the code to see **Critical**, **High**, **Medium**, or **Low**. | The evidence, then the code. |
 
-Every card has **Copy fix prompt**. Paste it into your coding agent. For dead code or duplicate code, the prompt lists what Graphify verified, what it didn't check, when to leave the code as it is, and numbered steps, and asks the agent to end with a `DECISION:` line. It tells the agent not to commit, push or open a pull request. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
+Every card has **Copy fix prompt**. Paste it into your coding agent. On a computer, an active finding can also show **Open in Cursor**, **Open in Codex**, or **Open in VS Code**. For dead code or duplicate code, the prompt lists what Graphify verified, what it didn't check, when to leave the code as it is, and numbered steps, and asks the agent to end with a `DECISION:` line. It tells the agent not to commit, push or open a pull request. See [Hand an insight to your agent](/platform/insights#hand-an-insight-to-your-agent).
 
 ## Copy several findings at once
 
@@ -47,7 +47,7 @@ Tick the cards you want, or choose **Select all on this page**. The strip then s
 | Sort | **Newest first**, **Oldest first**, **Highest priority (PRs)** |
 | PR category | **All review findings**, **Bugs**, **Improvements** |
 | PR evidence | **Any evidence**, **Not yet verified**, **Supported by code**, **Confirmed by test** |
-| PR priority | `P0` to `P3`. Cards show the same levels as **Critical**, **High**, **Medium**, and **Low**. `P0` is **Critical**. |
+| PR priority | `P0` to `P3`. Pull request cards show the code. Hover it for **Critical**, **High**, **Medium**, or **Low**. `P0` is **Critical**. Repository findings keep their own labels. |
 
 On a pull request card, confirmed evidence reads **Checked against the code** or **Confirmed by a test**. The Filters popover uses **Supported by code** and **Confirmed by test** for the same levels. **Not yet verified** is a claim nobody has checked yet. **Checked against the code** means the review traced the problem in the source. **Confirmed by a test** means a test reproduced it.
 

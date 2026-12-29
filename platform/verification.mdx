@@ -119,7 +119,7 @@ Expected a run? Check that **Formal verification** is on in [Repositories and bu
 
 ## FAQ
 
-**What does formal verification catch beyond a review?** A review can surface a concern to investigate. Formal verification compares supported changed functions and labels each one **Behavior changed**, **Proven same**, **No change found**, **Not checked**, or **Couldn't run**. A check passes only when every changed function is **Proven same**, within the bounds the proof covers. "Same as before" isn't "correct". A function the check never ran counts as not verified. Each run checks a limited number of functions within a time limit.
+**What does formal verification catch beyond a review?** A review can flag a concern for you to investigate. Formal verification checks whether each supported changed function still behaves like its previous version, and it can show an input where the result differs. A pass means those functions were proven the same within the bounds of the check, not that the old behavior was correct.
 
 ## Next steps
 

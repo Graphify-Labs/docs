@@ -174,7 +174,7 @@ See [Graph explorer](/platform/graphs) for how to build and open a combined grap
 
 ## What your agent can do
 
-Your client builds its tool list from the server's `tools/list` response, so the client's tool panel always shows the current set. Trust that list over any written summary. Tool responses return compact JSON by default. Repository tools such as `list_repositories`, `query_graph`, `graphify_find`, `graphify_callers`, `graphify_impact`, and `recall` come from the indexed graph. `list_repositories` returns compact rows. Pass `query` to filter by name, `offset` and `limit` to page, and `full=true` when you need every field. `graphify_node` accepts a symbol name, a file path, `path::symbol`, or a `search` result ID. For the job-to-tool map and pasteable prompts, see [What your agent can do](/agents/capabilities) and [Use Graphify from your agent](/agents/recipes).
+Your client builds its tool list from the server's `tools/list` response, so the client's tool panel always shows the current set. Trust that list over any written summary. Tool responses return compact JSON by default. Repository tools such as `list_repositories`, `query_graph`, `graphify_find`, `graphify_callers`, `graphify_impact`, and `recall` come from the indexed graph. Filter `list_repositories` with `query`, page with `offset` and `limit`, and pass `full=true` when you need every field. `graphify_node` accepts a symbol name, a file path, `path::symbol`, or a `search` result ID. For the job-to-tool map and pasteable prompts, see [What your agent can do](/agents/capabilities) and [Use Graphify from your agent](/agents/recipes).
 
 Graphify also adds these workspace and review tools to every session:
 

@@ -207,6 +207,7 @@
               "cookbooks/overview",
               "cookbooks/onboard-to-a-codebase",
               "cookbooks/fastapi-and-django",
+              "cookbooks/blood-repository",
               "cookbooks/plan-a-refactor",
               "cookbooks/read-your-graph",
               "cookbooks/govern-codebase-non-engineer",
@@ -1615,6 +1616,58 @@
     {
       "source": "/open-source/build-a-graph",
       "destination": "/open-source/quickstart"
+    },
+    {
+      "source": "/cli/configuration",
+      "destination": "/open-source/configuration/cli"
+    },
+    {
+      "source": "/cli-quickstart",
+      "destination": "/open-source/quickstart"
+    },
+    {
+      "source": "/open-source/querying",
+      "destination": "/open-source/features/querying"
+    },
+    {
+      "source": "/open-source/environment-variables",
+      "destination": "/open-source/configuration/environment-variables"
+    },
+    {
+      "source": "/features/incremental-updates",
+      "destination": "/open-source/features/incremental-updates"
+    },
+    {
+      "source": "/platform/security",
+      "destination": "/platform/support/security"
+    },
+    {
+      "source": "/how-graphify-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/docs/how-it-works",
+      "destination": "/concepts/how-it-works"
+    },
+    {
+      "source": "/integrations/kimi",
+      "destination": "/integrations/other-agents"
+    },
+    {
+      "source": "/integrations/mcp-tools",
+      "destination": "/open-source/features/mcp-tools"
+    },
+    {
+      "source": "/pr-review",
+      "destination": "/platform/reviews"
+    },
+    {
+      "source": "/graphify-cli",
+      "destination": "/open-source/overview"
+    },
+    {
+      "source": "/open-source/integrations/google-antigravity",
+      "destination": "/integrations/antigravity"
     }
   ]
 }

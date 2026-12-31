@@ -33,7 +33,7 @@ Pick the path that matches how you run Graphify. Graphify builds and hosts the g
 
 <Tabs>
   <Tab title="Graphify">
-    - Repositories connected and showing **Indexed** in the Console. See the [Quickstart](/platform/quickstart).
+    - Repositories connected and showing **Indexed** in Graphify. See the [Quickstart](/platform/quickstart).
     - Your agent connected to the hosted MCP server and signed in. For Claude Code:
 
       ```bash
@@ -271,6 +271,8 @@ An agent that didn't call Graphify says so. An agent that did names the calls, a
 ## When it goes wrong
 
 **The agent still greps first.** Make the trigger concrete: "before the first grep, glob or file read", not "when helpful". With Graphify CLI, check `.claude/settings.json` has the `hook-guard` entries, or turn on strict mode.
+
+**Claude Code compacted the session.** Claude Code reloads the project-root `CLAUDE.md` after compaction. Keep the Graphify rule there, not only in a nested file. See [what survives compaction](https://code.claude.com/docs/en/context-window#what-survives-compaction).
 
 **The agent says Graphify isn't available.** On Graphify, run `/mcp` and authenticate again. With Graphify CLI, run `graphify --version` in the same terminal the agent uses.
 

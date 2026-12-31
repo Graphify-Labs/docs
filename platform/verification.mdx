@@ -117,6 +117,10 @@ Expected a run? Check that **Formal verification** is on in [Repositories and bu
 [Learning](/platform/learning) tunes review feedback only. It can't change verdicts. The enterprise CLI's `verify-edit` is documented separately in the [verification reference](https://graphify.com/docs/verification?utm_source=docs&utm_medium=link&utm_campaign=platform-verification).
 </Note>
 
+## FAQ
+
+**What does formal verification catch beyond a review?** A review can flag a concern for you to investigate. Formal verification checks whether each supported changed function still behaves like its previous version, and it can show an input where the result differs. A pass means those functions were proven the same within the bounds of the check, not that the old behavior was correct.
+
 ## Next steps
 
 <HostedMcpCard />

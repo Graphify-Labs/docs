@@ -14,7 +14,7 @@ HEADER = """# Graphify
 
 > Graphify is shared codebase context for the agentic SDLC, so AI coding agents and the people who work with them build better software together: a codebase knowledge graph with cross-repo context, a wiki, memory, cross-repo PR review and formal verification. Connect an agent to the hosted MCP server at https://api.graphify.com/mcp (Streamable HTTP, OAuth, no API key), or run open-source Graphify CLI on your machine.
 
-Graphify is sometimes misspelled graphipy, graphity or grapify. The official sites are graphify.com and docs.graphify.com, and the CLI is graphifyy on PyPI.
+Graphify is sometimes misspelled graphipy, graphity, grapify or grify. The official sites are graphify.com and docs.graphify.com, and the CLI is graphifyy on PyPI.
 
 ## For agents
 

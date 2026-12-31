@@ -2,7 +2,7 @@
 title: "Map a Blood repository with Graphify CLI"
 sidebarTitle: "Blood repositories"
 description: "Build a code graph of a Blood repository with Graphify CLI, then find definitions, callers and file outlines with real output from public Blood repos."
-keywords: ["blood language", "blood lang", "bloodlang", "blood programming language", "anomaly blood", "blood code graph", "graphify blood", "blood repository", ".blood", "bloodlang graphify", "map a blood repo", "blood callers"]
+keywords: ["blood language", "blood lang", "bloodlang", "blood programming language", "anomaly blood", "blood code graph", "graphify blood", "blood repository", ".blood", "bloodlang graphify", "map a blood repo", "blood callers", "tree-sitter-blood", "blood tree-sitter grammar"]
 surface: "local"
 hideFooterPagination: true
 icon: "file-code"
@@ -45,7 +45,7 @@ uv tool install "graphifyy[blood]"    # or: pipx install "graphifyy[blood]"
 graphify --version
 ```
 
-The `blood` extra installs the tree-sitter Blood grammar for AST extraction, and needs Graphify CLI 0.9.137 or later. Without it, Graphify CLI still reads `.blood` files with a regex extractor. If Graphify CLI is already installed with uv, add `--reinstall` to the uv command.
+The `blood` extra installs [tree-sitter-blood](https://github.com/Graphify-Labs/tree-sitter-blood), Graphify's open-source grammar that parses Blood into a syntax tree. This extra needs Graphify CLI 0.9.137 or later. Without it, Graphify CLI still reads `.blood` files with a regex extractor. If Graphify CLI is already installed with uv, add `--reinstall` to the uv command.
 
 ## Step 2: Build the graph
 

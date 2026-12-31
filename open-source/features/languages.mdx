@@ -1,7 +1,7 @@
 ---
 title: "Supported inputs"
-description: "The languages, schemas, documents, and media Graphify can map, which extractor handles each, and the optional extras to install."
-keywords: ["supported languages", "blood", ".blood", "does graphify support blood", "kotlin", ".kt", ".kts", "does graphify support kotlin", "ruby", "rails", "ruby on rails", ".rb", ".rake", "does graphify support ruby", "does graphify support rails", "file extensions", "terraform hcl", "documents and media", "sql", "oracle", "plsql", "pl/sql", "t-sql", "postgres", "c#", "csharp", "c sharp", "javascript", "typescript", "node.js", "nodejs", "node", "node js", "does graphify support node", "package.json", "esm", "commonjs", "dart", "flutter", "django", "fastapi", "flask", "python web framework", "spring", "micronaut", "egui", "redscript", "unsupported language", "markitdown", "convert docs to markdown for agents", "pdf to markdown for ai", "oracl", "liquid", "shopify", ".liquid", "shopify theme", "python", "does graphify support python", "python grammar", "tree-sitter python", "tree-sitter grammar", "supported inputs python", "php", "does graphify support php", "laravel", "does graphify support laravel", "blade", "livewire", "helm", "helm chart", "chart.yaml", "values.yaml", "kubernetes", "k8s", "yaml", "cloudformation", "aws cloudformation", "aws sam", "cloudforma", "godot", "gdscript", ".gd", "does graphify support godot"]
+description: "The languages, schemas, documents, and media Graphify can map, including Blood, which extractor handles each, and the optional extras to install."
+keywords: ["supported languages", "blood", ".blood", "does graphify support blood", "blood language", "blood lang", "bloodlang", "blood programming language", "anomaly blood", "blood code graph", "kotlin", ".kt", ".kts", "does graphify support kotlin", "ruby", "rails", "ruby on rails", ".rb", ".rake", "does graphify support ruby", "does graphify support rails", "file extensions", "terraform hcl", "documents and media", "sql", "oracle", "plsql", "pl/sql", "t-sql", "postgres", "c#", "csharp", "c sharp", "javascript", "typescript", "node.js", "nodejs", "node", "node js", "does graphify support node", "package.json", "esm", "commonjs", "dart", "flutter", "django", "fastapi", "flask", "python web framework", "spring", "micronaut", "egui", "redscript", "unsupported language", "markitdown", "convert docs to markdown for agents", "pdf to markdown for ai", "oracl", "liquid", "shopify", ".liquid", "shopify theme", "python", "does graphify support python", "python grammar", "tree-sitter python", "tree-sitter grammar", "supported inputs python", "php", "does graphify support php", "laravel", "does graphify support laravel", "blade", "livewire", "helm", "helm chart", "chart.yaml", "values.yaml", "kubernetes", "k8s", "yaml", "cloudformation", "aws cloudformation", "aws sam", "cloudforma", "godot", "gdscript", ".gd", "does graphify support godot"]
 surface: "both"
 icon: "languages"
 ---
@@ -56,6 +56,27 @@ Graphify parses `.rb` and `.rake` files with the tree-sitter Ruby grammar. It ex
 
 A Rails app is Ruby, so models, controllers, and concerns show up as those classes and methods. Association macros such as `has_many`, and methods created with `define_method` or `attr_accessor`, do not become their own nodes; add a `def` if you want the method in the graph. A routes file that only calls the routing DSL, with no class or method definitions, yields no symbols. `Gemfile`, `Rakefile`, and `.gemspec` files are skipped because they have no supported extension. `require` and `require_relative` do not become import edges. Calls across `.rb` files are still linked when the receiver's class can be inferred.
 
+## Blood
+
+Blood is Anomaly's systems language ([anomalyco/blood](https://github.com/anomalyco/blood)), and its source files end in `.blood`. Open-source Graphify reads `.blood` files from Graphify CLI 0.9.135. From Graphify CLI 0.9.137, install the `blood` extra for AST extraction with the tree-sitter Blood grammar:
+
+```bash
+uv tool install "graphifyy[blood]"
+```
+
+Without that extra, Graphify CLI uses a regex extractor, so Blood files are still mapped.
+
+Graphify extracts namespaces, free functions, methods, structs, enums with their variants, traits, type aliases, consts, and Blood items such as `service`, `layer`, `bundle`. `test` and `prop` blocks become nodes too. An enum is linked to each of its variants with a `case_of` edge, a type is linked to its methods, and `impl Trait for Type` is linked to the trait. Calls are linked, including calls that use a function's full namespace name, such as `otel.encode(x)`, when that name matches exactly one function. Dependencies listed in `package.blood` become import edges. Files named like `foo_tests.blood` are treated as test files.
+
+For example, on [cyriltovena/leech](https://github.com/cyriltovena/leech), a public Blood repository, `def` finds where a function is defined:
+
+```text
+$ graphify def "list_all"
+scan.blood:275  priv fn list_all(s: Scan) needs { std.os.Libc, Folder } {
+```
+
+See [Blood repositories in the Playground](https://graphify.com/playground/blood), or follow [Map a Blood repository with Graphify CLI](/cookbooks/blood-repository) for a full run with real output.
+
 ## Documents and media
 
 | Input | Setup |
@@ -98,7 +119,7 @@ In 0.9.123, these are the extensions in `graphify/detect.py`:
 
 | Group | Extensions |
 | --- | --- |
-| Code | `.py` `.ts` `.tsx` `.js` `.jsx` `.mjs` `.cjs` `.go` `.rs` `.java` `.kt` `.kts` `.scala` `.groovy` `.gradle` `.c` `.h` `.cpp` `.cc` `.hpp` `.cu` `.cs` `.vb` `.fsproj` `.csproj` `.razor` `.cshtml` `.xaml` `.swift` `.m` `.mm` `.rb` `.rake` `.php` `.lua` `.luau` `.zig` `.ex` `.exs` `.erl` `.hrl` `.ml` `.mli` `.jl` `.r` `.dart` `.vue` `.svelte` `.astro` `.sol` `.sql` `.sh` `.bash` `.ps1` `.liquid` `.f90` and other Fortran forms, `.pas` `.dpr` and other Pascal/Delphi forms, `.v` `.sv` `.cbl` `.cob` `.lisp` `.cl` `.robot` `.resource` `.cls` `.trigger` `.tf` `.tfvars` `.hcl` `.json` `.yaml` `.yml`, and more |
+| Code | `.py` `.ts` `.tsx` `.js` `.jsx` `.mjs` `.cjs` `.go` `.rs` `.java` `.kt` `.kts` `.scala` `.groovy` `.gradle` `.c` `.h` `.cpp` `.cc` `.hpp` `.cu` `.cs` `.vb` `.fsproj` `.csproj` `.razor` `.cshtml` `.xaml` `.swift` `.m` `.mm` `.rb` `.rake` `.php` `.lua` `.luau` `.zig` `.ex` `.exs` `.erl` `.hrl` `.ml` `.mli` `.jl` `.r` `.dart` `.vue` `.svelte` `.astro` `.sol` `.sql` `.sh` `.bash` `.ps1` `.liquid` `.f90` and other Fortran forms, `.pas` `.dpr` and other Pascal/Delphi forms, `.v` `.sv` `.cbl` `.cob` `.lisp` `.cl` `.blood` `.robot` `.resource` `.cls` `.trigger` `.tf` `.tfvars` `.hcl` `.json` `.yaml` `.yml`, and more |
 | Documents | `.md` `.mdx` `.qmd` `.txt` `.rst` `.html` `.skill` `.j2` `.jinja` `.jinja2` |
 | Papers | `.pdf` |
 | Office | `.docx` `.xlsx` |
@@ -134,7 +155,7 @@ python -c "import graphify.detect as d; print(sorted(d.CODE_EXTENSIONS))"
 
 **Does Graphify support CloudFormation and AWS SAM templates?** Yes, as YAML configuration. CloudFormation and SAM `.yaml` and `.yml` templates become nodes for their keys, and short-form intrinsic tags such as `!Ref`, `!Sub`, and `!GetAtt` are accepted without raising a parse error. Graphify reads the template as written; it does not evaluate intrinsic functions or deploy stacks.
 
-**Does Graphify support Blood?** Yes. Graphify parses `.blood` files. With Graphify CLI 0.9.137 or later, install `graphifyy[blood]` for AST extraction. Without that extra, Graphify CLI uses a regex extractor. It extracts functions, methods, structs, enums, traits, and Blood items such as `service`, `layer`, `bundle`, and `namespace`. Calls that use a function's full namespace name, such as `otel.encode(x)`, are linked when that name matches exactly one function. Files named like `foo_tests.blood` are treated as test files.
+**Does Graphify support Blood?** Yes. Graphify parses `.blood` files. With Graphify CLI 0.9.137 or later, install `graphifyy[blood]` for AST extraction. Without that extra, Graphify CLI uses a regex extractor. It extracts functions, methods, structs, enums, traits, and Blood items such as `service`, `layer`, `bundle`, and `namespace`. Calls that use a function's full namespace name, such as `otel.encode(x)`, are linked when that name matches exactly one function. Files named like `foo_tests.blood` are treated as test files. See [Blood](#blood) for the install and a real example. [See Blood repositories in the Playground](https://graphify.com/playground/blood).
 
 **Does Graphify support Godot?** Not GDScript yet. `.gd` scripts and `.tscn` scenes have no supported extension, so Graphify skips them. A Godot project written in C# is parsed as C#. To ask for GDScript, open an issue on the [Graphify CLI repo](https://github.com/Graphify-Labs/graphify).
 

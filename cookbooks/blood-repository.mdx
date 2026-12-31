@@ -1,0 +1,234 @@
+---
+title: "Map a Blood repository with Graphify CLI"
+sidebarTitle: "Blood repositories"
+description: "Build a code graph of a Blood repository with Graphify CLI, then find definitions, callers and file outlines with real output from public Blood repos."
+keywords: ["blood language", "blood lang", "bloodlang", "blood programming language", "anomaly blood", "blood code graph", "graphify blood", "blood repository", ".blood", "bloodlang graphify", "map a blood repo", "blood callers"]
+surface: "local"
+hideFooterPagination: true
+icon: "file-code"
+tag: "NEW"
+---
+
+import OnMachineNote from '/snippets/on-machine-note.mdx';
+
+<OnMachineNote />
+
+[Blood](https://github.com/anomalyco/blood) is Anomaly's systems language, and its source files end in `.blood`. Open-source Graphify reads `.blood` files, so a Blood repository gets a code graph you can query from the terminal. This recipe builds graphs of two public Blood repositories, [cyriltovena/leech](https://github.com/cyriltovena/leech) and [anomalyco/crypt](https://github.com/anomalyco/crypt), and shows the commands that answer questions about them. Every output on this page is real, from Graphify CLI 0.9.139 with the `blood` extra, with long outputs trimmed. Your counts will differ.
+
+For what the Blood extractor maps, see [Blood on Supported inputs](/open-source/features/languages#blood).
+
+## The scenario
+
+You work on a Blood codebase, or you are reading one for the first time. You want to know where a function is defined, which file holds a struct and its methods, what calls a function, and which tests exercise it. You want answers that cite files and lines.
+
+## What you'll build
+
+- A local code graph of a Blood repository in `graphify-out/`, with no API key and no model.
+- A set of `def`, `outline`, `explain` and `callers` commands you can reuse on your own Blood code.
+
+## Setup
+
+- `uv` or `pipx`. See [Installation](/open-source/installation).
+- A Blood repository. To follow along exactly, clone the two used here:
+
+```bash
+git clone https://github.com/cyriltovena/leech
+git clone https://github.com/anomalyco/crypt
+```
+
+The runs below used leech at `3726081` and crypt at `b74a19c`.
+
+## Step 1: Install Graphify CLI with the Blood extra
+
+```bash
+uv tool install "graphifyy[blood]"    # or: pipx install "graphifyy[blood]"
+graphify --version
+```
+
+The `blood` extra installs the tree-sitter Blood grammar for AST extraction, and needs Graphify CLI 0.9.137 or later. Without it, Graphify CLI still reads `.blood` files with a regex extractor. If Graphify CLI is already installed with uv, add `--reinstall` to the uv command.
+
+## Step 2: Build the graph
+
+Run this in the repository folder. `graphify update` parses code locally and needs no model:
+
+```bash
+graphify update .
+```
+
+```text
+[graphify watch] Rebuilt: 1024 nodes, 1711 edges, 55 communities
+[graphify watch] graph.json, graph.html and GRAPH_REPORT.md updated in graphify-out
+```
+
+| Repository | Graph |
+| --- | --- |
+| leech at `3726081` | 1,024 nodes, 1,711 edges, 55 communities |
+| crypt at `b74a19c` | 19,716 nodes, 51,996 edges, 547 communities |
+
+On crypt, the build also prints that the graph is above the 5,000 node limit and writes an aggregated view to `graph.html`. The queries below still read the full `graph.json`.
+
+## Step 3: Find where a function is defined
+
+`def` prints the file, line and signature of a symbol:
+
+```text
+$ graphify def "list_all"
+scan.blood:275  priv fn list_all(s: Scan) needs { std.os.Libc, Folder } {
+```
+
+On crypt:
+
+```text
+$ graphify def "reduce"
+client/reduce.blood:1159  pub fn reduce(mut s: Shell, act: Act) -> Cmd<Act> {
+```
+
+## Step 4: List the symbols in a file
+
+`outline` lists the symbols in one file with their line numbers. On `scan.blood` in leech, it lists the namespace, consts, structs, methods and functions:
+
+```text
+$ graphify outline scan.blood
+scan.blood:3  leech
+scan.blood:6  BIG_FILE
+scan.blood:8  MAX_WORKERS
+scan.blood:9  CHUNK
+scan.blood:11  DATALESS
+scan.blood:13  MOUNT_ROOT
+scan.blood:16  Want
+scan.blood:31  OPTIONS
+scan.blood:34  Folder
+scan.blood:35  .attributes()
+...
+scan.blood:149  Batch
+scan.blood:151  .new()
+scan.blood:155  Scan
+scan.blood:171  .new()
+...
+scan.blood:195  .run()
+...
+scan.blood:275  list_all()
+...
+```
+
+Methods are listed with a leading dot, such as `.run()`, under the struct they belong to.
+
+## Step 5: See what a function connects to
+
+`explain` shows a symbol's callers, callees and other connections, each with its file and line:
+
+```text
+$ graphify explain "reduce"
+Node: reduce()
+  ID:        client_reduce_reduce
+  Source:    client/reduce.blood L1159
+  Type:      code
+  Community: reduce
+  Degree:    198
+
+Connections (198):
+  --> request() [calls] [INFERRED 0.85] client/reduce.blood:L1196,L1294,L1363,L1369,L1370,L1407,L1408,L1409,L1411,L1414
+  --> palette_refresh() [calls] [INFERRED 0.85] client/reduce.blood:L1458,L1472,L1478,L1493
+  <-- crypt [contains] [EXTRACTED] client/reduce.blood:L1159
+  --> red_palette() [calls] [EXTRACTED] client/reduce.blood:L1398
+  --> red_blur() [calls] [EXTRACTED] client/reduce.blood:L1215
+  ...
+  <-- test "manual refresh posts quiet static bottom notice only when the inline band is hidden" [calls] [INFERRED 0.85] client/refresh_feedback_tests.blood:L174,L201,L221,L230,L239,L251,L261,L268,L281,L286,L306,L331
+  ...
+  <-- test "manual CheckMail sends report_queued and transitions through Checking, AwaitingDir, Holding, Done, Idle" [calls] [INFERRED 0.85] client/refresh_feedback_tests.blood:L66,L110,L124,L140,L150,L165
+  ...
+  ... and 178 more (--all lists all 198)
+  Grouped by file:
+    --> client/reduce.blood: 145 connections
+    <-- client/reader_tests.blood: 10 connections
+    <-- client/refresh_feedback_tests.blood: 10 connections
+    <-- client/signature_image_tests.blood: 4 connections
+    <-- client/draft_phase_tests.blood: 3 connections
+    <-- client/host.blood: 1 connection
+    <-- client/keys_tests.blood: 1 connection
+```
+
+The `test "..."` callers come from `_tests.blood` files, so this one command shows both the functions `reduce()` calls and the tests that exercise it. `EXTRACTED` edges are read straight from the source. `INFERRED` edges come from resolving names, so open the cited line before you rely on one.
+
+## Step 6: List the callers of a function
+
+`callers` lists each call site with its file, line and calling function or test:
+
+```text
+$ graphify callers "reduce"
+client/draft_phase_tests.blood:123  test "plain Send cancels an outstanding mark-done request while preserving Sending"
+client/draft_phase_tests.blood:136  test "plain Send cancels an outstanding mark-done request while preserving Sending"
+client/draft_phase_tests.blood:307  test "rejected plain Send keeps pending Send with done=false and does not revive Send later"
+...
+client/host.blood:72  imported()
+client/keys_tests.blood:12  .on()
+client/reader_tests.blood:100  test "expanding older HTML-only message via MessageToggle requests RichBody once and loads it"
+...
+```
+
+## When a name is ambiguous
+
+A name that exists in more than one file returns each match. `explain` lists the files and asks for the `path::symbol` form:
+
+```text
+$ graphify explain ".new"
+Ambiguous: '.new' matches 2 nodes in different files.
+  disk.blood
+    id: disk_disk_new
+  scan.blood
+    id: scan_batch_new
+Retry with path::symbol using one of the paths above (e.g. <path>::.new()) or the full node id.
+```
+
+Retry with the path and the symbol:
+
+```text
+$ graphify explain "disk.blood::.new"
+Node: .new()
+  ID:        disk_disk_new
+  Source:    disk.blood L77
+  Type:      code
+  Community: leech
+  Degree:    35
+
+Connections (35):
+  <-- Disk [method] [EXTRACTED] disk.blood:L77
+  <-- with_item() [calls] [INFERRED 0.55] leech_tests.blood:L440
+  <-- main() [calls] [INFERRED 0.55] main.blood:L29
+  ...
+```
+
+If the `path::symbol` form still matches more than one node, the message lists each match with its node id. Retry with that full node id, for example `graphify explain "disk_disk"`.
+
+## See Blood repositories in the Playground
+
+The [Blood page in the Playground](https://graphify.com/playground/blood) links wikis of public Blood repositories, including Blood itself, so you can read a Blood codebase as a wiki before you clone it.
+
+## Keep the graph fresh
+
+After you change code, run `graphify update .` again. It reparses only what changed. To do this on every commit and branch switch, run `graphify hook install`. See [Keep the graph current](/open-source/features/keep-the-graph-fresh).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Does Graphify support Blood?" icon="circle-check">
+    Yes. Open-source Graphify reads `.blood` files from Graphify CLI 0.9.135. See [Blood on Supported inputs](/open-source/features/languages#blood) for what it extracts.
+  </Accordion>
+  <Accordion title="Do I need the blood extra?" icon="package">
+    Install `graphifyy[blood]` on Graphify CLI 0.9.137 or later for AST extraction with the tree-sitter Blood grammar. Without the extra, Graphify CLI uses a regex extractor.
+  </Accordion>
+  <Accordion title="Do I need an API key?" icon="key-round">
+    No. `graphify update .` parses code locally. A model is only used for docs, papers and images.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Supported inputs" icon="languages" href="/open-source/features/languages#blood">
+    See what Graphify extracts from Blood and other languages.
+  </Card>
+  <Card title="Query the graph" icon="search" href="/open-source/features/querying">
+    Ask questions with query, path and explain.
+  </Card>
+</Columns>

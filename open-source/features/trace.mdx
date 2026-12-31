@@ -37,6 +37,43 @@ EDGE login() --calls [EXTRACTED context=call]--> find_user() at=app.py:L10
 
 Each `EDGE` line is one call and where it happens: `find_user()` calls `normalize_email()` on line 6 of `app.py`. `EXTRACTED` means the relationship was read from the source rather than inferred; see [edges and provenance](/concepts/provenance). Exact formatting can vary by release.
 
+## How caller edges work
+
+The graph stores one `calls` edge for each calling function and target. When a function calls the same target on more than one line, the edge keeps one line in `source_location` and records the call lines in `also_seen`. The calling function is still in the graph, so a repeated call does not mean a caller is missing.
+
+`graphify callers` prints each of those lines, then cross-checks the name with ripgrep. For example:
+
+```bash
+graphify callers want_bytes
+```
+
+```text
+other_module.py:4  once()
+same_file.py:4  twice()
+same_file.py:5  twice()
+rg found 1 call line(s) the graph has no edge for (graph-miss):
+  module_level.py:3  VALUE = want_bytes("x")
+```
+
+`twice()` calls `want_bytes` on lines 4 and 5, so it appears once for each line. The `graph-miss` block lists call lines that ripgrep found and the graph has no edge for. Here, `module_level.py` calls `want_bytes` at module level, outside any function. Before you rename or remove a symbol, read the `graph-miss` lines as well.
+
+On hosted Graphify, `graphify_callers` groups callers by function. Each caller row gives its call line in `call_site`, and lists every line in `call_sites` when the function calls the target more than once.
+
+Caller results count lines, not individual calls. Two calls on the same line count once.
+
+## Constants, fields and lookups
+
+Each row pairs what the graph stores with what to do. For how call edges are stored, see [How caller edges work](#how-caller-edges-work).
+
+| What the graph stores | What to do |
+| --- | --- |
+| Python module-level constants, Java fields and ordinary class fields are not individual nodes, and no edge records a function reading or writing a constant or field. | Search the source with ripgrep. On hosted Graphify, use `graphify_search_code`. It searches stored definition bodies, so check the source when you need every use. |
+| An exported TypeScript constant is a node, linked from the files that import it, not from the functions that use it. | Start from the importing files. `graphify affected` on the constant lists them. |
+| A constant duplicated across a TypeScript frontend and a Java backend has no edge connecting the two copies. | Search both sides and add a parity test, or generate both sides from one shared contract. |
+| A call through an untyped receiver, such as a Python parameter with no type annotation, may have no call edge. | Add type annotations, extract the graph again, and check the text search results. The ripgrep cross-check in `graphify callers` can list such lines under `graph-miss`. |
+| A bare-name lookup warns only when several indexed symbols match. If the symbol you meant is not indexed, such as a Java constant, another indexed symbol with the same name is returned with no warning. | Qualify the name with its file, for example `user_store.py:save`, or pass the full node id. When you look for constants or fields, search the source as well. |
+| `graphify importers` matches files by basename, even when you pass a directory path, so `graphify importers ts/alpha/index.ts` can also list importers of another `index.ts`. | Pass the full file node id. Run `graphify explain ts/alpha/index.ts` to see the file's `ID`, then run `graphify importers` with that id, for example `graphify importers ts_alpha_index`. |
+
 ## Whether two names connect
 
 ```bash

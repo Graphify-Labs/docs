@@ -38,7 +38,13 @@ Your agent uses these hosted tools:
 | `graphify_impact` | The callers and callees directly connected to a symbol. |
 | `graphify_node` | The symbol's definition and its immediate neighbors. |
 
-An empty result from `graphify_callers` means no call edge was indexed. It does not prove that nothing calls the symbol, for example when code is called dynamically or the index is out of date. If the name matches more than one definition, the tool refuses and lists the candidate ids. Pass an id to pick one.
+An empty result from `graphify_callers` means no call edge was indexed. It does not prove that nothing calls the symbol, for example when code is called dynamically or the index is out of date. If the name matches more than one definition, the tool returns each match separately with its id. Pass an id to pick one.
+
+## How caller edges work
+
+The graph stores one `calls` edge for each calling function and target. When a function calls the same target on more than one line, `graphify_callers` lists every line in `call_sites`, so a repeated call does not mean a caller is missing. Counts are lines, so two calls on the same line count once.
+
+Some relationships are not stored as edges. Python module-level constants, Java fields and ordinary class fields are not individual nodes, and a call through an untyped receiver may have no call edge. Use `graphify_search_code` to find those uses in stored definition bodies, and check the source when you need every use. For the full list, with the fix for each case, see [Constants, fields and lookups](/open-source/features/trace#constants-fields-and-lookups).
 
 ## Trace a path between two symbols
 

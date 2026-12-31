@@ -92,6 +92,7 @@ See [How Graphify works](/concepts/architecture) for the full pipeline and what 
 A graph built from source is a map of what the code says, not of what runs. Expect gaps in these places:
 
 - **Dynamic calls.** Calls by string name, reflection, `getattr`, dependency injection and plugin registries often don't resolve to one declaration.
+- **Constants and fields.** Python module-level constants, Java fields and ordinary class fields are not individual nodes. See [Constants, fields and lookups](/open-source/features/trace#constants-fields-and-lookups) for this and related cases, each with what to do.
 - **External callers.** Code outside the indexed repositories, such as another team's service, a cron job or a public API client, isn't in the graph.
 - **Framework wiring.** Routes, decorators and handlers that a framework calls at runtime may show no caller.
 - **Optional language extras.** Files in SQL, Terraform, R, Erlang, Solidity, OCaml, Common Lisp, VB.NET, DreamMaker and Robot Framework are parsed only when their extra is installed. Run `pip install "graphifyy[all]"` to cover them.

@@ -40,7 +40,7 @@ When your coding agent connects to [Graphify MCP](/platform/graphify-mcp), it ge
 
 <PromptBlock text="Use Graphify's query_graph to explain how a user signs in, from the login route to the session being stored. Cite file paths and line numbers." />
 
-`query_graph` answers a question with the relevant definitions in full. Set `skeleton` when you only need outlines instead of bodies. `graphify_node` returns one symbol's code plus its immediate neighbors. To read one `search` hit, pass its `id` to `fetch` unchanged.
+`query_graph` answers a question with the relevant definitions in full. Set `skeleton` when you only need outlines instead of bodies. `graphify_node` returns one symbol's code plus its immediate neighbors. Pass a symbol name, a file path, `path::symbol`, or a `search` result ID. To read one `search` hit, pass its `id` to `fetch` unchanged. Tool responses return compact JSON by default.
 
 ## Follow calls and dependencies
 
@@ -74,7 +74,7 @@ When your coding agent connects to [Graphify MCP](/platform/graphify-mcp), it ge
 
 <PromptBlock text="Call review_status for PR 123 in this repository. Tell me the status, the gate, and the top findings. If the review is still queued or running, tell me and don't keep polling." />
 
-Graphify's cross-repo PR review runs when a pull request is opened, reopened, or marked ready for review. `review_status` reads it. Pass `pr_number` for one pull request, or omit it to list recent reviews, newest first. To list only reviews of pull requests opened by one GitHub user or bot, also pass `pr_author`, without `pr_number`. A completed review has a `gate` of `pass` or `advisory`, finding counts, and `top_findings`. Its `investigation` counts confirmed bugs in `bug_count`. If the review is still queued or running, the response says how long it has been in flight and suggests checking again in about 20 to 30 minutes. The tool does not start a review. To run one again after new commits, comment `@graphify review` on the pull request. See [Pull request reviews](/platform/reviews) and [Fix code review findings with a coding agent](/cookbooks/fix-review-findings).
+Graphify's cross-repo PR review runs when a pull request is opened, reopened, or marked ready for review. `review_status` reads it. Pass `pr_number` for one pull request, or omit it to list recent reviews, newest first. To list only reviews of pull requests opened by one GitHub user or bot, also pass `pr_author`, without `pr_number`. A completed review has a `gate` of `pass` or `advisory`, finding counts, `top_findings`, and `review_url` for the review in Graphify. Its `investigation` counts confirmed bugs in `bug_count`. If the review is still queued or running, the response says how long it has been in flight and suggests checking again in about 20 to 30 minutes. The tool does not start a review. To run one again after new commits, comment `@graphify review` on the pull request. See [Pull request reviews](/platform/reviews) and [Fix code review findings with a coding agent](/cookbooks/fix-review-findings).
 
 ## Search your documents
 
@@ -88,7 +88,7 @@ See [Connect Google Drive](/platform/connectors#connect-google-drive).
 
 <PromptBlock text="Call list_workspaces and list_repositories and tell me which Graphify workspace is active and which repositories you can query." />
 
-Most tools take a `repository_id`, either an id or a name like `acme/web-app`. `graph_stats` shows whether a repository is indexed and how large the graph is: node and edge counts, and languages. `set_workspace` switches the workspace for the current session. `graphify_help` answers questions about Graphify itself. `topic` is `setup`, `plan`, `repositories`, `tools`, or `troubleshooting`. `plan` is this workspace's plan and usage.
+Most tools take a `repository_id`, either an id or a name like `acme/web-app`. `list_repositories` returns compact rows. Pass `query` to filter by name, and `offset` with `limit` to page. Pass `full=true` for every field. `graph_stats` shows whether a repository is indexed and how large the graph is: node and edge counts, and languages. `set_workspace` switches the workspace for the current session. `graphify_help` answers questions about Graphify itself. `topic` is `setup`, `plan`, `repositories`, `tools`, or `troubleshooting`. `plan` is this workspace's plan and usage.
 
 ## What stays in the app
 

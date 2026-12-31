@@ -12,11 +12,22 @@ import HostedMcpCard from '/snippets/hosted-mcp-card.mdx';
 
 **Contributors** connects repository authorship with graph reach and commit-signing evidence. Use it to understand who has worked on heavily depended-on code and where to investigate an ownership or signing question.
 
-Open **Contributors** in [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-contributors) when it is enabled for your workspace, then choose an indexed repository.
+Open [Code Insights](/platform/insights) in [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=platform-contributors), choose the **Contributors** tab, then choose an indexed repository. Contributors appears when it is enabled for your workspace.
 
-## Inspect ownership and reach
+## Read the repository totals
 
-Select a contributor to inspect available authored-node counts, affected graph context, and the most widely depended-on code associated with that identity. Follow source links to investigate the actual change or repository history.
+Four stats sit above the lists:
+
+- **People**: who committed to the repository
+- **Commits**: commits across everyone
+- **Signed**: the share of checked commits that are signed
+- **AI co-authored**: the share of commits with an AI co-author
+
+## People to review and Everyone
+
+**People to review** lists sole owners of critical code, newcomers in high-impact code, unsigned commits in sensitive code, and AI-assisted code that isn't formally verified. Most important code first.
+
+**Everyone** lists every contributor. **Search by name or username** filters that list. Select a contributor to inspect available authored-node counts, affected graph context, and the most widely depended-on code associated with that identity. Follow source links to investigate the actual change or repository history.
 
 The view can include signing coverage, AI-assist indicators, and advisory risk signals when the repository's contributor overlay contains that information. A metric that was not measured should remain unmeasured rather than being read as zero.
 
@@ -35,8 +46,8 @@ The contributor overlay is produced at index time when enabled for the workspace
 <HostedMcpCard />
 
 <Columns cols={2}>
-  <Card title="Console tour" icon="layout-dashboard" href="/platform/console">
-    Every page in app.graphify.com.
+  <Card title="Code Insights" icon="chart-line" href="/platform/insights">
+    Findings, repository health, and the Contributors tab.
   </Card>
   <Card title="Repositories and builds" icon="git-commit-horizontal" href="/platform/repositories">
     Add and index repositories.

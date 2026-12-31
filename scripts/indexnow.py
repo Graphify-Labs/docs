@@ -25,7 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = "docs.graphify.com"
 BASE = "https://" + HOST
 KEY = "8436661e28979e003d86a86d191f4a38"
-KEY_LOCATION = f"{BASE}/{KEY}.txt"
+# Mintlify serves custom .txt files only on Enterprise plans.
+# A root YAML file containing just the key covers every docs URL.
+KEY_LOCATION = f"{BASE}/{KEY}.yaml"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 MAX_URLS = 10000
 WAIT_SECONDS = 15 * 60
@@ -352,7 +354,7 @@ def submit(urls):
             if status not in (200, 202):
                 failed = True
         except OSError as e:
-            print(f"::error::IndexNow request failed: {e}")
+            print(f"::error::IndexNow request failed: {e}", file=sys.stderr)
             failed = True
     if failed:
         raise RuntimeError("IndexNow did not accept every batch. The live docs site is unaffected.")
@@ -394,5 +396,5 @@ if __name__ == "__main__":
     try:
         main()
     except (RuntimeError, subprocess.CalledProcessError, OSError, ValueError) as e:
-        print(f"::error::{e}")
+        print(f"::error::{e}", file=sys.stderr)
         sys.exit(1)

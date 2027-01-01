@@ -1668,6 +1668,18 @@
     {
       "source": "/open-source/integrations/google-antigravity",
       "destination": "/integrations/antigravity"
+    },
+    {
+      "source": "/install/codex",
+      "destination": "/integrations/codex"
+    },
+    {
+      "source": "/visualization",
+      "destination": "/open-source/features/exports"
+    },
+    {
+      "source": "/open-source/semantic-extraction",
+      "destination": "/open-source/features/headless-extraction#semantic-extraction"
     }
   ]
 }

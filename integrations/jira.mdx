@@ -1,0 +1,117 @@
+---
+title: "Jira integration: fix labelled tickets"
+sidebarTitle: "Jira"
+description: "Connect Jira Cloud so Graphify drafts a fix pull request for each ticket you label graphify-fix, and comments on the ticket as it works."
+keywords: ["jira", "jira cloud", "graphify-fix label", "fix jira tickets", "atlassian"]
+surface: "cloud"
+noindex: true
+hideFooterPagination: true
+---
+
+{/*
+  UNPUBLISHED until the Jira release. This page is not in docs.json navigation and is
+  marked noindex. To publish: add "integrations/jira" to navigation, remove `noindex`,
+  and update the Jira row in platform/connectors.mdx. Confirm the labels in "Link
+  projects to repositories" against the web app's multi-repository picker first.
+*/}
+
+Connect Jira, link each Jira project to the repositories its code lives in, then add the `graphify-fix` label to a ticket. Graphify drafts a pull request that tries to fix it and comments on the ticket while it works.
+
+Jira Cloud only. Jira Data Center and Jira Server are not supported.
+
+## Before you start
+
+- Your workspace is on the Teams or Enterprise plan. On Free and Pro, the Jira tile says **Jira is available on the Teams plan.** with an **Upgrade** button. See [Pricing](/platform/support/pricing).
+- You are a workspace owner or admin. Anyone else sees **Ask a workspace owner or admin to connect Jira.**
+- The repositories you want fixed are already in Graphify. See [Repositories](/platform/repositories).
+- Your Atlassian account can see the Jira projects Graphify should work on.
+
+## Connect Jira
+
+1. Open **Connectors** in [Graphify](https://app.graphify.com?utm_source=docs&utm_medium=link&utm_campaign=integrations-jira), then the **Integrations** tab.
+2. Choose **Jira**.
+3. Choose **Sign in with Atlassian** and approve access.
+4. If your account can reach more than one Jira site, Graphify asks you to **Choose a Jira site**. Pick one and choose **Connect site**.
+
+The dialog then shows **Connected** and the account Graphify comments as. Each Graphify workspace connects to one Jira site.
+
+## Link projects to repositories
+
+Graphify only works on tickets from projects you link. Tickets in other projects are never read.
+
+1. Open **Jira** from **Connectors**.
+2. Under **Jira projects**, find the project.
+3. Choose the repository its code lives in.
+
+A project can link to more than one repository, for example a web app and its API. When it does, Graphify decides which repository each ticket is about:
+
+1. **Jira components.** If you tell Graphify that a Jira component belongs to a repository, every ticket with that component goes there. This always wins.
+2. **A line in the ticket.** Anyone can write `repo: web` in the ticket or in a comment. Use the repository's name or its full name, such as `repo: acme/web`. To name more than one, separate them with commas.
+3. **The code.** Graphify compares the ticket's words with the code in each repository. It picks one only when the match is clear.
+
+If none of these make it clear, Graphify does not guess. It comments on the ticket, lists the linked repositories, and asks which one. Answer with a `repo:` line in a comment, or set a component. Graphify picks the ticket up again once the ticket changes.
+
+One ticket can lead to a fix in up to three repositories, each with its own pull request.
+
+## Fix a ticket
+
+Add the `graphify-fix` label to a ticket in a linked project. Graphify checks for labelled tickets every few minutes and acts on each ticket once.
+
+On the ticket, Graphify:
+
+1. Comments that it is working on a fix, and in which repository.
+2. Comments again when it is done, with a link to the draft pull request, or the reason it could not open one.
+
+The pull request is a draft. Review it like any other pull request before you merge it. Its title and description include the ticket key.
+
+Tickets show under **Recent tickets** in the Jira dialog with their progress, such as **Working on it** or **Result posted on the ticket**.
+
+## What Graphify reads and writes
+
+Graphify reads, from linked projects only:
+
+- The list of projects on the site, so you can link them.
+- The title, description, comments, and components of tickets with the `graphify-fix` label.
+- Tickets that your pull requests mention by key, such as `PROJ-123`: their title, status, description, and comments. Graphify shows them next to those pull requests and uses them to check a review against what the ticket asked for.
+
+Before ticket text reaches the AI model, Graphify removes anything that looks like a password, key, or token.
+
+Graphify writes only comments, on tickets that carry the `graphify-fix` label. It does not change a ticket's status, fields, labels, or assignee, and it does not create or delete tickets.
+
+Comments are posted as the Atlassian account that connected Jira. Graphify keeps that account's access encrypted, and only uses it for the reads and comments above.
+
+## Reconnect
+
+If access is revoked or expires, the Jira tile says **Reconnect needed** and Graphify pauses. Your project links are kept.
+
+Open **Jira** and choose **Sign in with Atlassian again**. Fixing picks up where it left off.
+
+If Jira asks Graphify to slow down, Graphify waits as long as Jira asks and then carries on. You don't need to do anything.
+
+### If your workspace leaves the Teams plan
+
+The Jira tile shows **Paused until this workspace is back on the Teams plan.** Graphify stops working on tickets, nothing is deleted, and you can still disconnect. Fixing picks up again once the workspace is back on Teams or Enterprise.
+
+## Disconnect
+
+1. Open **Jira** from **Connectors**.
+2. Choose **Disconnect…**, then **Disconnect**.
+
+Graphify stops fixing labelled tickets, deletes its stored access, and forgets your project links. Tickets and comments in Jira stay as they are.
+
+## Revoke access in Atlassian
+
+You can also remove Graphify's access from the Atlassian side:
+
+1. Sign in at [id.atlassian.com](https://id.atlassian.com/manage-profile/apps).
+2. Open **Connected apps**.
+3. Find Graphify and choose **Remove access**.
+
+Graphify notices within about 15 minutes and shows **Reconnect needed**. To also delete what Graphify stored, disconnect in Graphify as above.
+
+## Fix a connection problem
+
+- The project list is empty. The connected account can't see any projects. In Jira, give that account access to the projects, then open the dialog again.
+- A ticket was labelled but nothing happened. Check that its project is linked to a repository, and that the label is exactly `graphify-fix`.
+- Graphify asked which repository to use. Add a comment with `repo: <name>`, or set a component linked to a repository.
+- The tile says **Reconnect needed**. Choose **Sign in with Atlassian again**.

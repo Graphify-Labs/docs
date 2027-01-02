@@ -21,7 +21,7 @@ The code that queries a table is only half the picture. Open-source Graphify can
 | --- | --- | --- |
 | `.sql` files in the repo | Parsed automatically | Tables, views, and functions defined in the files |
 | A live PostgreSQL database | `graphify extract --postgres <DSN>` | Tables, views, functions, and foreign-key relationships |
-| A Rust workspace | `graphify extract --cargo` | Crate-to-crate dependencies |
+| A Rust workspace | `graphify extract . --cargo` | Crate-to-crate dependencies |
 
 Columns are not represented as separate nodes.
 
@@ -86,7 +86,7 @@ graphify path "orders" "checkout"
 | `psycopg is required for --postgres` | `pip install "graphifyy[postgres]"` |
 | `could not connect to PostgreSQL` | Check host, port, and role. The full error is hidden to protect credentials; test with `psql` first. |
 | Tables missing | Only non-system schemas the role can see are read. Grant usage on the schema. |
-| No crate edges | Run from your Rust workspace, or a folder under it, so Graphify can find the root `Cargo.toml`. |
+| No crate edges | Pass the directory containing the workspace's root `Cargo.toml`, or run `graphify extract . --cargo` from that directory. Graphify does not look above the scan path. |
 
 <AccordionGroup>
   <Accordion title="Which databases are supported?">
